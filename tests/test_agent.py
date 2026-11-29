@@ -137,9 +137,21 @@ class AgentTests(unittest.TestCase):
                 CandidateIndex([{**self.pool[0], field: 1}], self.history, REFERENCE)
         with self.assertRaisesRegex(InvalidOutput, "outside"):
             validate_reviews([{ID: self.pool[0][ID], "supporting_evidence": ["missing"]}],
-                             {self.pool[0][ID]: ["sub:A1C"]})
+                             {self.pool[0][ID]: ["sub:A1C"]}, {self.pool[0][ID]: {"A1D"}})
         with self.assertRaisesRegex(InvalidOutput, "exactly once"):
-            validate_reviews([{ID: self.pool[1][ID], "supporting_evidence": []}], {self.pool[0][ID]: []})
+            validate_reviews([{ID: self.pool[1][ID], "supporting_evidence": []}],
+                             {self.pool[0][ID]: []}, {self.pool[0][ID]: {"A1D"}})
+
+    def test_critic_can_cite_indirect_evidence_but_cant_claim_the_exact_change(self):
+        key = self.pool[0][ID]
+        review = {ID: key, "supporting_evidence": ["sub:A1C"],
+                  "scientific_rationale": "A1D is supported by indirect evidence at site 1.",
+                  "potential_risks": "The historical substitution differs.", "limitations": "No candidate measurement."}
+        allowed, mutations = {key: {"sub:A1C"}}, {key: {"A1D"}}
+        validate_reviews([review], allowed, mutations)
+        review["scientific_rationale"] = "This candidate contains A1C."
+        with self.assertRaisesRegex(InvalidOutput, "present in the candidate"):
+            validate_reviews([review], allowed, mutations)
 
     def run_fixture(self, fixture, k=2):
         client = MockClient(fixture)
@@ -201,6 +213,29 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(client.calls[0]["usage"], {"total_tokens": 31})
         self.assertEqual(client.calls[0]["returned_model"], "provider-model-revision")
         self.assertEqual(parsed, hypothesis())
+        self.assertNotIn("thinking", body)
+
+    def test_official_deepseek_requests_json_without_reasoning_or_tools(self):
+        config = LLMConfig("https://api.deepseek.com/v1", "fixture-model", "fixture-secret")
+        client = APIClient(config)
+        fake = io.BytesIO(json.dumps({
+            "model": "fixture-model-revision",
+            "usage": {"prompt_tokens": 20, "completion_tokens": 11, "total_tokens": 31},
+            "choices": [{"message": {"content": json.dumps(hypothesis())}}],
+        }).encode())
+        with patch.object(client._opener, "open", return_value=fake) as mock:
+            client.complete("hypotheses", "Return JSON.", {}, HYPOTHESIS_SCHEMA, max_tokens=100,
+                            validate=lambda value: None)
+        request = mock.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.deepseek.com/v1/chat/completions")
+        body = json.loads(request.data)
+        self.assertEqual(body["thinking"], {"type": "disabled"})
+        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertNotIn("tools", body)
+        self.assertNotIn(config.api_key, json.dumps(client.calls) + request.data.decode())
+        self.assertEqual(client.calls[0]["thinking"], "disabled")
+        self.assertEqual(client.calls[0]["returned_model"], "fixture-model-revision")
+        self.assertEqual(client.calls[0]["usage"]["total_tokens"], 31)
 
     def test_loader_reads_only_permitted_paths(self):
         class Predictor:

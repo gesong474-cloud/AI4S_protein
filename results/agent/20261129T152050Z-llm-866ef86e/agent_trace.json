@@ -1,0 +1,1767 @@
+{
+  "run_id": "20261129T152050Z-llm-866ef86e",
+  "provider": "api.deepseek.com",
+  "model": "deepseek-flash",
+  "mode": "llm",
+  "status": "completed",
+  "requested_recommendations": 20,
+  "min_support": 5,
+  "input_files_sha256": {
+    "data/splits/train_initial.csv": "8a581a9f51f01fdd16a887cfb6bb5c00c1e78908989a45301586ba528ca01054",
+    "data/splits/candidate_pool.csv": "94fe4536a2dca0aab2f203fbd8e6f85e981b57f9e029b358003438801889fc14",
+    "data/processed/gfp_wildtype.fasta": "2f7ef468edac9a00aab7658250d3b9ec94a96b0b3fbd5087ea561a2673cea23f",
+    "data/processed/gfp_metadata.json": "9257639c1f71f90565a5f378c9fc17c22ee368ea4567438009e7336ec97e1ca9",
+    "models/fitness_predictor.joblib": "5924b918b454ecaf38d66d05b082b74a4c7916d5b49178dda8cc1cd44ca12af7",
+    "prompts/hypothesis_prompt.txt": "764cf21d78e91fe11757c0405443ddf1c55d920a8eb602d7123bf707085e8061",
+    "prompts/critic_prompt.txt": "de2790bad9a4d63cb8e0e3d2c3adb2e4c0e676bfc47aea11fa15b8ac3680f356"
+  },
+  "predictor": {
+    "family": "ridge",
+    "params": {
+      "alpha": 10,
+      "solver": "lsqr",
+      "tol": 1e-07,
+      "max_iter": 3000
+    }
+  },
+  "seed": 42,
+  "history_size": 3000,
+  "candidate_pool_size": 42714,
+  "excluded_already_measured": 0,
+  "usable_pool_size": 42714,
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "llm_input_data_summary": {
+    "global": {
+      "n": 3000,
+      "mean": 2.6515651030772736,
+      "median": 3.301912919395,
+      "min": 1.2927631864700002,
+      "max": 4.0308440072400025,
+      "sample_sd": 1.063525842300403,
+      "high_fraction": 0.5776666666666667,
+      "quantiles": {
+        "0.01": 1.3001746209267,
+        "0.05": 1.3010299896189998,
+        "0.25": 1.428343488925,
+        "0.5": 3.301912919395,
+        "0.75": 3.6201511422750006,
+        "0.95": 3.7646905000624997,
+        "0.99": 3.873790377083
+      }
+    },
+    "threshold": 2.5,
+    "min_support": 5,
+    "mutation_counts": {
+      "1": 63,
+      "2": 741,
+      "3": 716,
+      "4": 544,
+      "5": 396,
+      "6": 269,
+      "7": 127,
+      "8": 77,
+      "9": 38,
+      "10": 19,
+      "11": 5,
+      "12": 4,
+      "13": 1
+    },
+    "top": [
+      {
+        "evidence_id": "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "experiment_variant_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "mutant": "T62A:K131E:N170D",
+        "mutation_count": 3,
+        "experimental_fitness": 4.0308440072400025
+      },
+      {
+        "evidence_id": "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "experiment_variant_id": "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "mutant": "K158R:Q184L",
+        "mutation_count": 2,
+        "experimental_fitness": 3.99114915276
+      },
+      {
+        "evidence_id": "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "experiment_variant_id": "baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "mutant": "K3R:G4S:L178H:Q184R",
+        "mutation_count": 4,
+        "experimental_fitness": 3.99040768365
+      },
+      {
+        "evidence_id": "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "experiment_variant_id": "5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "mutant": "N135D:T203I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98790874121
+      },
+      {
+        "evidence_id": "observed:16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "experiment_variant_id": "16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "mutant": "Y39H:N146D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98177902479
+      },
+      {
+        "evidence_id": "observed:5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "experiment_variant_id": "5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "mutant": "K131E:M233K:D234G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.96326824301
+      },
+      {
+        "evidence_id": "observed:f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "experiment_variant_id": "f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "mutant": "E32V:E172V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.95462864826
+      },
+      {
+        "evidence_id": "observed:c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "experiment_variant_id": "c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "mutant": "K158E:M233V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.94619655391
+      },
+      {
+        "evidence_id": "observed:5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "experiment_variant_id": "5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "mutant": "E132G:D133G",
+        "mutation_count": 2,
+        "experimental_fitness": 3.93621785145
+      },
+      {
+        "evidence_id": "observed:e3d201e1d86cabdfeae61b4050fd361a6163fbc5d5e1a9f74acc269b4d9479ab",
+        "experiment_variant_id": "e3d201e1d86cabdfeae61b4050fd361a6163fbc5d5e1a9f74acc269b4d9479ab",
+        "mutant": "E6K:N144D:K156R:K214R:Y237C",
+        "mutation_count": 5,
+        "experimental_fitness": 3.92993048033
+      },
+      {
+        "evidence_id": "observed:e957a81546910633a584af9abbfccb187043d026a38e53a6b64fcafccfebcb9f",
+        "experiment_variant_id": "e957a81546910633a584af9abbfccb187043d026a38e53a6b64fcafccfebcb9f",
+        "mutant": "I171V:N198D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.92264093089
+      },
+      {
+        "evidence_id": "observed:bacac42e81fce58394759210d81b63fed344f0f036f2f4be7cdc278764677683",
+        "experiment_variant_id": "bacac42e81fce58394759210d81b63fed344f0f036f2f4be7cdc278764677683",
+        "mutant": "E6G:S72C",
+        "mutation_count": 2,
+        "experimental_fitness": 3.9083769665
+      },
+      {
+        "evidence_id": "observed:be5713ac05433ea2dfd4e089e09d3b01007de560fd055d70bebacc8513ed398b",
+        "experiment_variant_id": "be5713ac05433ea2dfd4e089e09d3b01007de560fd055d70bebacc8513ed398b",
+        "mutant": "I128V:I152V:G160A:I171V",
+        "mutation_count": 4,
+        "experimental_fitness": 3.90770327746
+      },
+      {
+        "evidence_id": "observed:660020a734e653fc9398eb2da421614fbc9de719497decf773f4af028fab6324",
+        "experiment_variant_id": "660020a734e653fc9398eb2da421614fbc9de719497decf773f4af028fab6324",
+        "mutant": "T62A:L178I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.90668189269
+      },
+      {
+        "evidence_id": "observed:6ca120dc00137725ea6ce4cf34955b9d7e0c57642b856cfeea8a729cfb5e20ed",
+        "experiment_variant_id": "6ca120dc00137725ea6ce4cf34955b9d7e0c57642b856cfeea8a729cfb5e20ed",
+        "mutant": "F99S:Q157R:I171V",
+        "mutation_count": 3,
+        "experimental_fitness": 3.9037610673300014
+      },
+      {
+        "evidence_id": "observed:486e361953d61fb850a6736f7a90ec56ac50fa4e1b4d83e25b8d416292773318",
+        "experiment_variant_id": "486e361953d61fb850a6736f7a90ec56ac50fa4e1b4d83e25b8d416292773318",
+        "mutant": "Y39C:I136V:K166E",
+        "mutation_count": 3,
+        "experimental_fitness": 3.90222052435
+      },
+      {
+        "evidence_id": "observed:f5848270f826876e5b2adfdb2208f552302933896adf8c11182d613ccccca88d",
+        "experiment_variant_id": "f5848270f826876e5b2adfdb2208f552302933896adf8c11182d613ccccca88d",
+        "mutant": "T9A:A227T",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89854724542
+      },
+      {
+        "evidence_id": "observed:4c3a0610ab49769da3c76a59ec7372a6c991480cf5d94b91327dcbcb703f941c",
+        "experiment_variant_id": "4c3a0610ab49769da3c76a59ec7372a6c991480cf5d94b91327dcbcb703f941c",
+        "mutant": "E34V:K158R:D197G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.89752569017
+      },
+      {
+        "evidence_id": "observed:3180428326d5edf8c934b987cdf3d3a229fddc51d0b6001f2d55b082e3f35838",
+        "experiment_variant_id": "3180428326d5edf8c934b987cdf3d3a229fddc51d0b6001f2d55b082e3f35838",
+        "mutant": "V93I:L221Q",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89651251107
+      },
+      {
+        "evidence_id": "observed:b4ee8c12da46fa2e5beb6b2e1ab8d969e86c9b113795d56edf7ebbbec0591742",
+        "experiment_variant_id": "b4ee8c12da46fa2e5beb6b2e1ab8d969e86c9b113795d56edf7ebbbec0591742",
+        "mutant": "K79R:V163A",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89607581354
+      }
+    ],
+    "singles": [
+      {
+        "evidence_id": "single:L44M",
+        "experiment_variant_id": "c41b9df226274d299a4cb097280524a31e42fb324950a47b493cd2500484c56d",
+        "substitution": "L44M",
+        "experimental_fitness": 3.8286611477900014
+      },
+      {
+        "evidence_id": "single:D234Y",
+        "experiment_variant_id": "f069d4eb19f6968cd58837892796fd4f00f0acde2a79cbd3664107b5b53d7a20",
+        "substitution": "D234Y",
+        "experimental_fitness": 3.82637788676
+      },
+      {
+        "evidence_id": "single:G4A",
+        "experiment_variant_id": "9c1dc6955da84c85ccd282e791b82fe509805a28312d59e932c7dcd87286b261",
+        "substitution": "G4A",
+        "experimental_fitness": 3.818887546655
+      },
+      {
+        "evidence_id": "single:G232A",
+        "experiment_variant_id": "508ce6ec523c6384ea8977cec60d016289e3650745228b788cfe667fb3053db5",
+        "substitution": "G232A",
+        "experimental_fitness": 3.7994149902
+      },
+      {
+        "evidence_id": "single:D19H",
+        "experiment_variant_id": "df6143dc84f1ca6ef8e96ff81e455e44f65dedadcbe961d663dbe74943de9612",
+        "substitution": "D19H",
+        "experimental_fitness": 3.77418866083
+      },
+      {
+        "evidence_id": "single:S72C",
+        "experiment_variant_id": "ffcf8e64d4de4f18914adfb46397ad0625b6f3f41dc754bed07df19ed506d281",
+        "substitution": "S72C",
+        "experimental_fitness": 3.74985888163
+      },
+      {
+        "evidence_id": "single:S175G",
+        "experiment_variant_id": "402b9b1af937ba8e98cb20708bb685eb63523fce35157e4d4b0feaea0da0ab85",
+        "substitution": "S175G",
+        "experimental_fitness": 3.73778415115071
+      },
+      {
+        "evidence_id": "single:N159K",
+        "experiment_variant_id": "a0668632eaaed4462c0914167c17f78ea40a5d97fea1cd2279254e41822ded02",
+        "substitution": "N159K",
+        "experimental_fitness": 3.73362544434
+      },
+      {
+        "evidence_id": "single:D197V",
+        "experiment_variant_id": "d1b97a5b9d683769e3f1a9ab8fa829dd875e90783e154c6e43803390feb24f37",
+        "substitution": "D197V",
+        "experimental_fitness": 3.73338899253429
+      },
+      {
+        "evidence_id": "single:S175R",
+        "experiment_variant_id": "3f290dc26779c4e70801f7f484b56d1890f47a50cbcb48f4f02bab997f913cda",
+        "substitution": "S175R",
+        "experimental_fitness": 3.73173411327
+      },
+      {
+        "evidence_id": "single:E235G",
+        "experiment_variant_id": "90fb29085ff22afa225f723415971dfea63c17315ddc8ede67a3e0876fd1ef02",
+        "substitution": "E235G",
+        "experimental_fitness": 3.727375019617
+      },
+      {
+        "evidence_id": "single:I152V",
+        "experiment_variant_id": "557857a67ff1e7ed04470342c2855b2257e3976ee9bd81b99648e3e5c565906e",
+        "substitution": "I152V",
+        "experimental_fitness": 3.72633993437167
+      }
+    ],
+    "associations": [
+      {
+        "evidence_id": "sub:E111V",
+        "substitution": "E111V",
+        "position": 111,
+        "n": 18,
+        "mean": 2.7144682814105554,
+        "median": 3.366556001615,
+        "high_fraction": 0.6111111111111112,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.101579827958461,
+        "matched_sample_sizes": [
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K162M",
+        "substitution": "K162M",
+        "position": 162,
+        "n": 15,
+        "mean": 2.941281609492,
+        "median": 3.39705748134,
+        "high_fraction": 0.7333333333333333,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.9263707678401669,
+        "matched_sample_sizes": [
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M153V",
+        "substitution": "M153V",
+        "position": 153,
+        "n": 28,
+        "mean": 2.7326677197292852,
+        "median": 3.404840016655,
+        "high_fraction": 0.6071428571428571,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7575150415204557,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:V163A",
+        "substitution": "V163A",
+        "position": 163,
+        "n": 44,
+        "mean": 3.110497948352273,
+        "median": 3.642446627245,
+        "high_fraction": 0.75,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7385213974021523,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            14,
+            702
+          ],
+          [
+            4,
+            5,
+            539
+          ],
+          [
+            5,
+            8,
+            388
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K166E",
+        "substitution": "K166E",
+        "position": 166,
+        "n": 35,
+        "mean": 2.676752114777428,
+        "median": 3.3863639934500003,
+        "high_fraction": 0.5714285714285714,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6686180585114764,
+        "matched_sample_sizes": [
+          [
+            4,
+            11,
+            533
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T59S",
+        "substitution": "T59S",
+        "position": 59,
+        "n": 17,
+        "mean": 3.0641102291899998,
+        "median": 3.56929811044,
+        "high_fraction": 0.7647058823529411,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.653285373630554,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            711
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I123V",
+        "substitution": "I123V",
+        "position": 123,
+        "n": 26,
+        "mean": 2.936805467367308,
+        "median": 3.44047731456,
+        "high_fraction": 0.6923076923076923,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6514031288453622,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            708
+          ],
+          [
+            4,
+            5,
+            539
+          ],
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N105S",
+        "substitution": "N105S",
+        "position": 105,
+        "n": 22,
+        "mean": 2.866708562707727,
+        "median": 3.4525711645849997,
+        "high_fraction": 0.6818181818181818,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6478249935410545,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            538
+          ],
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:H81L",
+        "substitution": "H81L",
+        "position": 81,
+        "n": 16,
+        "mean": 2.8434007181137497,
+        "median": 3.2671486835,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6468465877035916,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T203A",
+        "substitution": "T203A",
+        "position": 203,
+        "n": 32,
+        "mean": 2.7180878372721873,
+        "median": 3.3535016898850003,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6402507977054641,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            709
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K107E",
+        "substitution": "K107E",
+        "position": 107,
+        "n": 34,
+        "mean": 2.437945406128235,
+        "median": 1.6256693590500002,
+        "high_fraction": 0.47058823529411764,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6314490796909008,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I128F",
+        "substitution": "I128F",
+        "position": 128,
+        "n": 21,
+        "mean": 2.9981497813071436,
+        "median": 3.5085654405,
+        "high_fraction": 0.7619047619047619,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6231957831837054,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            538
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N146D",
+        "substitution": "N146D",
+        "position": 146,
+        "n": 26,
+        "mean": 3.2597843424,
+        "median": 3.602034325045,
+        "high_fraction": 0.8461538461538461,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6104665828057831,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            734
+          ],
+          [
+            3,
+            7,
+            709
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M233K",
+        "substitution": "M233K",
+        "position": 233,
+        "n": 22,
+        "mean": 2.8165716261377267,
+        "median": 3.4879637150050002,
+        "high_fraction": 0.6363636363636364,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6061768105404517,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            708
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T97S",
+        "substitution": "T97S",
+        "position": 97,
+        "n": 17,
+        "mean": 2.9628200663182347,
+        "median": 3.61481836719,
+        "high_fraction": 0.7058823529411765,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6055912676319437,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T38A",
+        "substitution": "T38A",
+        "position": 38,
+        "n": 27,
+        "mean": 3.2647751377851852,
+        "median": 3.6203779531,
+        "high_fraction": 0.8518518518518519,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5916674998353396,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            4,
+            10,
+            534
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:S175C",
+        "substitution": "S175C",
+        "position": 175,
+        "n": 15,
+        "mean": 2.7058603921200004,
+        "median": 3.3105745304900003,
+        "high_fraction": 0.6,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5864812794265157,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K101E",
+        "substitution": "K101E",
+        "position": 101,
+        "n": 32,
+        "mean": 3.171598013312969,
+        "median": 3.5697121053450003,
+        "high_fraction": 0.8125,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5784548430580396,
+        "matched_sample_sizes": [
+          [
+            2,
+            8,
+            733
+          ],
+          [
+            3,
+            9,
+            707
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I171V",
+        "substitution": "I171V",
+        "position": 171,
+        "n": 29,
+        "mean": 3.1438531104348275,
+        "median": 3.67238658893,
+        "high_fraction": 0.7586206896551724,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5634551471543185,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            734
+          ],
+          [
+            3,
+            8,
+            708
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:L221Q",
+        "substitution": "L221Q",
+        "position": 221,
+        "n": 28,
+        "mean": 2.5264980529307146,
+        "median": 3.18223917652,
+        "high_fraction": 0.5357142857142857,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5546928455117502,
+        "matched_sample_sizes": [
+          [
+            4,
+            7,
+            537
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:D19V",
+        "substitution": "D19V",
+        "position": 19,
+        "n": 21,
+        "mean": 3.0455264196109533,
+        "median": 3.57034220112,
+        "high_fraction": 0.7619047619047619,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.540220207504591,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            711
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N144S",
+        "substitution": "N144S",
+        "position": 144,
+        "n": 38,
+        "mean": 2.9564351041905264,
+        "median": 3.57789723741,
+        "high_fraction": 0.7105263157894737,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.535341654688795,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            13,
+            703
+          ],
+          [
+            6,
+            6,
+            263
+          ]
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "evidence_id": "pair:F99L|L236P",
+        "substitutions": [
+          "F99L",
+          "L236P"
+        ],
+        "n": 5,
+        "mean": 1.96561009478,
+        "median": 1.57927707802,
+        "min": 1.30347556358,
+        "max": 3.72790496427,
+        "sample_sd": 0.9939723793143902,
+        "high_fraction": 0.2,
+        "evidence_type": "observed_pair_presence_in_experimental_variants"
+      }
+    ]
+  },
+  "search_attempts": [
+    {
+      "attempt": 1,
+      "validated_hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "hypothesis": "Combining substitutions with positive matched associations (N146D, V163A, I171V, K101E) may yield variants with fluorescence above the 2.5 threshold.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "N146D",
+              "V163A",
+              "I171V",
+              "K101E",
+              "T38A",
+              "I123V"
+            ],
+            "min_required_matches": 2
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:V163A",
+            "sub:I171V",
+            "sub:K101E",
+            "sub:T38A",
+            "sub:I123V"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Proposed variants carrying at least two of these substitutions would be predicted to show elevated fluorescence relative to the global median.",
+          "limitations": "Associations are observational and matched by mutation count only; no causal or epistatic inference is made."
+        },
+        {
+          "hypothesis_id": "H2",
+          "hypothesis": "Variants near the high-fitness parent T62A:K131E:N170D may retain high fluorescence with small sequence changes.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Nearby variants within two substitutions of this parent would be expected to show fluorescence near or above the threshold.",
+          "limitations": "Single high-fitness record; local neighborhood effects are untested and may not generalize."
+        },
+        {
+          "hypothesis_id": "H3",
+          "hypothesis": "Variants enriched at positions 146, 163, and 171 may show elevated fluorescence when substitutions occur at these sites.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              163,
+              171
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "N146D",
+              "V163A",
+              "I171V"
+            ]
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:V163A",
+            "sub:I171V"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Candidates with substitutions at two or more of these positions would be predicted to exceed the threshold more often than baseline.",
+          "limitations": "Site-level associations may reflect mutation-count confounding; exploratory and not causal."
+        }
+      ],
+      "candidate_counts_by_hypothesis": [
+        {
+          "hypothesis_id": "H1",
+          "strategy": "combine_substitutions",
+          "matched_count": 74,
+          "failure_reason": null
+        },
+        {
+          "hypothesis_id": "H2",
+          "strategy": "local_parent_optimization",
+          "matched_count": 4,
+          "failure_reason": null
+        },
+        {
+          "hypothesis_id": "H3",
+          "strategy": "site_focused_exploration",
+          "matched_count": 73,
+          "failure_reason": null
+        }
+      ],
+      "deduplicated_matches": 135,
+      "coverage_fraction": 0.0031605562579013905,
+      "matched_set_sha256": "5bb3ae40f2c420384d5d244da5493af764df4438809708789d9a1c5f043525f2",
+      "failure_reason": null
+    }
+  ],
+  "search_summary": {
+    "pool_size": 42714,
+    "excluded_already_measured": 0,
+    "usable_pool_size": 42714,
+    "attempts": [
+      {
+        "attempt": 1,
+        "validated_hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Combining substitutions with positive matched associations (N146D, V163A, I171V, K101E) may yield variants with fluorescence above the 2.5 threshold.",
+            "strategy": "combine_substitutions",
+            "strategy_parameters": {
+              "preferred_substitutions": [
+                "N146D",
+                "V163A",
+                "I171V",
+                "K101E",
+                "T38A",
+                "I123V"
+              ],
+              "min_required_matches": 2
+            },
+            "supporting_evidence": [
+              "sub:N146D",
+              "sub:V163A",
+              "sub:I171V",
+              "sub:K101E",
+              "sub:T38A",
+              "sub:I123V"
+            ],
+            "exploratory": false,
+            "expected_outcome": "Proposed variants carrying at least two of these substitutions would be predicted to show elevated fluorescence relative to the global median.",
+            "limitations": "Associations are observational and matched by mutation count only; no causal or epistatic inference is made."
+          },
+          {
+            "hypothesis_id": "H2",
+            "hypothesis": "Variants near the high-fitness parent T62A:K131E:N170D may retain high fluorescence with small sequence changes.",
+            "strategy": "local_parent_optimization",
+            "strategy_parameters": {
+              "parent_variant_ids": [
+                "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+              ],
+              "max_hamming_distance": 2
+            },
+            "supporting_evidence": [
+              "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Nearby variants within two substitutions of this parent would be expected to show fluorescence near or above the threshold.",
+            "limitations": "Single high-fitness record; local neighborhood effects are untested and may not generalize."
+          },
+          {
+            "hypothesis_id": "H3",
+            "hypothesis": "Variants enriched at positions 146, 163, and 171 may show elevated fluorescence when substitutions occur at these sites.",
+            "strategy": "site_focused_exploration",
+            "strategy_parameters": {
+              "target_positions": [
+                146,
+                163,
+                171
+              ],
+              "min_required_matches": 2,
+              "preferred_substitutions": [
+                "N146D",
+                "V163A",
+                "I171V"
+              ]
+            },
+            "supporting_evidence": [
+              "sub:N146D",
+              "sub:V163A",
+              "sub:I171V"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Candidates with substitutions at two or more of these positions would be predicted to exceed the threshold more often than baseline.",
+            "limitations": "Site-level associations may reflect mutation-count confounding; exploratory and not causal."
+          }
+        ],
+        "candidate_counts_by_hypothesis": [
+          {
+            "hypothesis_id": "H1",
+            "strategy": "combine_substitutions",
+            "matched_count": 74,
+            "failure_reason": null
+          },
+          {
+            "hypothesis_id": "H2",
+            "strategy": "local_parent_optimization",
+            "matched_count": 4,
+            "failure_reason": null
+          },
+          {
+            "hypothesis_id": "H3",
+            "strategy": "site_focused_exploration",
+            "matched_count": 73,
+            "failure_reason": null
+          }
+        ],
+        "deduplicated_matches": 135,
+        "coverage_fraction": 0.0031605562579013905,
+        "matched_set_sha256": "5bb3ae40f2c420384d5d244da5493af764df4438809708789d9a1c5f043525f2",
+        "failure_reason": null
+      }
+    ],
+    "deduplicated_matches": 135,
+    "coverage_fraction": 0.0031605562579013905,
+    "search_revisions": 0,
+    "revision_error": null,
+    "fallback": {
+      "triggered": false,
+      "reason": null,
+      "scored": 0,
+      "selected": 0
+    },
+    "total_scored": 135,
+    "batch_size": 1024,
+    "scoring_and_selection_seconds": 0.003240699996240437
+  },
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+      "mutant": "T38S:K101E:V163A",
+      "mutation_count": "3",
+      "predicted_fitness": 4.060413360595703,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and V163A, both allowed evidence, and the Ridge model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among T38S, K101E and V163A could alter outcomes; historical associations are observational.",
+      "limitations": "Scores are Ridge predictions, not measured fitness; matched associations are by mutation count only and do not establish causal effects."
+    },
+    {
+      "rank": 2,
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "mutant": "T38A:M153I:I171V:S175N",
+      "mutation_count": "4",
+      "predicted_fitness": 4.038768768310547,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 favors combinations of positively associated substitutions; this candidate includes T38A and I171V, both allowed evidence, and receives a high model score. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with M153I and S175N are unmodeled; observational associations may not transfer.",
+      "limitations": "Ridge predictions carry uncertainty and are not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 3,
+      "experiment_variant_id": "bc629c21734bf9bdb55032625011279c40fec9d91d10e1f3abc977774fa0e4d4",
+      "mutant": "H25R:V163A:I171V",
+      "mutation_count": "3",
+      "predicted_fitness": 3.9268798828125,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1",
+        "H3"
+      ],
+      "strategy": [
+        "combine_substitutions",
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypotheses H1 and H3 support combining positively associated substitutions and site-focused positions; this candidate carries I171V and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Scores are Ridge predictions with uncertainty; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 4,
+      "experiment_variant_id": "c82321f57106a9b4b0c72bb0038b089d791a09a9162c3ef208a06f6677395064",
+      "mutant": "N146D:V163A:L236P",
+      "mutation_count": "3",
+      "predicted_fitness": 3.924480438232422,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1",
+        "H3"
+      ],
+      "strategy": [
+        "combine_substitutions",
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with L236P are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational."
+    },
+    {
+      "rank": 5,
+      "experiment_variant_id": "663b40f6824e585676f44b34204bb05c743a1fe28b668cc257d65cee304119eb",
+      "mutant": "K101E:K158E:N170D:I171V",
+      "mutation_count": "4",
+      "predicted_fitness": 3.915508270263672,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:K101E"
+      ],
+      "potential_risks": "Background dependence and interactions with K158E and N170D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 6,
+      "experiment_variant_id": "97435c79b500bc150e1726d59e4d849aa1971878724864c3b9fb6fd47c814818",
+      "mutant": "Y39H:N146S:V163A",
+      "mutation_count": "3",
+      "predicted_fitness": 3.8768997192382812,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 146, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with Y39H and N146S are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 7,
+      "experiment_variant_id": "54b2df4f24996936547f973fc690182c1f211c5d80dc2e8f00fcab03a96ff3be",
+      "mutant": "H139R:V163L:I171V:I229V",
+      "mutation_count": "4",
+      "predicted_fitness": 3.8698501586914062,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H139R, V163L and I229V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 8,
+      "experiment_variant_id": "5cb6e1a4dd0bc4fb15317ebd01e5fef901781faaa027f09845632c262a29f6df",
+      "mutant": "N146D:V163G:Q184K",
+      "mutation_count": "3",
+      "predicted_fitness": 3.8467941284179688,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries N146D and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with V163G and Q184K are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 9,
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "mutant": "T38A:K41R:K79R:H81Y:V163A",
+      "mutation_count": "5",
+      "predicted_fitness": 3.84228515625,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with K41R, K79R and H81Y are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 10,
+      "experiment_variant_id": "b7dd0f966abcd0d5b718dac3544a7e97037ecfb4cb83ff65ca401e14aacb872b",
+      "mutant": "H25R:V68A:K101E:N144S:N146D",
+      "mutation_count": "5",
+      "predicted_fitness": 3.8380584716796875,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R, V68A and N144S are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 11,
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "mutant": "V163A:N164I:I171V",
+      "mutation_count": "3",
+      "predicted_fitness": 3.8187408447265625,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1",
+        "H3"
+      ],
+      "strategy": [
+        "combine_substitutions",
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries V163A and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N164I are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 12,
+      "experiment_variant_id": "4cac1788ced0b91e8b678b712c551927c6e6476522e2f73efe54b7fdf6138694",
+      "mutant": "D117G:Y151C:V163G:I171V",
+      "mutation_count": "4",
+      "predicted_fitness": 3.81170654296875,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with D117G, Y151C and V163G are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 13,
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "mutant": "T38A:K101E",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7928009033203125,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and K101E, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and K101E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 14,
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "mutant": "T38A:I171V",
+      "mutation_count": "2",
+      "predicted_fitness": 3.790660858154297,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and I171V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 15,
+      "experiment_variant_id": "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+      "mutant": "E5V:T38A:N146D",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7800216674804688,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with E5V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 16,
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "mutant": "N146D:I171V",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7762908935546875,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1",
+        "H3"
+      ],
+      "strategy": [
+        "combine_substitutions",
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions between N146D and I171V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 17,
+      "experiment_variant_id": "fcdf46e45b000b0e2a4886429aaba436d603e9bcc86b0f82c0caafa3e99b2262",
+      "mutant": "T38A:F71L:K107E:V163A",
+      "mutation_count": "4",
+      "predicted_fitness": 3.762706756591797,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with F71L and K107E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 18,
+      "experiment_variant_id": "5e70bfe0a206c290f91367a21adbe187e79c327f6c62d7f8634eaad79fae01d8",
+      "mutant": "N144D:V163A:I171T",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7580490112304688,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 171, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N144D and I171T are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "rank": 19,
+      "experiment_variant_id": "247214770491f5ca2ca3dd1343124f4a20c9464d95c54feafd0761ec617ede10",
+      "mutant": "I123V:V163A:S202G",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7531814575195312,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries I123V and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I123V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with S202G are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "rank": 20,
+      "experiment_variant_id": "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+      "mutant": "T38A:N146D",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7527732849121094,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H1"
+      ],
+      "strategy": [
+        "combine_substitutions"
+      ],
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and N146D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    }
+  ],
+  "recommended_mutation_counts": {
+    "2": 4,
+    "3": 9,
+    "4": 5,
+    "5": 2
+  },
+  "scientific_reviews": [
+    {
+      "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and V163A, both allowed evidence, and the Ridge model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among T38S, K101E and V163A could alter outcomes; historical associations are observational.",
+      "limitations": "Scores are Ridge predictions, not measured fitness; matched associations are by mutation count only and do not establish causal effects."
+    },
+    {
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "scientific_rationale": "Hypothesis H1 favors combinations of positively associated substitutions; this candidate includes T38A and I171V, both allowed evidence, and receives a high model score. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with M153I and S175N are unmodeled; observational associations may not transfer.",
+      "limitations": "Ridge predictions carry uncertainty and are not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "bc629c21734bf9bdb55032625011279c40fec9d91d10e1f3abc977774fa0e4d4",
+      "scientific_rationale": "Hypotheses H1 and H3 support combining positively associated substitutions and site-focused positions; this candidate carries I171V and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Scores are Ridge predictions with uncertainty; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "c82321f57106a9b4b0c72bb0038b089d791a09a9162c3ef208a06f6677395064",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with L236P are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational."
+    },
+    {
+      "experiment_variant_id": "663b40f6824e585676f44b34204bb05c743a1fe28b668cc257d65cee304119eb",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:K101E"
+      ],
+      "potential_risks": "Background dependence and interactions with K158E and N170D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "97435c79b500bc150e1726d59e4d849aa1971878724864c3b9fb6fd47c814818",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 146, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with Y39H and N146S are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "54b2df4f24996936547f973fc690182c1f211c5d80dc2e8f00fcab03a96ff3be",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H139R, V163L and I229V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "5cb6e1a4dd0bc4fb15317ebd01e5fef901781faaa027f09845632c262a29f6df",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries N146D and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with V163G and Q184K are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with K41R, K79R and H81Y are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "b7dd0f966abcd0d5b718dac3544a7e97037ecfb4cb83ff65ca401e14aacb872b",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R, V68A and N144S are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries V163A and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N164I are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "4cac1788ced0b91e8b678b712c551927c6e6476522e2f73efe54b7fdf6138694",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with D117G, Y151C and V163G are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and K101E, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and K101E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and I171V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with E5V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions between N146D and I171V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "fcdf46e45b000b0e2a4886429aaba436d603e9bcc86b0f82c0caafa3e99b2262",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with F71L and K107E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "5e70bfe0a206c290f91367a21adbe187e79c327f6c62d7f8634eaad79fae01d8",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 171, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N144D and I171T are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "247214770491f5ca2ca3dd1343124f4a20c9464d95c54feafd0761ec617ede10",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries I123V and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I123V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with S202G are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and N146D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    }
+  ],
+  "elapsed_agent_seconds": 29.904956800004584,
+  "llm_calls": [
+    {
+      "phase": "hypotheses",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 2300,
+      "response_format": "json_object",
+      "input_bytes": 19936,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 7077,
+        "completion_tokens": 579,
+        "total_tokens": 7656
+      },
+      "status": "ok",
+      "elapsed_seconds": 3.6614586999930907
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 6400,
+      "response_format": "json_object",
+      "input_bytes": 11791,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 3965,
+        "completion_tokens": 2970,
+        "total_tokens": 6935
+      },
+      "status": "invalid_output",
+      "error": "critic prose must name only substitutions present in the candidate",
+      "elapsed_seconds": 12.403940799995326
+    },
+    {
+      "phase": "critic",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 6400,
+      "response_format": "json_object",
+      "input_bytes": 11894,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 3983,
+        "completion_tokens": 3278,
+        "total_tokens": 7261
+      },
+      "status": "ok",
+      "elapsed_seconds": 12.591075900010765
+    }
+  ],
+  "model_call_count": 3,
+  "real_api_call_count": 3,
+  "elapsed_seconds": 31.04232179999235
+}

@@ -1,7 +1,9 @@
 """Check recommendations and obtain bounded, attributed scientific review."""
 
 import math
+import re
 
+from data_processing import AMINO_ACIDS
 from features import ID
 from hypothesis_generator import EVIDENCE_REFS, VARIANT_ID, array, obj, text_field
 from llm_client import InvalidOutput
@@ -11,6 +13,7 @@ REVIEW_SCHEMA = obj({"reviews": array(obj({
     ID: VARIANT_ID, "scientific_rationale": text_field(300), "supporting_evidence": EVIDENCE_REFS,
     "potential_risks": text_field(260), "limitations": text_field(260),
 }), 1, 20)})
+MUTATION_MENTION = re.compile(rf"\b[{AMINO_ACIDS}][1-9][0-9]{{0,2}}[{AMINO_ACIDS}]\b", re.IGNORECASE)
 
 
 def validate_recommendations(rows, index, hypotheses, reference, matches, k):
@@ -37,13 +40,18 @@ def validate_recommendations(rows, index, hypotheses, reference, matches, k):
             "unique_recommendations": "passed", "finite_predictions": "passed", "hypothesis_provenance": "passed"}
 
 
-def validate_reviews(reviews, allowed):
+def validate_reviews(reviews, allowed, candidate_tokens):
     ids = [item[ID] for item in reviews]
     if len(ids) != len(allowed) or set(ids) != set(allowed):
         raise InvalidOutput("critic must review each original recommendation exactly once")
     for item in reviews:
-        if not set(item["supporting_evidence"]).issubset(allowed[item[ID]]):
+        key = item[ID]
+        if not set(item["supporting_evidence"]).issubset(allowed[key]):
             raise InvalidOutput("critic cites evidence outside the recommendation's hypothesis references")
+        for field in ("scientific_rationale", "potential_risks", "limitations"):
+            mentioned = {token.upper() for token in MUTATION_MENTION.findall(item[field])}
+            if not mentioned.issubset(candidate_tokens[key]):
+                raise InvalidOutput("critic prose must name only substitutions present in the candidate")
 
 
 def candidate_evidence(candidate, hypothesis, evidence, index):
@@ -88,6 +96,7 @@ def review_recommendations(client, instruction, recommendations, hypotheses, evi
         "evidence": {key: evidence[key] for key in sorted(cited)},
     }
     response = client.complete("critic", instruction, payload, REVIEW_SCHEMA, max_tokens=6400,
-                               validate=lambda result: validate_reviews(result["reviews"], allowed))
+                               validate=lambda result: validate_reviews(
+                                   result["reviews"], allowed, {key: index.tokens[key] for key in allowed}))
     by_id = {row[ID]: row for row in response["reviews"]}
     return [by_id[row[ID]] for row in recommendations]

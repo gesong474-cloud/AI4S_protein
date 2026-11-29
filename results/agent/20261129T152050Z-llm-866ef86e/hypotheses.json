@@ -1,0 +1,75 @@
+{
+  "mode": "llm",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "hypothesis": "Combining substitutions with positive matched associations (N146D, V163A, I171V, K101E) may yield variants with fluorescence above the 2.5 threshold.",
+      "strategy": "combine_substitutions",
+      "strategy_parameters": {
+        "preferred_substitutions": [
+          "N146D",
+          "V163A",
+          "I171V",
+          "K101E",
+          "T38A",
+          "I123V"
+        ],
+        "min_required_matches": 2
+      },
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A",
+        "sub:I171V",
+        "sub:K101E",
+        "sub:T38A",
+        "sub:I123V"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Proposed variants carrying at least two of these substitutions would be predicted to show elevated fluorescence relative to the global median.",
+      "limitations": "Associations are observational and matched by mutation count only; no causal or epistatic inference is made."
+    },
+    {
+      "hypothesis_id": "H2",
+      "hypothesis": "Variants near the high-fitness parent T62A:K131E:N170D may retain high fluorescence with small sequence changes.",
+      "strategy": "local_parent_optimization",
+      "strategy_parameters": {
+        "parent_variant_ids": [
+          "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+        ],
+        "max_hamming_distance": 2
+      },
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "exploratory": true,
+      "expected_outcome": "Nearby variants within two substitutions of this parent would be expected to show fluorescence near or above the threshold.",
+      "limitations": "Single high-fitness record; local neighborhood effects are untested and may not generalize."
+    },
+    {
+      "hypothesis_id": "H3",
+      "hypothesis": "Variants enriched at positions 146, 163, and 171 may show elevated fluorescence when substitutions occur at these sites.",
+      "strategy": "site_focused_exploration",
+      "strategy_parameters": {
+        "target_positions": [
+          146,
+          163,
+          171
+        ],
+        "min_required_matches": 2,
+        "preferred_substitutions": [
+          "N146D",
+          "V163A",
+          "I171V"
+        ]
+      },
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A",
+        "sub:I171V"
+      ],
+      "exploratory": true,
+      "expected_outcome": "Candidates with substitutions at two or more of these positions would be predicted to exceed the threshold more often than baseline.",
+      "limitations": "Site-level associations may reflect mutation-count confounding; exploratory and not causal."
+    }
+  ]
+}

@@ -182,7 +182,7 @@ For a real run, copy `.env.example` to `.env` or set the three variables in the 
 python src/run_agent.py --mode llm --k 20
 ```
 
-The real client sends JSON schema instructions and validates responses before using them. It uses a 45-second per-attempt timeout, up to three attempts per structured call, and explicit output token limits of 2,300 for hypotheses and 6,400 for the critic. The input is bounded to 24,000 UTF-8 bytes. The hypothesis prompt includes up to 20 observed variants, 12 measured single substitutions, 22 association records and six observed pairs. It excludes full sequence arrays. Each recommendation review receives only the applicable historical evidence references. Missing configuration or failed real calls are reported with the execution mode. The checked-in example run uses the deterministic `gfp-mock-v1` fixture and zero external API calls.
+The real client sends JSON schema instructions and validates responses before using them. For the official DeepSeek endpoint (`https://api.deepseek.com` with an optional `/v1`), it explicitly disables thinking mode when requesting a JSON object. It uses a 90-second per-attempt timeout, up to three attempts per structured call, and explicit output token limits of 2,300 for hypotheses and 6,400 for the critic. The input is bounded to 24,000 UTF-8 bytes. The hypothesis prompt includes up to 20 observed variants, 12 measured single substitutions, 22 association records and six observed pairs. It excludes full sequence arrays. Each recommendation review receives only the applicable historical evidence references. Missing configuration or failed real calls are reported with the execution mode. The preserved Mock run uses the deterministic `gfp-mock-v1` fixture and zero external API calls. [DeepSeek JSON output documentation](https://api-docs.deepseek.com/guides/json_mode/)
 
 ### Search, evidence and access
 
@@ -194,6 +194,12 @@ The only data and model inputs are the initial training CSV, the unlabeled candi
 
 The saved run contains `data_analysis.json`, `hypotheses.json`, `candidate_search_summary.json`, `candidate_predictions.csv`, `scientific_review.json`, `recommendations.csv` and `agent_trace.json`. The trace includes input hashes, decisions, candidate set fingerprints, match counts, retries, elapsed time and available API token usage. The recommendation and scored-candidate CSVs mark the execution mode. Predictions are unclipped Ridge estimates with unknown experimental candidate fitness.
 
-The study covers one recommendation round. Observational associations and model rankings can be sensitive to substitutions in the same background. Evidence-ID validation verifies attribution and applicability. Free-text review still requires scientific judgment.
+The study covers one recommendation round. Observational associations and model rankings can be sensitive to substitutions in the same background. Evidence-ID validation verifies attribution and applicability. The critic can cite same-site evidence, while a deterministic check rejects mutation names absent from a candidate in its prose. Free-text review still requires scientific judgment.
+
+### Verified DeepSeek run
+
+The [real run](results/agent/20261129T152050Z-llm-866ef86e) used the official DeepSeek endpoint and returned `deepseek-flash` for the hypothesis and critic requests. It completed in 31.04 seconds and used 21,852 tokens across three calls, including one rejected critic response. The three rules matched 74, 4 and 73 candidates. Ridge scored 135 distinct candidates, and a corrected critique reviewed all 20 nominations. The run used no search revisions or model-only fallback.
+
+The [previous Mock run](results/agent/20261129T144309Z-mock-96dee696) remains separate. It scored 3,119 candidates, of which 10 also matched the real DeepSeek plan. Both runs used the same locked Ridge predictor and candidate pool. The scored-set comparison shows the effect of the search decisions, with experimental candidate scores outside the scope of both runs.
 
 The example Mock run uses 3,000 measured variants and a pool of 42,714 unlabeled variants. Its three search rules match 14, 131 and 2,989 variants, with 3,119 distinct sequences scored and no fallback. Eighteen of the 20 recommendations contain a substitution at position 153. This concentration reflects the search and ranking used in this run. Real API evaluation requires the provider configuration described above.

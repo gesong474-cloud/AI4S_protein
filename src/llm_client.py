@@ -33,7 +33,7 @@ class LLMConfig:
     base_url: str
     model: str
     api_key: str = field(repr=False)
-    timeout_seconds: float = 45.0
+    timeout_seconds: float = 90.0
 
     @classmethod
     def from_environment(cls):
@@ -93,6 +93,8 @@ class BaseClient:
             call = {"phase": phase, "attempt": attempt, "mode": self.mode, "provider": self.provider,
                     "configured_model": self.model, "temperature": 0, "max_tokens": max_tokens,
                     "response_format": "json_object", "input_bytes": initial + len(correction.encode("utf-8"))}
+            if self.provider == "api.deepseek.com":
+                call["thinking"] = "disabled"
             try:
                 raw, used_model, usage = self.request(phase, messages, payload, max_tokens)
                 call.update(returned_model=used_model, usage=usage)
@@ -123,8 +125,11 @@ class APIClient(BaseClient):
     def request(self, phase, messages, payload, max_tokens):
         config = self._config
         endpoint = config.base_url if config.base_url.endswith("/chat/completions") else config.base_url + "/chat/completions"
-        body = json.dumps({"model": config.model, "messages": messages, "temperature": 0,
-                           "max_tokens": max_tokens, "response_format": {"type": "json_object"}}).encode()
+        options = {"model": config.model, "messages": messages, "temperature": 0,
+                   "max_tokens": max_tokens, "response_format": {"type": "json_object"}}
+        if self.provider == "api.deepseek.com":
+            options["thinking"] = {"type": "disabled"}
+        body = json.dumps(options).encode()
         request = Request(endpoint, data=body, headers={"Authorization": f"Bearer {config.api_key}",
                                                        "Content-Type": "application/json"}, method="POST")
         try:

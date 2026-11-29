@@ -1,0 +1,214 @@
+{
+  "mode": "llm",
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "reviews": [
+    {
+      "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and V163A, both allowed evidence, and the Ridge model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among T38S, K101E and V163A could alter outcomes; historical associations are observational.",
+      "limitations": "Scores are Ridge predictions, not measured fitness; matched associations are by mutation count only and do not establish causal effects."
+    },
+    {
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "scientific_rationale": "Hypothesis H1 favors combinations of positively associated substitutions; this candidate includes T38A and I171V, both allowed evidence, and receives a high model score. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with M153I and S175N are unmodeled; observational associations may not transfer.",
+      "limitations": "Ridge predictions carry uncertainty and are not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "bc629c21734bf9bdb55032625011279c40fec9d91d10e1f3abc977774fa0e4d4",
+      "scientific_rationale": "Hypotheses H1 and H3 support combining positively associated substitutions and site-focused positions; this candidate carries I171V and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Scores are Ridge predictions with uncertainty; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "c82321f57106a9b4b0c72bb0038b089d791a09a9162c3ef208a06f6677395064",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and V163A, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with L236P are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational."
+    },
+    {
+      "experiment_variant_id": "663b40f6824e585676f44b34204bb05c743a1fe28b668cc257d65cee304119eb",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:K101E"
+      ],
+      "potential_risks": "Background dependence and interactions with K158E and N170D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "97435c79b500bc150e1726d59e4d849aa1971878724864c3b9fb6fd47c814818",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 146, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with Y39H and N146S are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "54b2df4f24996936547f973fc690182c1f211c5d80dc2e8f00fcab03a96ff3be",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with H139R, V163L and I229V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "5cb6e1a4dd0bc4fb15317ebd01e5fef901781faaa027f09845632c262a29f6df",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries N146D and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with V163G and Q184K are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with K41R, K79R and H81Y are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "b7dd0f966abcd0d5b718dac3544a7e97037ecfb4cb83ff65ca401e14aacb872b",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries K101E and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions with H25R, V68A and N144S are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries V163A and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N164I are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "4cac1788ced0b91e8b678b712c551927c6e6476522e2f73efe54b7fdf6138694",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries I171V and same-site evidence at position 163, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with D117G, Y151C and V163G are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and K101E, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:K101E",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and K101E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and I171V, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and I171V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions with E5V are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "scientific_rationale": "Hypotheses H1 and H3 support positively associated substitutions and site-focused positions; this candidate carries N146D and I171V, both allowed evidence, and ranks highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and interactions between N146D and I171V are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "fcdf46e45b000b0e2a4886429aaba436d603e9bcc86b0f82c0caafa3e99b2262",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with F71L and K107E are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "5e70bfe0a206c290f91367a21adbe187e79c327f6c62d7f8634eaad79fae01d8",
+      "scientific_rationale": "Hypothesis H3 targets positions 146, 163 and 171; this candidate carries V163A and same-site evidence at position 171, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I171V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with N144D and I171T are unmodeled; site-level associations may reflect mutation-count confounding.",
+      "limitations": "Ridge predictions are uncertain and not measured fitness; H3 is exploratory and associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "247214770491f5ca2ca3dd1343124f4a20c9464d95c54feafd0761ec617ede10",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries I123V and V163A, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:I123V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and interactions with S202G are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    },
+    {
+      "experiment_variant_id": "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+      "scientific_rationale": "Hypothesis H1 combines substitutions with positive matched associations; this candidate carries T38A and N146D, both allowed evidence, and the model ranks it highly. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and interactions between T38A and N146D are unmodeled; observational associations may not transfer.",
+      "limitations": "Scores are Ridge predictions with uncertainty, not measured fitness; matched associations are observational and not causal."
+    }
+  ]
+}
