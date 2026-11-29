@@ -3,3 +3,5 @@ matplotlib==3.9.2
 scikit-learn==1.5.1
 scipy==1.13.1
 joblib==1.4.2
+jsonschema==4.23.0
+python-dotenv==0.21.0

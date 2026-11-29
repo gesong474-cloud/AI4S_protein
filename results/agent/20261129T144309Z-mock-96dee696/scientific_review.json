@@ -1,0 +1,195 @@
+{
+  "mode": "mock",
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "reviews": [
+    {
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "16a3dc8ba9c53e4f88c1d9340e6929980865b71ab2041169326e777213e93690",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "31271057b42310ce6959d37936744765b28bfde837e0e1fc39ae0e0f99d1b41a",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "7e963d0b01b8bbdde5a48b8c363c7db9668213ee774effaf93f85e7b34ed01ca",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "988bb100a7c8e25dc039052061fd445c24268d9c6835abd6b8c2a9ed04f7deaf",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "c43f3f127512dbd1c161f4c39034f6537000f51f59c327b737feff5f2818d407",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "35468eb4d69de2ec05d6f884cd3e32b442004a34030158026997e5b68957bd70",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "b67cc5e583a385b6551e93a3e358a68f80e5c94c274753af44cd5198a4df0170",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "ed218bb33b059e69ce51c7db6fde83c321c52ffdb308eddd7defa5fe8ef58ef1",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "ed123ab7699ef7d1f91dee7a8bedfcceb3103a1233ff8d598e480d7f142e9b5b",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V",
+        "sub:V163A"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "188402c6256113848737cae17ce8e1ac85e9f86145f2d854d06badd3117d0fa0",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "0bb1ef419a28b023a26c89cdbe7052cec7a3b3ee867101d116ee02fd779d5577",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "b7c8e965959273efdc0af9c7cfbb0acb33957323177c449bcf6698a215964e5c",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "6948d2ff768d126279092e6f586954183b026659e1ad29f36440cf1d2c2ff5d7",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:K162M"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "f475f91d2ad02b3b1443334a5078fc94c46fa74a85686b32ef50758b0c0e2ce0",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "4bcdfe33ff3be81825d8c155f844c463ee9c7f1a07fa77bbb8f4dfcd68e14204",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "63f09d6e564b9bf85bca878d172748a8c1490d7fc6dd33b73b97a58f1d2a366f",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "9e10fc47038bafe94dc6a5d3ca3576a2cf4985ac5065535db7012dad70af25a0",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    },
+    {
+      "experiment_variant_id": "090e1d8684d4b9a020664ea0e33d0b92d3b26df8258b07e732f1265b457f241e",
+      "scientific_rationale": "The candidate satisfies the recorded search rule and ranks highly by Ridge.",
+      "supporting_evidence": [
+        "sub:M153V"
+      ],
+      "potential_risks": "Effects may depend on the unmeasured substitution background.",
+      "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here."
+    }
+  ]
+}

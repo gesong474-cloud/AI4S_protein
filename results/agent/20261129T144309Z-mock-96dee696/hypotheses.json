@@ -1,0 +1,68 @@
+{
+  "mode": "mock",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "hypothesis": "Combine substitutions with favorable observed associations.",
+      "strategy": "combine_substitutions",
+      "strategy_parameters": {
+        "preferred_substitutions": [
+          "E111V",
+          "K162M",
+          "M153V",
+          "V163A"
+        ],
+        "min_required_matches": 2
+      },
+      "supporting_evidence": [
+        "sub:E111V",
+        "sub:K162M",
+        "sub:M153V",
+        "sub:V163A"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Identify candidates with predicted high GFP fluorescence.",
+      "limitations": "Observed associations may depend on background. Candidate fluorescence is unknown."
+    },
+    {
+      "hypothesis_id": "H2",
+      "hypothesis": "Explore a small Hamming neighborhood of high measured variants.",
+      "strategy": "local_parent_optimization",
+      "strategy_parameters": {
+        "parent_variant_ids": [
+          "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+          "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+        ],
+        "max_hamming_distance": 2
+      },
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Identify candidates with predicted high GFP fluorescence.",
+      "limitations": "Observed associations may depend on background. Candidate fluorescence is unknown."
+    },
+    {
+      "hypothesis_id": "H3",
+      "hypothesis": "Explore observed sites in alternate substitution backgrounds.",
+      "strategy": "site_focused_exploration",
+      "strategy_parameters": {
+        "target_positions": [
+          111,
+          162,
+          153
+        ],
+        "min_required_matches": 1
+      },
+      "supporting_evidence": [
+        "sub:E111V",
+        "sub:K162M",
+        "sub:M153V"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Identify candidates with predicted high GFP fluorescence.",
+      "limitations": "Observed associations may depend on background. Candidate fluorescence is unknown."
+    }
+  ]
+}

@@ -17,3 +17,4 @@ __pycache__/
 !/models/ridge.joblib
 !/models/fitness_predictor.joblib
 .gfp-model-test-*/
+.gfp-agent-test-*/

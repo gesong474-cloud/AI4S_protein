@@ -153,3 +153,47 @@ Pass the complete set of permitted labeled observations for a fixed-hyperparamet
 Independent test results and the failure-case audit are offline evaluation artifacts.
 
 The seed-42 run locked Ridge with `alpha=10` and the sparse-compatible `lsqr` solver. Spearman was 0.8131 on validation, 0.8082 on the independent test set and 0.5140 on its high-fitness subset. Ridge's test Top-20 hit rate was 0%, and its predictions ranged from −1.3898 to 4.1742. The forest achieved a 5% test Top-20 hit rate. These test observations are recorded for offline interpretation of the validation-locked models.
+
+## Stage 4 — single-round scientific agent
+
+The workflow analyzes current observations, obtains structured hypotheses, searches the unlabeled pool, scores exact matches with the locked Stage 3 Ridge predictor, and reviews the ranked recommendations. Each run writes to a new directory under `results/agent/`.
+
+| Component | Role |
+|---|---|
+| `data_analyst.py` | Summarize the current history, distinguish independently measured single substitutions, calculate matched count associations, and report supported observed pair presence |
+| `llm_client.py` and `hypothesis_generator.py` | Obtain up to three JSON hypotheses, validate strategies and evidence, and reject malformed responses |
+| `mutation_designer.py` | Find exact substitution combinations, true sequence Hamming neighborhoods, or changes at targeted reference positions |
+| `agent.py` | Deduplicate and score the matched set, apply the Stage 3 seed-42 ranking rule and record provenance |
+| `scientific_critic.py` and `run_agent.py` | Verify recommendation membership, sequence and evidence references, request structured review, and save the run |
+
+### Run modes
+
+Install the pinned dependencies in the existing Python 3.12 environment and run from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+python src/run_agent.py --mode mock --k 20
+python -m unittest discover -s tests -v
+```
+
+For a real run, copy `.env.example` to `.env` or set the three variables in the environment. Supply `LLM_API_KEY`, `LLM_BASE_URL` (for example, the provider's HTTPS URL ending in `/v1`), and `LLM_MODEL`. The endpoint must support OpenAI-compatible chat completions with JSON object output. Environment variables take precedence over the local `.env`.
+
+```sh
+python src/run_agent.py --mode llm --k 20
+```
+
+The real client sends JSON schema instructions and validates responses before using them. It uses a 45-second per-attempt timeout, up to three attempts per structured call, and explicit output token limits of 2,300 for hypotheses and 6,400 for the critic. The input is bounded to 24,000 UTF-8 bytes. The hypothesis prompt includes up to 20 observed variants, 12 measured single substitutions, 22 association records and six observed pairs. It excludes full sequence arrays. Each recommendation review receives only the applicable historical evidence references. Missing configuration or failed real calls are reported with the execution mode. The checked-in example run uses the deterministic `gfp-mock-v1` fixture and zero external API calls.
+
+### Search, evidence and access
+
+The evidence support threshold defaults to five and can be set with `--min-support`. Each matched substitution comparison holds the **exact** mutation count fixed, reports both sample counts, and flags comparisons below the support threshold. Pair-presence data can include other substitutions. Evidence IDs reference observations or statistical summaries, and proposed combinations remain hypotheses. The assay threshold is 2.5 and a measured wild-type score is unavailable.
+
+Validated strategy parameters determine what gets scored. The combination rule requires at least the requested number of preferred substitutions. Parent search uses sequence-to-parent Hamming distance. Site-focused search uses the required number of distinct target positions and, if supplied, at least one preferred substitution at those positions. The agent verifies reference residues, excludes previously measured variants and carries every matching hypothesis ID through scoring. If the exact set is smaller than k, the agent sends actual match counts and requests up to two revisions. A separate, labeled model-only fallback can fill remaining slots from the remaining pool. The critic leaves the ranking and membership fixed.
+
+The only data and model inputs are the initial training CSV, the unlabeled candidate CSV, the reference FASTA and metadata, and the saved Ridge model. The loader validates the exact candidate column allowlist, the model configuration and the sequence identifiers. The LLM receives structured data through two fixed prompts with no tools. Validation, test, Oracle, raw data and whole-dataset reports are outside the Agent's input interface. The tests check the loader and show that different valid Mock decisions send different candidates to the predictor.
+
+The saved run contains `data_analysis.json`, `hypotheses.json`, `candidate_search_summary.json`, `candidate_predictions.csv`, `scientific_review.json`, `recommendations.csv` and `agent_trace.json`. The trace includes input hashes, decisions, candidate set fingerprints, match counts, retries, elapsed time and available API token usage. The recommendation and scored-candidate CSVs mark the execution mode. Predictions are unclipped Ridge estimates with unknown experimental candidate fitness.
+
+The study covers one recommendation round. Observational associations and model rankings can be sensitive to substitutions in the same background. Evidence-ID validation verifies attribution and applicability. Free-text review still requires scientific judgment.
+
+The example Mock run uses 3,000 measured variants and a pool of 42,714 unlabeled variants. Its three search rules match 14, 131 and 2,989 variants, with 3,119 distinct sequences scored and no fallback. Eighteen of the 20 recommendations contain a substitution at position 153. This concentration reflects the search and ranking used in this run. Real API evaluation requires the provider configuration described above.

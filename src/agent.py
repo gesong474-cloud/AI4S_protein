@@ -1,0 +1,138 @@
+"""Single-round hypothesis-guided GFP recommendation workflow."""
+
+import hashlib
+from collections import Counter
+from time import perf_counter
+
+import numpy as np
+
+from data_analyst import analyze_history, evidence_index, prompt_summary
+from evaluate_fitness import SEED, tie_priority
+from features import ID
+from hypothesis_generator import generate_hypotheses
+from llm_client import LLMError
+from mutation_designer import CandidateIndex, merge_and_deduplicate_candidates
+from scientific_critic import review_recommendations, validate_recommendations
+
+MAX_SEARCH_REVISIONS = 2
+PREDICTION_FIELDS = (ID, "mutant", "sequence", "mutation_count", "predicted_fitness",
+                     "matched_hypothesis_ids", "matched_strategies", "selection_source")
+RECOMMENDATION_FIELDS = ("rank", ID, "mutant", "sequence", "mutation_count", "predicted_fitness",
+                         "hypothesis_ids", "strategy", "selection_source", "scientific_rationale",
+                         "supporting_evidence", "potential_risks", "limitations")
+SELECTION_RULE = ("Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. "
+                  "Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. "
+                  "Order the resulting recommendation set by the same ranking before review.")
+
+
+def fingerprint(ids):
+    return hashlib.sha256("\n".join(sorted(ids)).encode("ascii")).hexdigest()
+
+
+def score_candidates(ids, index, matches, predictor, source):
+    keys = sorted(ids)
+    if not keys:
+        return []
+    scores = np.asarray(predictor.predict((index.rows[key]["sequence"] for key in keys), batch_size=1024), dtype=float)
+    if scores.shape != (len(keys),) or not np.isfinite(scores).all():
+        raise ValueError("Predictor must return one finite score per sequence")
+    rows = []
+    for key, score in zip(keys, scores):
+        candidate = index.rows[key]
+        provenance = matches.get(key, [])
+        rows.append({
+            **{field: candidate[field] for field in (ID, "mutant", "sequence", "mutation_count")},
+            "predicted_fitness": float(score), "matched_hypothesis_ids": [label for label, _ in provenance],
+            "matched_strategies": [strategy for _, strategy in provenance], "selection_source": source,
+        })
+    return rows
+
+
+def ranked(rows):
+    keys = [row[ID] for row in rows]
+    scores = np.array([row["predicted_fitness"] for row in rows], dtype=float)
+    indices = np.lexsort((tie_priority(keys, SEED), -scores))
+    return [rows[i] for i in indices]
+
+
+def recommend(history, candidate_pool, predictor, k=20, *, reference, cutoff, client, prompts,
+              min_support=5, trace=None):
+    if not 1 <= k <= 20:
+        raise ValueError("k must be in the range 1-20 for one bounded scientific review")
+    trace = {} if trace is None else trace
+    started = perf_counter()
+    index = CandidateIndex(candidate_pool, history, reference)
+    trace.update({"seed": SEED, "history_size": len(history), "candidate_pool_size": index.pool_size,
+                  "excluded_already_measured": index.excluded_measured, "usable_pool_size": len(index.rows),
+                  "selection_rule": SELECTION_RULE})
+    if len(index.rows) < k:
+        raise ValueError(f"Only {len(index.rows)} unmeasured unique candidates are available for k={k}")
+    analysis = analyze_history(history, cutoff, min_support)
+    summary = prompt_summary(analysis)
+    evidence = evidence_index(summary)
+    trace["llm_input_data_summary"] = summary
+    rounds, previous = [], None
+    trace["search_attempts"] = rounds
+    revision_error = None
+    for attempt in range(MAX_SEARCH_REVISIONS + 1):
+        try:
+            hypotheses = generate_hypotheses(client, prompts["hypotheses"], summary, evidence, index.history,
+                                             reference, k, previous)
+        except LLMError as error:
+            if not rounds:
+                raise
+            revision_error = str(error)
+            break
+        matches, counts = merge_and_deduplicate_candidates(hypotheses, index)
+        report = {"attempt": attempt + 1, "validated_hypotheses": hypotheses,
+                  "candidate_counts_by_hypothesis": counts, "deduplicated_matches": len(matches),
+                  "coverage_fraction": len(matches) / len(index.rows),
+                  "matched_set_sha256": fingerprint(matches),
+                  "failure_reason": "fewer than k exact matches" if len(matches) < k else None}
+        rounds.append(report)
+        if len(matches) >= k:
+            break
+        previous = {key: report[key] for key in ("candidate_counts_by_hypothesis", "deduplicated_matches", "failure_reason")}
+        previous["previous_strategies"] = [
+            {key: item[key] for key in ("hypothesis_id", "strategy", "strategy_parameters")} for item in hypotheses]
+
+    score_start = perf_counter()
+    predictions = score_candidates(matches, index, matches, predictor, "hypothesis")
+    selected = ranked(predictions)[:k]
+    fallback = {"triggered": len(selected) < k, "reason": None, "scored": 0, "selected": 0}
+    if fallback["triggered"]:
+        remaining = set(index.rows) - set(matches)
+        rest = score_candidates(remaining, index, matches, predictor, "fallback")
+        extra = ranked(rest)[:k-len(selected)]
+        selected.extend(extra)
+        predictions.extend(rest)
+        fallback.update(reason="Validated hypotheses matched fewer than k after bounded search revisions",
+                        scored=len(rest), selected=len(extra))
+
+    selected = ranked(selected)
+    deterministic = validate_recommendations(selected, index, hypotheses, reference, matches, k)
+    search_summary = {
+        "pool_size": index.pool_size, "excluded_already_measured": index.excluded_measured,
+        "usable_pool_size": len(index.rows), "attempts": rounds,
+        "deduplicated_matches": len(matches), "coverage_fraction": len(matches) / len(index.rows),
+        "search_revisions": len(rounds) - 1 + int(revision_error is not None), "revision_error": revision_error,
+        "fallback": fallback, "total_scored": len(predictions), "batch_size": 1024,
+        "scoring_and_selection_seconds": perf_counter() - score_start,
+    }
+    trace.update({"search_summary": search_summary, "deterministic_checks": deterministic})
+    reviews = review_recommendations(client, prompts["critic"], selected, hypotheses, evidence, index)
+    recommendations = []
+    for rank, (row, review) in enumerate(zip(selected, reviews, strict=True), start=1):
+        recommendations.append({"rank": rank, **{key: row[key] for key in
+                               (ID, "mutant", "sequence", "mutation_count", "predicted_fitness", "selection_source")},
+                                "hypothesis_ids": row["matched_hypothesis_ids"], "strategy": row["matched_strategies"],
+                                **{key: value for key, value in review.items() if key != ID}})
+    trace.update({
+        "recommendations": [{key: value for key, value in row.items() if key != "sequence"}
+                            for row in recommendations],
+        "recommended_mutation_counts": dict(sorted(Counter(int(row["mutation_count"]) for row in selected).items())),
+        "scientific_reviews": reviews, "elapsed_agent_seconds": perf_counter() - started,
+    })
+    return {"analysis": analysis, "hypotheses": hypotheses, "search_summary": search_summary,
+            "predictions": ranked(predictions), "deterministic_checks": deterministic,
+            "reviews": reviews, "recommendations": recommendations}
