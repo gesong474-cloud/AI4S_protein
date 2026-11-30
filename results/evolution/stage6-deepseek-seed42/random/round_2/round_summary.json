@@ -1,0 +1,17 @@
+{
+  "method": "random",
+  "round": 2,
+  "history_count": 3040,
+  "remaining_count": 42674,
+  "remaining_ids_sha256": "2968e909b2aa7c06d489b7e0a2d2301f1bca219af2fa1588c7e0ce8da33f41d7",
+  "cumulative_budget": 40,
+  "best_observed_fitness": 4.0308440072400025,
+  "best_observed_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+  "history_sha256": "bb29546169c27defb40c060a63388e58a1838982aaa9b87f6852abeba6461c37",
+  "predictor_sha256": null,
+  "receipt_status": "new_receipt",
+  "receipt_sha256": "7e88dfb3c502a9dc024e43dc699abafb76c88ba97ea912f9bf834e18d075aad2",
+  "fit_seconds": null,
+  "post_lock_seconds": 1.1246162000170443,
+  "previous_predictor_sha256": null
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "phase": "hypotheses",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 3200,
+    "response_format": "json_object",
+    "input_bytes": 17580,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 5927,
+      "completion_tokens": 687,
+      "total_tokens": 6614
+    },
+    "status": "ok",
+    "elapsed_seconds": 3.8239343999885023
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 6188,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 1528,
+      "total_tokens": 3503
+    },
+    "status": "invalid_output",
+    "error": "JSON schema rejected the response (maxLength)",
+    "elapsed_seconds": 8.378247199987527
+  },
+  {
+    "phase": "critic",
+    "attempt": 2,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 6320,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 1301,
+      "total_tokens": 3301
+    },
+    "status": "ok",
+    "elapsed_seconds": 7.186944399989443
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 6158,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1945,
+      "completion_tokens": 1285,
+      "total_tokens": 3230
+    },
+    "status": "ok",
+    "elapsed_seconds": 8.263977199996589
+  }
+]

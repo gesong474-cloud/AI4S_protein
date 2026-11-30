@@ -1,0 +1,116 @@
+{
+  "format_version": 1,
+  "code_commit": "973193789ef5ac87cbc11850cd8e17d09a3bc129",
+  "source_files_sha256": {
+    "knowledge/amino_acid_properties.json": "844c7fc851f946bebb0ae92d59e2d498e2230b164c9e8e32039a1a258a059168",
+    "knowledge/mutation_rules.json": "1dc09c75b8444030ddcb895b0ab240a1c1e6ff3f19764ae0812f88a2ef430cd0",
+    "knowledge/sources.json": "36389cde5e4a1d67759c7235fbc98192d62f20036fe3712c00720770bf195c10",
+    "prompts/critic_prompt.txt": "de2790bad9a4d63cb8e0e3d2c3adb2e4c0e676bfc47aea11fa15b8ac3680f356",
+    "prompts/hypothesis_prompt.txt": "72843c17926c91c1f587bb3b80206499c86925f751d7c75a0dfead737b660e8a",
+    "prompts/knowledge_critic_prompt.txt": "85231d68712f1180559d97cb68e0b07fe7ca415ab44c6144a5c8e129bb56b359",
+    "prompts/knowledge_hypothesis_prompt.txt": "adc1754965a67847539f342e10219d9bd246cc0bccfbe2fbd6d2561877417697",
+    "src/agent.py": "bdcfec65ace55f43bec1f0e8fcc6a304c0b40974f6f8345a0acb55f0c0feb309",
+    "src/compare_knowledge.py": "2c8330dfb9a3f9c8d7f21d43366e65cd1eb879745c95989c28b69fbd04a55e55",
+    "src/data_analyst.py": "4bf893500fe9cef3d829fcb9be29e4f2cf66c22b9bb143e46b5f312f451b64ae",
+    "src/data_processing.py": "795087cab13d4b95dbfa37fc93ea21456ca8d46d81ad7112302ef971e8b6f6a7",
+    "src/data_split.py": "748ddb183d04582721863369bc47759d32580586d16b676d723f3e8a1b5c58f8",
+    "src/eda.py": "57e9a2e3256718d6b430b739706cc0daa407ea84067e37731c1675608419a29d",
+    "src/evaluate_fitness.py": "6fc3ee182a4df06314b75fb9bd78afb97ba983290e8b4236492b634f9a4563b1",
+    "src/evolution.py": "ae2557aa76b4d1988987ce95e4cb0c33d2a2c19644bdb70d7de7363883fb03b0",
+    "src/evolution_files.py": "91834c7384b80f3990327ebb61667a301c207877def26bfd507aa197865dc497",
+    "src/evolution_report.py": "271c711f4e09c75267ea4f6cad70ef3d76fb2e765c4af1d6d79e8e4841eff25e",
+    "src/experiment_feedback.py": "09d4a84f7ea50457d2f5a42510a0848838b82f0f7b17117cf20fe007163f64a7",
+    "src/features.py": "bc06f4f5e2bfaa94f1d5b50915b279b344b2eaef4df227d1a902121ab5e43797",
+    "src/fitness_model.py": "03418349be90b7d8715e7a3b09a03eef0060e8021ba614154675961b764a7ab2",
+    "src/hypothesis_generator.py": "a683575d451cfa54935cf50541ace904ed31b7ab3a3828db5b0620e0f6af3f3f",
+    "src/knowledge_graph.py": "6a89d97536246674107d07c4eec25afe035fc7eecc60ab544798dacc3755dd54",
+    "src/knowledge_retriever.py": "74734096035e235d62a87e89fb456ae2b6ce842bd19ab01850e1fb1ef9c0f42d",
+    "src/llm_client.py": "21dda7daab055caa669abd4e8385899245d1b35c5ecccc9943a721c7daa6c763",
+    "src/mutation_annotation.py": "35c0f7b38e745f841297cddbdc68f17a9ee605d636c069336419d9ffa3512e8d",
+    "src/mutation_designer.py": "2a1804b486428d6dc65c92db9c10a4cd809d1192ac0fc643b0457b29bc1f4e7f",
+    "src/oracle.py": "8ee4cbed1b3eecda03ca3560896cecb73f7ad5cef483c5541dda8322d06614f5",
+    "src/run_agent.py": "d7fd6f77f56f1a9f49d59909af394fbbbc248531f82986da64c359ae9f16d615",
+    "src/run_evolution.py": "f69daaa9b6c1b4ab6d3c83447516f87a4a1bf14a3ab4d6fa8d78e8eca0934a6c",
+    "src/scientific_critic.py": "04b1460f41a94c38b844cef6d7340f8578d7a83aac465d48c7a9582cb5f509aa",
+    "src/train_fitness.py": "4e44cf8a3b2fd81192db44284314d4b6f99214c864387c440df8b777d03d8dbc",
+    "requirements.txt": "3900f09ac04d7efe31ecaaf2616dcc57a75f6a8f0cd12c307364d8e34d4f6d91"
+  },
+  "software_versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "joblib": "1.4.2",
+    "matplotlib": "3.9.2",
+    "biopython": "1.85",
+    "networkx": "3.3",
+    "jsonschema": "4.23.0"
+  },
+  "input_files_sha256": {
+    "data/splits/train_initial.csv": "8a581a9f51f01fdd16a887cfb6bb5c00c1e78908989a45301586ba528ca01054",
+    "data/splits/candidate_pool.csv": "94fe4536a2dca0aab2f203fbd8e6f85e981b57f9e029b358003438801889fc14",
+    "data/processed/gfp_wildtype.fasta": "2f7ef468edac9a00aab7658250d3b9ec94a96b0b3fbd5087ea561a2673cea23f",
+    "data/processed/gfp_metadata.json": "9257639c1f71f90565a5f378c9fc17c22ee368ea4567438009e7336ec97e1ca9",
+    "models/fitness_predictor.joblib": "5924b918b454ecaf38d66d05b082b74a4c7916d5b49178dda8cc1cd44ca12af7"
+  },
+  "seed": 42,
+  "rounds": 3,
+  "budget_per_round": 20,
+  "method_order": [
+    "random",
+    "model_only",
+    "llm_agent",
+    "knowledge_agent"
+  ],
+  "initial_history_size": 3000,
+  "model": {
+    "family": "ridge",
+    "encoding": "position-major one-hot",
+    "parameters": {
+      "alpha": 10,
+      "solver": "lsqr",
+      "tol": 1e-07,
+      "max_iter": 3000
+    }
+  },
+  "llm": {
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "response_format": "json_object",
+    "thinking": "disabled",
+    "prompt_input_bytes": 48000,
+    "hypothesis_max_tokens": 3200,
+    "critic_max_tokens": 8500,
+    "timeout_seconds": 90.0,
+    "max_client_attempts": 3,
+    "max_search_revisions": 2,
+    "critic_batch_size": 10,
+    "min_matched_support": 5
+  },
+  "thresholds": {
+    "high": 2.5,
+    "elite": 3.7646905000624997,
+    "initial_best": 4.0308440072400025,
+    "initial_mean": 2.6515651030772736,
+    "initial_best_variant": {
+      "experiment_variant_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+      "mutant": "T62A:K131E:N170D",
+      "fitness": 4.0308440072400025
+    },
+    "elite_definition": "Initial training fitness 95th percentile, linear quantile, inclusive hit",
+    "error_case_absolute_residual": 0.5,
+    "error_case_limit": 5
+  },
+  "random_policy": "PCG64 SeedSequence([seed, 0, round]); sorted remaining IDs, uniform without replacement",
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "failure_policy": {
+    "initial_hypothesis_error": "Model-only full round fallback",
+    "search_shortfall": "Keep validated matches, fill remaining slots with model-only fallback",
+    "critic_error": "Keep deterministically verified locked recommendations and record missing reviews",
+    "interrupted_locked_selection": "Keep immutable list and mark any missing review as incomplete",
+    "oracle_recovery": "Reuse the atomic method-round receipt without charging the budget again"
+  },
+  "oracle_protocol": "Lock all four lists first; child process opens protected labels and commits one selected-only receipt per method-round"
+}

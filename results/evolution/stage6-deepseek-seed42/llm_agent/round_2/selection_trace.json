@@ -1,0 +1,1313 @@
+{
+  "method": "llm_agent",
+  "round": 2,
+  "seed": 42,
+  "history_size": 3020,
+  "candidate_pool_size": 42694,
+  "excluded_already_measured": 0,
+  "usable_pool_size": 42694,
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "recent_experimental_feedback": {
+    "recent_measurements": [
+      {
+        "evidence_id": "feedback:R1:01",
+        "rank": 1,
+        "experiment_variant_id": "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17",
+        "mutant": "A37T:I128V:Y145H:V163A:S175G",
+        "mutation_count": 5,
+        "experimental_fitness": 3.71964860095,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:02",
+        "rank": 2,
+        "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+        "mutant": "T38S:K101E:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.72754195084,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:03",
+        "rank": 3,
+        "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+        "mutant": "T38A:M153I:I171V:S175N",
+        "mutation_count": 4,
+        "experimental_fitness": 3.7136710910300006,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:04",
+        "rank": 4,
+        "experiment_variant_id": "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81",
+        "mutant": "T43A:I128F:D129G:V163A:N198S",
+        "mutation_count": 5,
+        "experimental_fitness": 3.87860795448,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:05",
+        "rank": 5,
+        "experiment_variant_id": "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "mutant": "K3R:T62A:D129G:V163A:K214E",
+        "mutation_count": 5,
+        "experimental_fitness": 3.953950192,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:06",
+        "rank": 6,
+        "experiment_variant_id": "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50",
+        "mutant": "E5D:M153T:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.86788975058,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:07",
+        "rank": 7,
+        "experiment_variant_id": "16a3dc8ba9c53e4f88c1d9340e6929980865b71ab2041169326e777213e93690",
+        "mutant": "T118A:M153T:V163A:T186P:K214M",
+        "mutation_count": 5,
+        "experimental_fitness": 3.2569323690400003,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:08",
+        "rank": 8,
+        "experiment_variant_id": "7e963d0b01b8bbdde5a48b8c363c7db9668213ee774effaf93f85e7b34ed01ca",
+        "mutant": "N105S:M153T:V163A:E172G",
+        "mutation_count": 4,
+        "experimental_fitness": 3.92711662809,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:09",
+        "rank": 9,
+        "experiment_variant_id": "988bb100a7c8e25dc039052061fd445c24268d9c6835abd6b8c2a9ed04f7deaf",
+        "mutant": "M153T:V163A",
+        "mutation_count": 2,
+        "experimental_fitness": 3.79090648127,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:10",
+        "rank": 10,
+        "experiment_variant_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+        "mutant": "V163A:S175R",
+        "mutation_count": 2,
+        "experimental_fitness": 4.10786742178,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:11",
+        "rank": 11,
+        "experiment_variant_id": "466c31e12dcb008b2d4ec5778a13da8c63cc972db2e80425bb5dccac12832058",
+        "mutant": "Y39H:N144D:Q157R:V163A",
+        "mutation_count": 4,
+        "experimental_fitness": 3.83508260194,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:12",
+        "rank": 12,
+        "experiment_variant_id": "4d6a7394bc3fa29e0732522efb9b5bcae54343250d97929b6b997946673b9cef",
+        "mutant": "E32G:V163A:I229V",
+        "mutation_count": 3,
+        "experimental_fitness": 3.77581341032,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:13",
+        "rank": 13,
+        "experiment_variant_id": "e6a9a826199372d7f2a287c0650d6ba27002b0efe44485eeee91d8c8570c85ff",
+        "mutant": "Y39N:V163A:N212D",
+        "mutation_count": 3,
+        "experimental_fitness": 3.73775171235,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:14",
+        "rank": 14,
+        "experiment_variant_id": "bc629c21734bf9bdb55032625011279c40fec9d91d10e1f3abc977774fa0e4d4",
+        "mutant": "H25R:V163A:I171V",
+        "mutation_count": 3,
+        "experimental_fitness": 3.88256803944,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:15",
+        "rank": 15,
+        "experiment_variant_id": "a79cb5bbbca4e511fb50311404aad190ffb04505b5784904dc086b480b3fab54",
+        "mutant": "V163A:F223Y:I229V",
+        "mutation_count": 3,
+        "experimental_fitness": 4.01931458259,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:16",
+        "rank": 16,
+        "experiment_variant_id": "f29b3cb058f77ed921005a571f3846966a367edea29f509997a8d49291a5aedd",
+        "mutant": "V163A:T230P",
+        "mutation_count": 2,
+        "experimental_fitness": 3.8300325943,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:17",
+        "rank": 17,
+        "experiment_variant_id": "c82321f57106a9b4b0c72bb0038b089d791a09a9162c3ef208a06f6677395064",
+        "mutant": "N146D:V163A:L236P",
+        "mutation_count": 3,
+        "experimental_fitness": 3.78260010157,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:18",
+        "rank": 18,
+        "experiment_variant_id": "faaf27015e99a3522c3604b43438b200f28fa59ee49829b9811f1e392748c749",
+        "mutant": "D117G:I128T:V163A:L194P",
+        "mutation_count": 4,
+        "experimental_fitness": 3.74635025101,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:19",
+        "rank": 19,
+        "experiment_variant_id": "2809c847c79e2cb23a64e8a36fba5872a326b96f91ff6493d4467c77fcfba99c",
+        "mutant": "K3R:D129G:V163A:N198Y",
+        "mutation_count": 4,
+        "experimental_fitness": 3.70464699268,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R1:20",
+        "rank": 20,
+        "experiment_variant_id": "a40d04de48681e4c28601b175ed821ffd2bb9403ce108646b0dceaa25d53a636",
+        "mutant": "A87S:V163A:K214E",
+        "mutation_count": 3,
+        "experimental_fitness": 3.82490612607,
+        "hypothesis_ids": [
+          "R1:H3"
+        ],
+        "selection_source": "hypothesis"
+      }
+    ],
+    "previous_hypotheses": [
+      {
+        "hypothesis_id": "R1:H1",
+        "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5), since each was individually observed high.",
+        "strategy": "combine_substitutions",
+        "strategy_parameters": {
+          "preferred_substitutions": [
+            "L44M",
+            "D234Y",
+            "G4A",
+            "G232A"
+          ],
+          "min_required_matches": 2,
+          "max_total_mutations": 4
+        }
+      },
+      {
+        "hypothesis_id": "R1:H2",
+        "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence, as local sequence neighbors of a high-fitness parent.",
+        "strategy": "local_parent_optimization",
+        "strategy_parameters": {
+          "parent_variant_ids": [
+            "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "max_hamming_distance": 2,
+          "max_total_mutations": 5
+        }
+      },
+      {
+        "hypothesis_id": "R1:H3",
+        "hypothesis": "Variants carrying high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+        "strategy": "site_focused_exploration",
+        "strategy_parameters": {
+          "target_positions": [
+            146,
+            38,
+            163
+          ],
+          "min_required_matches": 1,
+          "preferred_substitutions": [
+            "N146D",
+            "T38A",
+            "V163A"
+          ],
+          "max_total_mutations": 5
+        }
+      }
+    ],
+    "representative_successes": [
+      "feedback:R1:10"
+    ],
+    "representative_failures": [],
+    "hypothesis_outcomes": [
+      {
+        "hypothesis_id": "R1:H1",
+        "status": "unavailable",
+        "matched_count": 0,
+        "n": 0,
+        "mean": null,
+        "max": null,
+        "high_fraction": null,
+        "elite_fraction": null,
+        "mae": null
+      },
+      {
+        "hypothesis_id": "R1:H2",
+        "status": "unavailable",
+        "matched_count": 4,
+        "n": 0,
+        "mean": null,
+        "max": null,
+        "high_fraction": null,
+        "elite_fraction": null,
+        "mae": null
+      },
+      {
+        "hypothesis_id": "R1:H3",
+        "status": "measured",
+        "matched_count": 1102,
+        "n": 20,
+        "mean": 3.8041599426165,
+        "max": 4.10786742178,
+        "high_fraction": 1.0,
+        "elite_fraction": 0.65,
+        "mae": 0.19720342993964057
+      }
+    ],
+    "prediction_error_examples": [
+      [
+        "feedback:R1:07",
+        4.011928558349609,
+        0.7549961893096091
+      ]
+    ],
+    "search_outcome": {
+      "coverage_fraction": 0.025893149786955096,
+      "fallback_count": 0,
+      "scored": 1106
+    },
+    "current_best": {
+      "experiment_variant_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+      "mutant": "V163A:S175R",
+      "experimental_fitness": 4.10786742178
+    },
+    "unresolved_hypotheses": [
+      "R1:H1",
+      "R1:H2"
+    ],
+    "unresolved_question": "Can the proposed substitutions transfer to unmeasured sequence backgrounds?"
+  },
+  "llm_input_data_summary": {
+    "global": {
+      "n": 3020,
+      "mean": 2.6591981814848182,
+      "median": 3.3132715564549997,
+      "min": 1.2927631864700002,
+      "max": 4.10786742178,
+      "sample_sd": 1.0641960975523324,
+      "high_fraction": 0.5804635761589404,
+      "quantiles": {
+        "0.01": 1.3001810911552,
+        "0.05": 1.3010299896680002,
+        "0.25": 1.430897264945,
+        "0.5": 3.3132715564549997,
+        "0.75": 3.62251585362,
+        "0.95": 3.7698704873114997,
+        "0.99": 3.8819345033772
+      }
+    },
+    "threshold": 2.5,
+    "min_support": 5,
+    "mutation_counts": {
+      "1": 63,
+      "2": 744,
+      "3": 724,
+      "4": 549,
+      "5": 400,
+      "6": 269,
+      "7": 127,
+      "8": 77,
+      "9": 38,
+      "10": 19,
+      "11": 5,
+      "12": 4,
+      "13": 1
+    },
+    "top": [
+      {
+        "evidence_id": "observed:ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+        "experiment_variant_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+        "mutant": "V163A:S175R",
+        "mutation_count": 2,
+        "experimental_fitness": 4.10786742178
+      },
+      {
+        "evidence_id": "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "experiment_variant_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "mutant": "T62A:K131E:N170D",
+        "mutation_count": 3,
+        "experimental_fitness": 4.0308440072400025
+      },
+      {
+        "evidence_id": "observed:a79cb5bbbca4e511fb50311404aad190ffb04505b5784904dc086b480b3fab54",
+        "experiment_variant_id": "a79cb5bbbca4e511fb50311404aad190ffb04505b5784904dc086b480b3fab54",
+        "mutant": "V163A:F223Y:I229V",
+        "mutation_count": 3,
+        "experimental_fitness": 4.01931458259
+      },
+      {
+        "evidence_id": "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "experiment_variant_id": "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "mutant": "K158R:Q184L",
+        "mutation_count": 2,
+        "experimental_fitness": 3.99114915276
+      },
+      {
+        "evidence_id": "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "experiment_variant_id": "baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "mutant": "K3R:G4S:L178H:Q184R",
+        "mutation_count": 4,
+        "experimental_fitness": 3.99040768365
+      },
+      {
+        "evidence_id": "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "experiment_variant_id": "5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "mutant": "N135D:T203I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98790874121
+      },
+      {
+        "evidence_id": "observed:16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "experiment_variant_id": "16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "mutant": "Y39H:N146D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98177902479
+      },
+      {
+        "evidence_id": "observed:5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "experiment_variant_id": "5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "mutant": "K131E:M233K:D234G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.96326824301
+      },
+      {
+        "evidence_id": "observed:f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "experiment_variant_id": "f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "mutant": "E32V:E172V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.95462864826
+      },
+      {
+        "evidence_id": "observed:a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "experiment_variant_id": "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "mutant": "K3R:T62A:D129G:V163A:K214E",
+        "mutation_count": 5,
+        "experimental_fitness": 3.953950192
+      },
+      {
+        "evidence_id": "observed:c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "experiment_variant_id": "c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "mutant": "K158E:M233V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.94619655391
+      },
+      {
+        "evidence_id": "observed:5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "experiment_variant_id": "5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "mutant": "E132G:D133G",
+        "mutation_count": 2,
+        "experimental_fitness": 3.93621785145
+      }
+    ],
+    "singles": [
+      {
+        "evidence_id": "single:L44M",
+        "experiment_variant_id": "c41b9df226274d299a4cb097280524a31e42fb324950a47b493cd2500484c56d",
+        "substitution": "L44M",
+        "experimental_fitness": 3.8286611477900014
+      },
+      {
+        "evidence_id": "single:D234Y",
+        "experiment_variant_id": "f069d4eb19f6968cd58837892796fd4f00f0acde2a79cbd3664107b5b53d7a20",
+        "substitution": "D234Y",
+        "experimental_fitness": 3.82637788676
+      },
+      {
+        "evidence_id": "single:G4A",
+        "experiment_variant_id": "9c1dc6955da84c85ccd282e791b82fe509805a28312d59e932c7dcd87286b261",
+        "substitution": "G4A",
+        "experimental_fitness": 3.818887546655
+      },
+      {
+        "evidence_id": "single:G232A",
+        "experiment_variant_id": "508ce6ec523c6384ea8977cec60d016289e3650745228b788cfe667fb3053db5",
+        "substitution": "G232A",
+        "experimental_fitness": 3.7994149902
+      },
+      {
+        "evidence_id": "single:D19H",
+        "experiment_variant_id": "df6143dc84f1ca6ef8e96ff81e455e44f65dedadcbe961d663dbe74943de9612",
+        "substitution": "D19H",
+        "experimental_fitness": 3.77418866083
+      },
+      {
+        "evidence_id": "single:S72C",
+        "experiment_variant_id": "ffcf8e64d4de4f18914adfb46397ad0625b6f3f41dc754bed07df19ed506d281",
+        "substitution": "S72C",
+        "experimental_fitness": 3.74985888163
+      },
+      {
+        "evidence_id": "single:S175G",
+        "experiment_variant_id": "402b9b1af937ba8e98cb20708bb685eb63523fce35157e4d4b0feaea0da0ab85",
+        "substitution": "S175G",
+        "experimental_fitness": 3.73778415115071
+      },
+      {
+        "evidence_id": "single:N159K",
+        "experiment_variant_id": "a0668632eaaed4462c0914167c17f78ea40a5d97fea1cd2279254e41822ded02",
+        "substitution": "N159K",
+        "experimental_fitness": 3.73362544434
+      },
+      {
+        "evidence_id": "single:D197V",
+        "experiment_variant_id": "d1b97a5b9d683769e3f1a9ab8fa829dd875e90783e154c6e43803390feb24f37",
+        "substitution": "D197V",
+        "experimental_fitness": 3.73338899253429
+      },
+      {
+        "evidence_id": "single:S175R",
+        "experiment_variant_id": "3f290dc26779c4e70801f7f484b56d1890f47a50cbcb48f4f02bab997f913cda",
+        "substitution": "S175R",
+        "experimental_fitness": 3.73173411327
+      }
+    ],
+    "associations": [
+      {
+        "evidence_id": "sub:E111V",
+        "substitution": "E111V",
+        "position": 111,
+        "n": 18,
+        "mean": 2.7144682814105554,
+        "median": 3.366556001615,
+        "high_fraction": 0.6111111111111112,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.0850921944614296,
+        "matched_sample_sizes": [
+          [
+            5,
+            6,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y145H",
+        "substitution": "Y145H",
+        "position": 145,
+        "n": 16,
+        "mean": 3.01749594341375,
+        "median": 3.50584047233,
+        "high_fraction": 0.75,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.004482805347013,
+        "matched_sample_sizes": [
+          [
+            5,
+            5,
+            395
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K162M",
+        "substitution": "K162M",
+        "position": 162,
+        "n": 15,
+        "mean": 2.941281609492,
+        "median": 3.39705748134,
+        "high_fraction": 0.7333333333333333,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.9263707678401669,
+        "matched_sample_sizes": [
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:V163A",
+        "substitution": "V163A",
+        "position": 163,
+        "n": 63,
+        "mean": 3.3211339283936514,
+        "median": 3.70552847214,
+        "high_fraction": 0.8253968253968254,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.8378685544249077,
+        "matched_sample_sizes": [
+          [
+            2,
+            9,
+            735
+          ],
+          [
+            3,
+            22,
+            702
+          ],
+          [
+            4,
+            9,
+            540
+          ],
+          [
+            5,
+            12,
+            388
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M153V",
+        "substitution": "M153V",
+        "position": 153,
+        "n": 28,
+        "mean": 2.7326677197292852,
+        "median": 3.404840016655,
+        "high_fraction": 0.6071428571428571,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7445316254944057,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            718
+          ],
+          [
+            5,
+            7,
+            393
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N105S",
+        "substitution": "N105S",
+        "position": 105,
+        "n": 23,
+        "mean": 2.9128132612026088,
+        "median": 3.4875339051,
+        "high_fraction": 0.6956521739130435,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.692019933099055,
+        "matched_sample_sizes": [
+          [
+            4,
+            7,
+            542
+          ],
+          [
+            5,
+            6,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K166E",
+        "substitution": "K166E",
+        "position": 166,
+        "n": 35,
+        "mean": 2.676752114777428,
+        "median": 3.3863639934500003,
+        "high_fraction": 0.5714285714285714,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6550939358120369,
+        "matched_sample_sizes": [
+          [
+            4,
+            11,
+            538
+          ],
+          [
+            5,
+            7,
+            393
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T59S",
+        "substitution": "T59S",
+        "position": 59,
+        "n": 17,
+        "mean": 3.0641102291899998,
+        "median": 3.56929811044,
+        "high_fraction": 0.7647058823529411,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.644447516764389,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            719
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I123V",
+        "substitution": "I123V",
+        "position": 123,
+        "n": 26,
+        "mean": 2.936805467367308,
+        "median": 3.44047731456,
+        "high_fraction": 0.6923076923076923,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.639459980312299,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            716
+          ],
+          [
+            4,
+            5,
+            544
+          ],
+          [
+            5,
+            6,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:H81L",
+        "substitution": "H81L",
+        "position": 81,
+        "n": 16,
+        "mean": 2.8434007181137497,
+        "median": 3.2671486835,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6354035333626946,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            544
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T203A",
+        "substitution": "T203A",
+        "position": 203,
+        "n": 32,
+        "mean": 2.7180878372721873,
+        "median": 3.3535016898850003,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.627565142178914,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            717
+          ],
+          [
+            5,
+            7,
+            393
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K107E",
+        "substitution": "K107E",
+        "position": 107,
+        "n": 34,
+        "mean": 2.437945406128235,
+        "median": 1.6256693590500002,
+        "high_fraction": 0.47058823529411764,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6214183625666803,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            718
+          ],
+          [
+            4,
+            5,
+            544
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I128F",
+        "substitution": "I128F",
+        "position": 128,
+        "n": 22,
+        "mean": 3.038170607360455,
+        "median": 3.5451288209,
+        "high_fraction": 0.7727272727272727,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6117231081003229,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            543
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N146D",
+        "substitution": "N146D",
+        "position": 146,
+        "n": 27,
+        "mean": 3.279147889035926,
+        "median": 3.61566557413,
+        "high_fraction": 0.8518518518518519,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6106017709092694,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            737
+          ],
+          [
+            3,
+            8,
+            716
+          ],
+          [
+            4,
+            5,
+            544
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T38A",
+        "substitution": "T38A",
+        "position": 38,
+        "n": 28,
+        "mean": 3.280807136115357,
+        "median": 3.625811148135,
+        "high_fraction": 0.8571428571428571,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6098552174890763,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            738
+          ],
+          [
+            3,
+            6,
+            718
+          ],
+          [
+            4,
+            11,
+            538
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I171V",
+        "substitution": "I171V",
+        "position": 171,
+        "n": 31,
+        "mean": 3.1860638494541935,
+        "median": 3.68062657159,
+        "high_fraction": 0.7741935483870968,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5978677939409078,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            737
+          ],
+          [
+            3,
+            9,
+            715
+          ],
+          [
+            4,
+            6,
+            543
+          ]
+        ]
+      }
+    ],
+    "negative_associations": [
+      {
+        "evidence_id": "sub:L60P",
+        "substitution": "L60P",
+        "position": 60,
+        "n": 27,
+        "mean": 1.4551906118203706,
+        "median": 1.44496163616,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.3274968329066341,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            719
+          ],
+          [
+            4,
+            8,
+            541
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92H",
+        "substitution": "Y92H",
+        "position": 92,
+        "n": 15,
+        "mean": 1.387775318419333,
+        "median": 1.30122367787,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.268079183618533,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            544
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92C",
+        "substitution": "Y92C",
+        "position": 92,
+        "n": 14,
+        "mean": 1.410149698249286,
+        "median": 1.303001510215,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.244404337574853,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            544
+          ]
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "evidence_id": "pair:F99L|L236P",
+        "substitutions": [
+          "F99L",
+          "L236P"
+        ],
+        "n": 5,
+        "mean": 1.96561009478,
+        "median": 1.57927707802,
+        "min": 1.30347556358,
+        "max": 3.72790496427,
+        "sample_sd": 0.9939723793143902,
+        "high_fraction": 0.2,
+        "evidence_type": "observed_pair_presence_in_experimental_variants"
+      }
+    ]
+  },
+  "experimental_summary_sha256": "8a485e57d6290cba1604bbf98da9bd65c82de1caea1d0ae654a971efb251ba96",
+  "prompt_input_byte_limit": 48000,
+  "search_attempts": [
+    {
+      "attempt": 1,
+      "validated_hypotheses": [
+        {
+          "hypothesis_id": "R2:H1",
+          "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38,
+              163
+            ],
+            "min_required_matches": 1,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A",
+              "V163A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A",
+            "sub:V163A",
+            "feedback:R1:10"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Most selected variants exceed the 2.5 threshold, with some near the top observed fluorescence.",
+          "limitations": "Associations are observational; matched sample sizes vary and single measurements are independent.",
+          "mutation_limit_reason": "Prior round's high-fitness hits were mostly 2-5 mutations; cap keeps search near observed range.",
+          "previous_hypothesis_id": "R1:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R1:10",
+            "feedback:R1:15"
+          ],
+          "decision_reason": "Measured round showed high_fraction 1.0 and elite_fraction 0.65, so the same search is retained.",
+          "remaining_uncertainty": "Whether gains transfer to unmeasured backgrounds and other mutation counts.",
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Some neighbors of the high-fitness parent exceed the 2.5 threshold.",
+          "limitations": "No measurements yet for this line; local proximity does not establish causal benefit.",
+          "mutation_limit_reason": "Parent has 3 mutations; cap 5 allows limited additions.",
+          "previous_hypothesis_id": "R1:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+          "remaining_uncertainty": "Whether local neighbors retain high fluorescence.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "D234Y",
+              "G4A",
+              "G232A"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "single:D234Y",
+            "single:G4A",
+            "single:G232A"
+          ],
+          "exploratory": true,
+          "expected_outcome": "A subset of combinations exceeds the 2.5 threshold.",
+          "limitations": "No measurements yet; combining individually high singles does not guarantee additive benefit.",
+          "mutation_limit_reason": "Cap 4 keeps combinations near observed single/pair range.",
+          "previous_hypothesis_id": "R1:H1",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+          "remaining_uncertainty": "Whether combined singles remain high in combination.",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "candidate_counts_by_hypothesis": [
+        {
+          "hypothesis_id": "R2:H1",
+          "strategy": "site_focused_exploration",
+          "matched_count": 1082,
+          "matched_before_mutation_cap": 1520,
+          "failure_reason": null,
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "strategy": "local_parent_optimization",
+          "matched_count": 4,
+          "matched_before_mutation_cap": 4,
+          "failure_reason": null,
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "strategy": "combine_substitutions",
+          "matched_count": 0,
+          "matched_before_mutation_cap": 0,
+          "failure_reason": "no unmeasured variant satisfies the requested strategy conditions",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "deduplicated_matches": 1086,
+      "coverage_fraction": 0.025436829531081652,
+      "matched_set_sha256": "c10364c19179cb34bb66899daac9681de25538a6ca033927e7024cefdde8e2da",
+      "failure_reason": null
+    }
+  ],
+  "search_summary": {
+    "pool_size": 42694,
+    "excluded_already_measured": 0,
+    "usable_pool_size": 42694,
+    "attempts": [
+      {
+        "attempt": 1,
+        "validated_hypotheses": [
+          {
+            "hypothesis_id": "R2:H1",
+            "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+            "strategy": "site_focused_exploration",
+            "strategy_parameters": {
+              "target_positions": [
+                146,
+                38,
+                163
+              ],
+              "min_required_matches": 1,
+              "preferred_substitutions": [
+                "N146D",
+                "T38A",
+                "V163A"
+              ],
+              "max_total_mutations": 5
+            },
+            "supporting_evidence": [
+              "sub:N146D",
+              "sub:T38A",
+              "sub:V163A",
+              "feedback:R1:10"
+            ],
+            "exploratory": false,
+            "expected_outcome": "Most selected variants exceed the 2.5 threshold, with some near the top observed fluorescence.",
+            "limitations": "Associations are observational; matched sample sizes vary and single measurements are independent.",
+            "mutation_limit_reason": "Prior round's high-fitness hits were mostly 2-5 mutations; cap keeps search near observed range.",
+            "previous_hypothesis_id": "R1:H3",
+            "decision": "retain",
+            "decision_evidence_ids": [
+              "feedback:R1:10",
+              "feedback:R1:15"
+            ],
+            "decision_reason": "Measured round showed high_fraction 1.0 and elite_fraction 0.65, so the same search is retained.",
+            "remaining_uncertainty": "Whether gains transfer to unmeasured backgrounds and other mutation counts.",
+            "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R2:H2",
+            "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+            "strategy": "local_parent_optimization",
+            "strategy_parameters": {
+              "parent_variant_ids": [
+                "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+              ],
+              "max_hamming_distance": 2,
+              "max_total_mutations": 5
+            },
+            "supporting_evidence": [
+              "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Some neighbors of the high-fitness parent exceed the 2.5 threshold.",
+            "limitations": "No measurements yet for this line; local proximity does not establish causal benefit.",
+            "mutation_limit_reason": "Parent has 3 mutations; cap 5 allows limited additions.",
+            "previous_hypothesis_id": "R1:H2",
+            "decision": "retain",
+            "decision_evidence_ids": [],
+            "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+            "remaining_uncertainty": "Whether local neighbors retain high fluorescence.",
+            "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R2:H3",
+            "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+            "strategy": "combine_substitutions",
+            "strategy_parameters": {
+              "preferred_substitutions": [
+                "L44M",
+                "D234Y",
+                "G4A",
+                "G232A"
+              ],
+              "min_required_matches": 2,
+              "max_total_mutations": 4
+            },
+            "supporting_evidence": [
+              "single:L44M",
+              "single:D234Y",
+              "single:G4A",
+              "single:G232A"
+            ],
+            "exploratory": true,
+            "expected_outcome": "A subset of combinations exceeds the 2.5 threshold.",
+            "limitations": "No measurements yet; combining individually high singles does not guarantee additive benefit.",
+            "mutation_limit_reason": "Cap 4 keeps combinations near observed single/pair range.",
+            "previous_hypothesis_id": "R1:H1",
+            "decision": "retain",
+            "decision_evidence_ids": [],
+            "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+            "remaining_uncertainty": "Whether combined singles remain high in combination.",
+            "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+          }
+        ],
+        "candidate_counts_by_hypothesis": [
+          {
+            "hypothesis_id": "R2:H1",
+            "strategy": "site_focused_exploration",
+            "matched_count": 1082,
+            "matched_before_mutation_cap": 1520,
+            "failure_reason": null,
+            "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R2:H2",
+            "strategy": "local_parent_optimization",
+            "matched_count": 4,
+            "matched_before_mutation_cap": 4,
+            "failure_reason": null,
+            "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R2:H3",
+            "strategy": "combine_substitutions",
+            "matched_count": 0,
+            "matched_before_mutation_cap": 0,
+            "failure_reason": "no unmeasured variant satisfies the requested strategy conditions",
+            "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+          }
+        ],
+        "deduplicated_matches": 1086,
+        "coverage_fraction": 0.025436829531081652,
+        "matched_set_sha256": "c10364c19179cb34bb66899daac9681de25538a6ca033927e7024cefdde8e2da",
+        "failure_reason": null
+      }
+    ],
+    "deduplicated_matches": 1086,
+    "coverage_fraction": 0.025436829531081652,
+    "search_revisions": 0,
+    "revision_error": null,
+    "fallback": {
+      "triggered": false,
+      "reason": null,
+      "scored": 0,
+      "selected": 0
+    },
+    "total_scored": 1086,
+    "batch_size": 1024,
+    "scoring_and_selection_seconds": 0.019166799989761785
+  },
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "hypothesis_generation_status": "validated",
+  "selection_seconds": 12.839789399993606
+}

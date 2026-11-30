@@ -1,0 +1,14 @@
+{
+  "method": "model_only",
+  "round": 2,
+  "selection_seconds": 1.0148763000033796,
+  "search_summary": {
+    "usable_pool_size": 42694,
+    "attempts": [],
+    "coverage_fraction": null,
+    "total_scored": 42694,
+    "fallback": {
+      "selected": 0
+    }
+  }
+}

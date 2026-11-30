@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "hypotheses",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 3200,
+    "response_format": "json_object",
+    "input_bytes": 32386,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 10861,
+      "completion_tokens": 1009,
+      "total_tokens": 11870
+    },
+    "status": "ok",
+    "elapsed_seconds": 7.758088299975498
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 14041,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4665,
+      "completion_tokens": 2296,
+      "total_tokens": 6961
+    },
+    "status": "ok",
+    "elapsed_seconds": 13.326323000015691
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 14102,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4672,
+      "completion_tokens": 2230,
+      "total_tokens": 6902
+    },
+    "status": "ok",
+    "elapsed_seconds": 13.130104699986987
+  }
+]

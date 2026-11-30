@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "n": 20,
+    "mean": 3.7744719873615002,
+    "median": 3.78189392352,
+    "min": 3.5884379110300006,
+    "max": 3.90874359718,
+    "sample_sd": 0.09654873813314364,
+    "high_fraction": 1.0,
+    "high_count": 20,
+    "elite_count": 12,
+    "elite_fraction": 0.6,
+    "prediction_count": 20,
+    "mae": 0.0802442667189179,
+    "rmse": 0.09536761121292055,
+    "exceeding_previous_best": 0,
+    "exceeding_initial_best": 0,
+    "mutation_count_distribution": {
+      "2": 10,
+      "3": 6,
+      "4": 2,
+      "5": 2
+    }
+  },
+  "cases": {
+    "best": {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 18,
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "mutant": "N146D:I171V",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYDSHNVYIMADKQKNGIKVNFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.757678985595703,
+      "experimental_fitness": 3.90874359718,
+      "residual": -0.15106461158429685,
+      "absolute_error": 0.15106461158429685,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:18"
+    },
+    "above_previous_best": [],
+    "low_fitness": [],
+    "overestimated": [],
+    "underestimated": [],
+    "unmeasured_hypotheses": [
+      "R3:H2",
+      "R3:H3"
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "R3:H1",
+      "matched_count": 1062,
+      "selected_count": 20,
+      "evaluated_count": 20,
+      "status": "measured",
+      "associated_substitutions": [
+        "A37T",
+        "D190G",
+        "D190N",
+        "E172G",
+        "F46L",
+        "H81Y",
+        "I167V",
+        "I171V",
+        "I229N",
+        "K101E",
+        "K107R",
+        "K113R",
+        "K158E",
+        "K166R",
+        "K214R",
+        "K26T",
+        "K41R",
+        "K79R",
+        "L221Q",
+        "M153T",
+        "M233T",
+        "N135D",
+        "N144D",
+        "N146D",
+        "N164I",
+        "S175G",
+        "S175R",
+        "S208C",
+        "S86T",
+        "T38A",
+        "T62A",
+        "V163A",
+        "Y182F",
+        "Y237C",
+        "Y39H"
+      ],
+      "associated_positions": [
+        26,
+        37,
+        38,
+        39,
+        41,
+        46,
+        62,
+        79,
+        81,
+        86,
+        101,
+        107,
+        113,
+        135,
+        144,
+        146,
+        153,
+        158,
+        163,
+        164,
+        166,
+        167,
+        171,
+        172,
+        175,
+        182,
+        190,
+        208,
+        214,
+        221,
+        229,
+        233,
+        237
+      ],
+      "n": 20,
+      "mean": 3.7744719873615002,
+      "median": 3.78189392352,
+      "min": 3.5884379110300006,
+      "max": 3.90874359718,
+      "sample_sd": 0.09654873813314364,
+      "high_fraction": 1.0,
+      "high_count": 20,
+      "elite_count": 12,
+      "elite_fraction": 0.6,
+      "prediction_count": 20,
+      "mae": 0.0802442667189179,
+      "rmse": 0.09536761121292055
+    },
+    {
+      "hypothesis_id": "R3:H2",
+      "matched_count": 4,
+      "selected_count": 0,
+      "evaluated_count": 0,
+      "status": "unavailable",
+      "associated_substitutions": [],
+      "associated_positions": [],
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null,
+      "sample_sd": null,
+      "high_fraction": null,
+      "n": 0,
+      "high_count": 0,
+      "elite_count": 0,
+      "elite_fraction": null,
+      "prediction_count": 0,
+      "mae": null,
+      "rmse": null
+    },
+    {
+      "hypothesis_id": "R3:H3",
+      "matched_count": 0,
+      "selected_count": 0,
+      "evaluated_count": 0,
+      "status": "unavailable",
+      "associated_substitutions": [
+        "D234Y",
+        "G232A",
+        "G4A",
+        "L44M"
+      ],
+      "associated_positions": [
+        4,
+        44,
+        232,
+        234
+      ],
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null,
+      "sample_sd": null,
+      "high_fraction": null,
+      "n": 0,
+      "high_count": 0,
+      "elite_count": 0,
+      "elite_fraction": null,
+      "prediction_count": 0,
+      "mae": null,
+      "rmse": null
+    }
+  ],
+  "source_performance": {
+    "fallback": {
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null,
+      "sample_sd": null,
+      "high_fraction": null,
+      "n": 0,
+      "high_count": 0,
+      "elite_count": 0,
+      "elite_fraction": null,
+      "prediction_count": 0,
+      "mae": null,
+      "rmse": null
+    },
+    "hypothesis": {
+      "n": 20,
+      "mean": 3.7744719873615002,
+      "median": 3.78189392352,
+      "min": 3.5884379110300006,
+      "max": 3.90874359718,
+      "sample_sd": 0.09654873813314364,
+      "high_fraction": 1.0,
+      "high_count": 20,
+      "elite_count": 12,
+      "elite_fraction": 0.6,
+      "prediction_count": 20,
+      "mae": 0.0802442667189179,
+      "rmse": 0.09536761121292055
+    }
+  },
+  "case_rules": {
+    "low_fitness": "strictly below high-fitness threshold",
+    "minimum_absolute_error": 0.5,
+    "max_rows_per_low_or_error_category": 5,
+    "hypothesis_sets_may_overlap": true
+  },
+  "observations": [
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 1,
+      "experiment_variant_id": "c8d7e14a81ce7359f2ac0ad7c366a3669a0dae3c90f78ba38667686b56011f69",
+      "mutant": "S86T:V163A:D190G",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKTAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGGGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.7875213623046875,
+      "experimental_fitness": 3.64459776679,
+      "residual": 0.14292359551468747,
+      "absolute_error": 0.14292359551468747,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:01"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 2,
+      "experiment_variant_id": "821d24c313784786cba3c3d5f8cc3a51c58fc2d6d7200d1a6ef7490d04bdb1c4",
+      "mutant": "Y39H:N146D:E172G",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATHGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYDSHNVYIMADKQKNGIKVNFKIRHNIGDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.785968780517578,
+      "experimental_fitness": 3.89809045277,
+      "residual": -0.11212167225242187,
+      "absolute_error": 0.11212167225242187,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:02"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 3,
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "mutant": "T38A:K41R:K79R:H81Y:V163A",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDAAYGRLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMRQYDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 5,
+      "predicted_fitness": 3.7779006958007812,
+      "experimental_fitness": 3.85565700484,
+      "residual": -0.0777563090392186,
+      "absolute_error": 0.0777563090392186,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:03"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 4,
+      "experiment_variant_id": "5f7c1293069f437ca1005bcdd436e9492e90ce9a1713edfb88598cf5ddaf13b1",
+      "mutant": "V163A:Y182F",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHFQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7777671813964844,
+      "experimental_fitness": 3.86879512564,
+      "residual": -0.09102794424351579,
+      "absolute_error": 0.09102794424351579,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:04"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 5,
+      "experiment_variant_id": "9e10fc47038bafe94dc6a5d3ca3576a2cf4985ac5065535db7012dad70af25a0",
+      "mutant": "T38A:M153T",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDAAYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7761077880859375,
+      "experimental_fitness": 3.79211127655,
+      "residual": -0.01600348846406252,
+      "absolute_error": 0.01600348846406252,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:05"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 6,
+      "experiment_variant_id": "68e88b112c1ffb31ef4a061c8b7d91a00f5e40f5d059917558cd4314323d00ac",
+      "mutant": "N146D:K214R",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYDSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNERRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7734107971191406,
+      "experimental_fitness": 3.65102549863,
+      "residual": 0.12238529848914048,
+      "absolute_error": 0.12238529848914048,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:06"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 7,
+      "experiment_variant_id": "a21a36858b0a55b054e2810eafcd213453ad53b25b0722214a07f154a3747df0",
+      "mutant": "A37T:T38A",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDTAYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.771697998046875,
+      "experimental_fitness": 3.5884379110300006,
+      "residual": 0.18326008701687435,
+      "absolute_error": 0.18326008701687435,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:07"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 8,
+      "experiment_variant_id": "82dbef93fe64659df29d3beb8c77586aa99628875e7a112ade261d80c817ffd9",
+      "mutant": "K26T:V163A:I229N",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHTFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGNTHGMDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.7686500549316406,
+      "experimental_fitness": 3.63586382404,
+      "residual": 0.13278623089164077,
+      "absolute_error": 0.13278623089164077,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:08"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 9,
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "mutant": "T38A:I171V",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDAAYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7682228088378906,
+      "experimental_fitness": 3.89999651157,
+      "residual": -0.1317737027321093,
+      "absolute_error": 0.1317737027321093,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:09"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 10,
+      "experiment_variant_id": "5efacc0efc31ec790e02d3fe881fdb58d994a31696be7916f1761d0627fbe6d9",
+      "mutant": "K107R:K113R:N146D:S175R",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYRTRAEVRFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYDSHNVYIMADKQKNGIKVNFKIRHNIEDGRVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 4,
+      "predicted_fitness": 3.7675704956054688,
+      "experimental_fitness": 3.7535672978,
+      "residual": 0.014003197805468659,
+      "absolute_error": 0.014003197805468659,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:10"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 11,
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "mutant": "T38A:K101E",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDAAYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFEDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7631607055664062,
+      "experimental_fitness": 3.70680364023,
+      "residual": 0.056357065336406276,
+      "absolute_error": 0.056357065336406276,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:11"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 12,
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "mutant": "V163A:N164I:I171V",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKAIFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.762462615966797,
+      "experimental_fitness": 3.85661168882,
+      "residual": -0.09414907285320329,
+      "absolute_error": 0.09414907285320329,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:12"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 13,
+      "experiment_variant_id": "bd7c183fb14f072411836348c5965cc52088a9928276153bbb2f0b763328a233",
+      "mutant": "N135D:V163A:D190N:S208C:Y237C",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGDILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGNGPVLLPDNHYLSTQSALCKDPNEKRDHMVLLEFVTAAGITHGMDELCK",
+      "mutation_count": 5,
+      "predicted_fitness": 3.761638641357422,
+      "experimental_fitness": 3.76520278859,
+      "residual": -0.00356414723257803,
+      "absolute_error": 0.00356414723257803,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:13"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 14,
+      "experiment_variant_id": "b8f11acef036b3a024e060fe96347c76e5d7dd8bad2558f6991ba93a6533fe54",
+      "mutant": "T62A:N144D:V163A",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVATLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYDYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.7605819702148438,
+      "experimental_fitness": 3.7997754490300006,
+      "residual": -0.03919347881515689,
+      "absolute_error": 0.03919347881515689,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:14"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 15,
+      "experiment_variant_id": "c9a319ce9793df849ae9ffc241423738279b62fd8fc6e2c9d1f61e30b76ca6c7",
+      "mutant": "V163A:L221Q:M233T",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLQEFVTAAGITHGTDELYK",
+      "mutation_count": 3,
+      "predicted_fitness": 3.7600936889648438,
+      "experimental_fitness": 3.77167657049,
+      "residual": -0.011582881525156186,
+      "absolute_error": 0.011582881525156186,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:15"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 16,
+      "experiment_variant_id": "efa27cb2a6b359f1aa3dc0c19cb078d2c9b7849dd30b4b1e4a611c616435cf63",
+      "mutant": "K158E:V163A",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQENGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7597923278808594,
+      "experimental_fitness": 3.83192219139,
+      "residual": -0.07212986350914052,
+      "absolute_error": 0.07212986350914052,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:16"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 17,
+      "experiment_variant_id": "e863827d6ee2b0815c0f7c2626db64da94434e10fc2627f93d1f416dafe7316e",
+      "mutant": "F46L:T62A:V163A:S175G",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKLICTTGKLPVPWPTLVATLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKIRHNIEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 4,
+      "predicted_fitness": 3.758373260498047,
+      "experimental_fitness": 3.83085413015,
+      "residual": -0.07248086965195322,
+      "absolute_error": 0.07248086965195322,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:17"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 18,
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "mutant": "N146D:I171V",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYDSHNVYIMADKQKNGIKVNFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.757678985595703,
+      "experimental_fitness": 3.90874359718,
+      "residual": -0.15106461158429685,
+      "absolute_error": 0.15106461158429685,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:18"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 19,
+      "experiment_variant_id": "4ecd34140af18c6b9fb344fdd9d4eab2b76e16d5522c7256e02f2fd9ac38e703",
+      "mutant": "V163A:I167V",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFKVRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7571029663085938,
+      "experimental_fitness": 3.70405236695,
+      "residual": 0.053050599358593686,
+      "absolute_error": 0.053050599358593686,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:19"
+    },
+    {
+      "method": "llm_agent",
+      "round": 3,
+      "rank": 20,
+      "experiment_variant_id": "b8cd7a928b193f21535a9ab23f2c05225d0a8aa0b5d024fd3d528df713f84a21",
+      "mutant": "V163A:K166R",
+      "sequence": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKANFRIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "mutation_count": 2,
+      "predicted_fitness": 3.7529258728027344,
+      "experimental_fitness": 3.725654654740001,
+      "residual": 0.02727121806273347,
+      "absolute_error": 0.02727121806273347,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategies": [
+        "site_focused_exploration"
+      ],
+      "evidence_id": "feedback:R3:20"
+    }
+  ]
+}

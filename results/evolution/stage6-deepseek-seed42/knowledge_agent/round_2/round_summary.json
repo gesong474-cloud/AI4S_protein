@@ -1,0 +1,17 @@
+{
+  "method": "knowledge_agent",
+  "round": 2,
+  "history_count": 3040,
+  "remaining_count": 42674,
+  "remaining_ids_sha256": "ca33656c953ec5693a7e59f222bff7cb088308049a9e5a12dd49bbeb4181eeff",
+  "cumulative_budget": 40,
+  "best_observed_fitness": 4.0968103969,
+  "best_observed_id": "451508f0257845399d0735d8e73304ae7520c7d004b62cd83e9c6bf22031511f",
+  "history_sha256": "b205f35b09a6ac7f7c2bbef713a622f5d3871f4dc14d9e8f84b4acf3c2415701",
+  "predictor_sha256": "7d4259c5bf1afcb639c4de29830f47eac46cd5f7e7b3a275c351bd82d500a42c",
+  "receipt_status": "new_receipt",
+  "receipt_sha256": "cc2ca98593ac69a761c7d2025bc1ab0c608c51257e957e08f3c2ddb1ef4e98c6",
+  "fit_seconds": 0.08300099999178201,
+  "post_lock_seconds": 1.6261601999867707,
+  "previous_predictor_sha256": "c8533f35dcc5a08ea01950291684b92d9aad9bd20ccca39d351b417a7048120d"
+}

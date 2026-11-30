@@ -1,0 +1,17 @@
+{
+  "method": "llm_agent",
+  "round": 3,
+  "history_count": 3060,
+  "remaining_count": 42654,
+  "remaining_ids_sha256": "8fcd84b089c51e3c29882a9763b2a82a00610f33fe9f19e50df496c461843543",
+  "cumulative_budget": 60,
+  "best_observed_fitness": 4.10786742178,
+  "best_observed_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+  "history_sha256": "563c5768ba106e0698868cdd800741d78f014b88a222328a9277159ff2fd1f11",
+  "predictor_sha256": "3fb6c5d85be0d4ffbc9ff2e28e6c55d238c181fba1aa1dfbb9da96813f4a3181",
+  "receipt_status": "new_receipt",
+  "receipt_sha256": "b8c29b32dbcc09243e683817c44ce5beb458075f0bace62b7263b7561b3e48be",
+  "fit_seconds": 0.0882706000120379,
+  "post_lock_seconds": 1.1943461000046227,
+  "previous_predictor_sha256": "e3c92af26cc31bfe599a3d2d655c441cce2c753511b1490a531de253f78406e9"
+}

@@ -1,0 +1,12 @@
+{
+  "method": "llm_agent",
+  "round": 0,
+  "history_count": 3000,
+  "remaining_count": 42714,
+  "remaining_ids_sha256": "485b847dbbf109ece45a027818a28dd4895285fba941f7a0461e9296dc042d11",
+  "cumulative_budget": 0,
+  "best_observed_fitness": 4.0308440072400025,
+  "best_observed_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+  "history_sha256": "a17a85c6009f849baad04f007d03ca84a02abdd5b9474144137ea1a1038948af",
+  "predictor_sha256": "319e7c02b989e312b29403587f5d9f1fd8b006fc48c8f90c52f4b69fde0403cb"
+}

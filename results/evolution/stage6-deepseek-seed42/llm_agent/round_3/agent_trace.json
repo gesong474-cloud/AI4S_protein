@@ -1,0 +1,2090 @@
+{
+  "method": "llm_agent",
+  "round": 3,
+  "seed": 42,
+  "history_size": 3040,
+  "candidate_pool_size": 42674,
+  "excluded_already_measured": 0,
+  "usable_pool_size": 42674,
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "recent_experimental_feedback": {
+    "recent_measurements": [
+      {
+        "evidence_id": "feedback:R2:01",
+        "rank": 1,
+        "experiment_variant_id": "35468eb4d69de2ec05d6f884cd3e32b442004a34030158026997e5b68957bd70",
+        "mutant": "T97A:N146D:M153T:N212D",
+        "mutation_count": 4,
+        "experimental_fitness": 3.84895082915,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:02",
+        "rank": 2,
+        "experiment_variant_id": "59753b89ac996b5dfdc28967a34b8519da2e2e430ee0e6522426260dac8b1128",
+        "mutant": "Y39C:V163A:I229F",
+        "mutation_count": 3,
+        "experimental_fitness": 3.6753092307,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:03",
+        "rank": 3,
+        "experiment_variant_id": "70e673145a398b3a5340afcf2a5b36f96bd97660b5c97ec2e83a49e42a8a9b7d",
+        "mutant": "D117V:N146D:D197N",
+        "mutation_count": 3,
+        "experimental_fitness": 3.66117426683,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:04",
+        "rank": 4,
+        "experiment_variant_id": "134cacfce7b3d98cdb54ef70b2ba9d70d634be2869492dad60cf4ef4d9f48b4c",
+        "mutant": "I128T:V163A:S202G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.92696065083,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:05",
+        "rank": 5,
+        "experiment_variant_id": "ea8c02f562751e3203761bc74c1051c60c50d8f72b16f7f979f122787049da6c",
+        "mutant": "V68A:Y143H:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.61712008419,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:06",
+        "rank": 6,
+        "experiment_variant_id": "b67cc5e583a385b6551e93a3e358a68f80e5c94c274753af44cd5198a4df0170",
+        "mutant": "M153T:V163A:E235G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.7731211548,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:07",
+        "rank": 7,
+        "experiment_variant_id": "5a3a1aceb7e5f437d27db9e118c25e0bb31ee1005214c77618fffb25c72f1a3e",
+        "mutant": "V163A:S202N",
+        "mutation_count": 2,
+        "experimental_fitness": 3.72770347526,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:08",
+        "rank": 8,
+        "experiment_variant_id": "ed123ab7699ef7d1f91dee7a8bedfcceb3103a1233ff8d598e480d7f142e9b5b",
+        "mutant": "M153V:V163A:N164D",
+        "mutation_count": 3,
+        "experimental_fitness": 3.76595609534,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:09",
+        "rank": 9,
+        "experiment_variant_id": "af75898cb864669e81b318a7f79b4f625b13730e48c7874332c89e74a63fe6e2",
+        "mutant": "V163A:N164D:E172G:K214E",
+        "mutation_count": 4,
+        "experimental_fitness": 4.00421736961,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:10",
+        "rank": 10,
+        "experiment_variant_id": "5cb6e1a4dd0bc4fb15317ebd01e5fef901781faaa027f09845632c262a29f6df",
+        "mutant": "N146D:V163G:Q184K",
+        "mutation_count": 3,
+        "experimental_fitness": 3.91041954252,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:11",
+        "rank": 11,
+        "experiment_variant_id": "b7dd0f966abcd0d5b718dac3544a7e97037ecfb4cb83ff65ca401e14aacb872b",
+        "mutant": "H25R:V68A:K101E:N144S:N146D",
+        "mutation_count": 5,
+        "experimental_fitness": 3.61078993242,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:12",
+        "rank": 12,
+        "experiment_variant_id": "f475f91d2ad02b3b1443334a5078fc94c46fa74a85686b32ef50758b0c0e2ce0",
+        "mutant": "T38A:M153L:K156R:N164Y",
+        "mutation_count": 4,
+        "experimental_fitness": 3.56818151367,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:13",
+        "rank": 13,
+        "experiment_variant_id": "97435c79b500bc150e1726d59e4d849aa1971878724864c3b9fb6fd47c814818",
+        "mutant": "Y39H:N146S:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.77328700727,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:14",
+        "rank": 14,
+        "experiment_variant_id": "b7e13c170aeee70e1168c002e9c4f678998de4d772fc3f63382910f88b21f11f",
+        "mutant": "D117V:V163A",
+        "mutation_count": 2,
+        "experimental_fitness": 3.70583464717,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:15",
+        "rank": 15,
+        "experiment_variant_id": "0d21eaa59e9b0341d69298989770cef386560dcb4abb7c9a3444604038d03e79",
+        "mutant": "Y151N:V163A:K166E",
+        "mutation_count": 3,
+        "experimental_fitness": 3.83801028644,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:16",
+        "rank": 16,
+        "experiment_variant_id": "2ff1d0576f85ca293db5976b9751bf0997f9747dae149d1c9b48d7a3ec9de9ca",
+        "mutant": "V163A:N212I:M233T",
+        "mutation_count": 3,
+        "experimental_fitness": 3.6923450977900014,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:17",
+        "rank": 17,
+        "experiment_variant_id": "e3fd24943ee2339ea7fbf8d48e066cd4f819898df68330826b0d844e1700d5b7",
+        "mutant": "K26R:K79R:T118A:V163A",
+        "mutation_count": 4,
+        "experimental_fitness": 3.71562458447,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:18",
+        "rank": 18,
+        "experiment_variant_id": "d7ca1c094e26f0fc6f03a6e4524f19a9958cfa598ed9124fb9323754b4e8c3df",
+        "mutant": "K3R:D117G:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.87506031443,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:19",
+        "rank": 19,
+        "experiment_variant_id": "cd2793bbef1027f88e106089362e87ee2ea0a80a30c2d4dcc6b8de6f31954be5",
+        "mutant": "K41R:T97S:V163A",
+        "mutation_count": 3,
+        "experimental_fitness": 3.85921808047,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      },
+      {
+        "evidence_id": "feedback:R2:20",
+        "rank": 20,
+        "experiment_variant_id": "0f4f34e438108dabb9ae1faf0750aee50d97c78fa31d55ca1d4ea891639b0581",
+        "mutant": "K26R:V163A",
+        "mutation_count": 2,
+        "experimental_fitness": 3.787969844030002,
+        "hypothesis_ids": [
+          "R2:H1"
+        ],
+        "selection_source": "hypothesis"
+      }
+    ],
+    "previous_hypotheses": [
+      {
+        "hypothesis_id": "R2:H1",
+        "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+        "strategy": "site_focused_exploration",
+        "strategy_parameters": {
+          "target_positions": [
+            146,
+            38,
+            163
+          ],
+          "min_required_matches": 1,
+          "preferred_substitutions": [
+            "N146D",
+            "T38A",
+            "V163A"
+          ],
+          "max_total_mutations": 5
+        }
+      },
+      {
+        "hypothesis_id": "R2:H2",
+        "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+        "strategy": "local_parent_optimization",
+        "strategy_parameters": {
+          "parent_variant_ids": [
+            "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "max_hamming_distance": 2,
+          "max_total_mutations": 5
+        }
+      },
+      {
+        "hypothesis_id": "R2:H3",
+        "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+        "strategy": "combine_substitutions",
+        "strategy_parameters": {
+          "preferred_substitutions": [
+            "L44M",
+            "D234Y",
+            "G4A",
+            "G232A"
+          ],
+          "min_required_matches": 2,
+          "max_total_mutations": 4
+        }
+      }
+    ],
+    "representative_successes": [
+      "feedback:R2:09"
+    ],
+    "representative_failures": [],
+    "hypothesis_outcomes": [
+      {
+        "hypothesis_id": "R2:H1",
+        "status": "measured",
+        "matched_count": 1082,
+        "n": 20,
+        "mean": 3.7668627003695,
+        "max": 4.00421736961,
+        "high_fraction": 1.0,
+        "elite_fraction": 0.55,
+        "mae": 0.11218194517866391
+      },
+      {
+        "hypothesis_id": "R2:H2",
+        "status": "unavailable",
+        "matched_count": 4,
+        "n": 0,
+        "mean": null,
+        "max": null,
+        "high_fraction": null,
+        "elite_fraction": null,
+        "mae": null
+      },
+      {
+        "hypothesis_id": "R2:H3",
+        "status": "unavailable",
+        "matched_count": 0,
+        "n": 0,
+        "mean": null,
+        "max": null,
+        "high_fraction": null,
+        "elite_fraction": null,
+        "mae": null
+      }
+    ],
+    "prediction_error_examples": [],
+    "search_outcome": {
+      "coverage_fraction": 0.025436829531081652,
+      "fallback_count": 0,
+      "scored": 1086
+    },
+    "current_best": {
+      "experiment_variant_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+      "mutant": "V163A:S175R",
+      "experimental_fitness": 4.10786742178
+    },
+    "unresolved_hypotheses": [
+      "R2:H2",
+      "R2:H3"
+    ],
+    "unresolved_question": "Can the proposed substitutions transfer to unmeasured sequence backgrounds?"
+  },
+  "llm_input_data_summary": {
+    "global": {
+      "n": 3040,
+      "mean": 2.6664854480564277,
+      "median": 3.3198915382600003,
+      "min": 1.2927631864700002,
+      "max": 4.10786742178,
+      "sample_sd": 1.0645023364753685,
+      "high_fraction": 0.5832236842105263,
+      "quantiles": {
+        "0.01": 1.3001877399712,
+        "0.05": 1.301029989917,
+        "0.25": 1.4337543275775,
+        "0.5": 3.3198915382600003,
+        "0.75": 3.625867460705,
+        "0.95": 3.7731294474235,
+        "0.99": 3.8861165612648003
+      }
+    },
+    "threshold": 2.5,
+    "min_support": 5,
+    "mutation_counts": {
+      "1": 63,
+      "2": 747,
+      "3": 736,
+      "4": 553,
+      "5": 401,
+      "6": 269,
+      "7": 127,
+      "8": 77,
+      "9": 38,
+      "10": 19,
+      "11": 5,
+      "12": 4,
+      "13": 1
+    },
+    "top": [
+      {
+        "evidence_id": "observed:ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+        "experiment_variant_id": "ce0121a3a4a858259bb72f275184900cb9960cdae42d809e981a981a826715b9",
+        "mutant": "V163A:S175R",
+        "mutation_count": 2,
+        "experimental_fitness": 4.10786742178
+      },
+      {
+        "evidence_id": "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "experiment_variant_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "mutant": "T62A:K131E:N170D",
+        "mutation_count": 3,
+        "experimental_fitness": 4.0308440072400025
+      },
+      {
+        "evidence_id": "observed:a79cb5bbbca4e511fb50311404aad190ffb04505b5784904dc086b480b3fab54",
+        "experiment_variant_id": "a79cb5bbbca4e511fb50311404aad190ffb04505b5784904dc086b480b3fab54",
+        "mutant": "V163A:F223Y:I229V",
+        "mutation_count": 3,
+        "experimental_fitness": 4.01931458259
+      },
+      {
+        "evidence_id": "observed:af75898cb864669e81b318a7f79b4f625b13730e48c7874332c89e74a63fe6e2",
+        "experiment_variant_id": "af75898cb864669e81b318a7f79b4f625b13730e48c7874332c89e74a63fe6e2",
+        "mutant": "V163A:N164D:E172G:K214E",
+        "mutation_count": 4,
+        "experimental_fitness": 4.00421736961
+      },
+      {
+        "evidence_id": "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "experiment_variant_id": "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "mutant": "K158R:Q184L",
+        "mutation_count": 2,
+        "experimental_fitness": 3.99114915276
+      },
+      {
+        "evidence_id": "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "experiment_variant_id": "baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "mutant": "K3R:G4S:L178H:Q184R",
+        "mutation_count": 4,
+        "experimental_fitness": 3.99040768365
+      },
+      {
+        "evidence_id": "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "experiment_variant_id": "5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "mutant": "N135D:T203I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98790874121
+      },
+      {
+        "evidence_id": "observed:16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "experiment_variant_id": "16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "mutant": "Y39H:N146D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98177902479
+      },
+      {
+        "evidence_id": "observed:5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "experiment_variant_id": "5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "mutant": "K131E:M233K:D234G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.96326824301
+      },
+      {
+        "evidence_id": "observed:f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "experiment_variant_id": "f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "mutant": "E32V:E172V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.95462864826
+      },
+      {
+        "evidence_id": "observed:a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "experiment_variant_id": "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "mutant": "K3R:T62A:D129G:V163A:K214E",
+        "mutation_count": 5,
+        "experimental_fitness": 3.953950192
+      },
+      {
+        "evidence_id": "observed:c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "experiment_variant_id": "c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "mutant": "K158E:M233V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.94619655391
+      }
+    ],
+    "singles": [
+      {
+        "evidence_id": "single:L44M",
+        "experiment_variant_id": "c41b9df226274d299a4cb097280524a31e42fb324950a47b493cd2500484c56d",
+        "substitution": "L44M",
+        "experimental_fitness": 3.8286611477900014
+      },
+      {
+        "evidence_id": "single:D234Y",
+        "experiment_variant_id": "f069d4eb19f6968cd58837892796fd4f00f0acde2a79cbd3664107b5b53d7a20",
+        "substitution": "D234Y",
+        "experimental_fitness": 3.82637788676
+      },
+      {
+        "evidence_id": "single:G4A",
+        "experiment_variant_id": "9c1dc6955da84c85ccd282e791b82fe509805a28312d59e932c7dcd87286b261",
+        "substitution": "G4A",
+        "experimental_fitness": 3.818887546655
+      },
+      {
+        "evidence_id": "single:G232A",
+        "experiment_variant_id": "508ce6ec523c6384ea8977cec60d016289e3650745228b788cfe667fb3053db5",
+        "substitution": "G232A",
+        "experimental_fitness": 3.7994149902
+      },
+      {
+        "evidence_id": "single:D19H",
+        "experiment_variant_id": "df6143dc84f1ca6ef8e96ff81e455e44f65dedadcbe961d663dbe74943de9612",
+        "substitution": "D19H",
+        "experimental_fitness": 3.77418866083
+      },
+      {
+        "evidence_id": "single:S72C",
+        "experiment_variant_id": "ffcf8e64d4de4f18914adfb46397ad0625b6f3f41dc754bed07df19ed506d281",
+        "substitution": "S72C",
+        "experimental_fitness": 3.74985888163
+      },
+      {
+        "evidence_id": "single:S175G",
+        "experiment_variant_id": "402b9b1af937ba8e98cb20708bb685eb63523fce35157e4d4b0feaea0da0ab85",
+        "substitution": "S175G",
+        "experimental_fitness": 3.73778415115071
+      },
+      {
+        "evidence_id": "single:N159K",
+        "experiment_variant_id": "a0668632eaaed4462c0914167c17f78ea40a5d97fea1cd2279254e41822ded02",
+        "substitution": "N159K",
+        "experimental_fitness": 3.73362544434
+      },
+      {
+        "evidence_id": "single:D197V",
+        "experiment_variant_id": "d1b97a5b9d683769e3f1a9ab8fa829dd875e90783e154c6e43803390feb24f37",
+        "substitution": "D197V",
+        "experimental_fitness": 3.73338899253429
+      },
+      {
+        "evidence_id": "single:S175R",
+        "experiment_variant_id": "3f290dc26779c4e70801f7f484b56d1890f47a50cbcb48f4f02bab997f913cda",
+        "substitution": "S175R",
+        "experimental_fitness": 3.73173411327
+      }
+    ],
+    "associations": [
+      {
+        "evidence_id": "sub:E111V",
+        "substitution": "E111V",
+        "position": 111,
+        "n": 18,
+        "mean": 2.7144682814105554,
+        "median": 3.366556001615,
+        "high_fraction": 0.6111111111111112,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.0812540946658267,
+        "matched_sample_sizes": [
+          [
+            5,
+            6,
+            395
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y145H",
+        "substitution": "Y145H",
+        "position": 145,
+        "n": 16,
+        "mean": 3.01749594341375,
+        "median": 3.50584047233,
+        "high_fraction": 0.75,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.0006637925404145,
+        "matched_sample_sizes": [
+          [
+            5,
+            5,
+            396
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K162M",
+        "substitution": "K162M",
+        "position": 162,
+        "n": 15,
+        "mean": 2.941281609492,
+        "median": 3.39705748134,
+        "high_fraction": 0.7333333333333333,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.9263707678401669,
+        "matched_sample_sizes": [
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:V163A",
+        "substitution": "V163A",
+        "position": 163,
+        "n": 78,
+        "mean": 3.4098612232256404,
+        "median": 3.720029039205,
+        "high_fraction": 0.8589743589743589,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.8199164859647914,
+        "matched_sample_sizes": [
+          [
+            2,
+            12,
+            735
+          ],
+          [
+            3,
+            32,
+            704
+          ],
+          [
+            4,
+            11,
+            542
+          ],
+          [
+            5,
+            12,
+            389
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M153V",
+        "substitution": "M153V",
+        "position": 153,
+        "n": 29,
+        "mean": 2.768298353371034,
+        "median": 3.4163472669200003,
+        "high_fraction": 0.6206896551724138,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7355846606692621,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            729
+          ],
+          [
+            5,
+            7,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N105S",
+        "substitution": "N105S",
+        "position": 105,
+        "n": 23,
+        "mean": 2.9128132612026088,
+        "median": 3.4875339051,
+        "high_fraction": 0.6956521739130435,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6853903856652093,
+        "matched_sample_sizes": [
+          [
+            4,
+            7,
+            546
+          ],
+          [
+            5,
+            6,
+            395
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K166E",
+        "substitution": "K166E",
+        "position": 166,
+        "n": 36,
+        "mean": 2.7090092862124995,
+        "median": 3.38954176671,
+        "high_fraction": 0.5833333333333334,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6479946591908634,
+        "matched_sample_sizes": [
+          [
+            4,
+            11,
+            542
+          ],
+          [
+            5,
+            7,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N146D",
+        "substitution": "N146D",
+        "position": 146,
+        "n": 31,
+        "mean": 3.3409137927383874,
+        "median": 3.61999919109,
+        "high_fraction": 0.8709677419354839,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6456502964525414,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            740
+          ],
+          [
+            3,
+            10,
+            726
+          ],
+          [
+            4,
+            6,
+            547
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T59S",
+        "substitution": "T59S",
+        "position": 59,
+        "n": 17,
+        "mean": 3.0641102291899998,
+        "median": 3.56929811044,
+        "high_fraction": 0.7647058823529411,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6323189563694034,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            731
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I123V",
+        "substitution": "I123V",
+        "position": 123,
+        "n": 26,
+        "mean": 2.936805467367308,
+        "median": 3.44047731456,
+        "high_fraction": 0.6923076923076923,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6307554712164494,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            728
+          ],
+          [
+            4,
+            5,
+            548
+          ],
+          [
+            5,
+            6,
+            395
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:H81L",
+        "substitution": "H81L",
+        "position": 81,
+        "n": 16,
+        "mean": 2.8434007181137497,
+        "median": 3.2671486835,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6264076843172663,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            548
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T38A",
+        "substitution": "T38A",
+        "position": 38,
+        "n": 29,
+        "mean": 3.2907165974103445,
+        "median": 3.6203779531,
+        "high_fraction": 0.8620689655172413,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6201091249243194,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            741
+          ],
+          [
+            3,
+            6,
+            730
+          ],
+          [
+            4,
+            12,
+            541
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T203A",
+        "substitution": "T203A",
+        "position": 203,
+        "n": 32,
+        "mean": 2.7180878372721873,
+        "median": 3.3535016898850003,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6195656132365585,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            729
+          ],
+          [
+            5,
+            7,
+            394
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T97S",
+        "substitution": "T97S",
+        "position": 97,
+        "n": 18,
+        "mean": 3.012619955993333,
+        "median": 3.62729107137,
+        "high_fraction": 0.7222222222222222,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6172792907784187,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            729
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K107E",
+        "substitution": "K107E",
+        "position": 107,
+        "n": 34,
+        "mean": 2.437945406128235,
+        "median": 1.6256693590500002,
+        "high_fraction": 0.47058823529411764,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6107135246381641,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            730
+          ],
+          [
+            4,
+            5,
+            548
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I128F",
+        "substitution": "I128F",
+        "position": 128,
+        "n": 22,
+        "mean": 3.038170607360455,
+        "median": 3.5451288209,
+        "high_fraction": 0.7727272727272727,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6027042422849882,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            547
+          ]
+        ]
+      }
+    ],
+    "negative_associations": [
+      {
+        "evidence_id": "sub:L60P",
+        "substitution": "L60P",
+        "position": 60,
+        "n": 27,
+        "mean": 1.4551906118203706,
+        "median": 1.44496163616,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.3375277901034388,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            731
+          ],
+          [
+            4,
+            8,
+            545
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92H",
+        "substitution": "Y92H",
+        "position": 92,
+        "n": 15,
+        "mean": 1.387775318419333,
+        "median": 1.30122367787,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.2769484931882737,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            548
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92C",
+        "substitution": "Y92C",
+        "position": 92,
+        "n": 14,
+        "mean": 1.410149698249286,
+        "median": 1.303001510215,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.2532752209979197,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            548
+          ]
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "evidence_id": "pair:F99L|L236P",
+        "substitutions": [
+          "F99L",
+          "L236P"
+        ],
+        "n": 5,
+        "mean": 1.96561009478,
+        "median": 1.57927707802,
+        "min": 1.30347556358,
+        "max": 3.72790496427,
+        "sample_sd": 0.9939723793143902,
+        "high_fraction": 0.2,
+        "evidence_type": "observed_pair_presence_in_experimental_variants"
+      },
+      {
+        "evidence_id": "pair:M153T|V163A",
+        "substitutions": [
+          "M153T",
+          "V163A"
+        ],
+        "n": 5,
+        "mean": 3.7231932767559996,
+        "median": 3.79090648127,
+        "min": 3.2569323690400003,
+        "max": 3.92711662809,
+        "sample_sd": 0.26786139507778495,
+        "high_fraction": 1.0,
+        "evidence_type": "observed_pair_presence_in_experimental_variants"
+      }
+    ]
+  },
+  "experimental_summary_sha256": "eced6259260501675a42b66b55995490bf2a32f8ca34257eb03a6bf881877532",
+  "prompt_input_byte_limit": 48000,
+  "search_attempts": [
+    {
+      "attempt": 1,
+      "validated_hypotheses": [
+        {
+          "hypothesis_id": "R3:H1",
+          "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38,
+              163
+            ],
+            "min_required_matches": 1,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A",
+              "V163A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A",
+            "sub:V163A",
+            "feedback:R2:09"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Most selected variants are expected to exceed the 2.5 threshold, consistent with the prior round's 20/20 high fraction.",
+          "limitations": "Associations are observational and matched by mutation count only; single measurements are independent and noisy.",
+          "mutation_limit_reason": "Prior round capped at 5 mutations and all 20 measured variants were high; keeping the cap focuses on tractable combinations.",
+          "previous_hypothesis_id": "R2:H1",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R2:09",
+            "feedback:R2:01"
+          ],
+          "decision_reason": "Prior round measured 20 variants with high_fraction 1.0 and mean 3.77, so the same search is retained unchanged.",
+          "remaining_uncertainty": "Whether gains persist in unmeasured backgrounds and beyond 5 mutations.",
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Neighbors within two substitutions of the parent may retain fluorescence above 2.5, though this is untested.",
+          "limitations": "No measurements yet; only four eligible neighbors matched, so coverage is limited.",
+          "mutation_limit_reason": "Cap of 5 mutations keeps neighbors near the 3-mutation parent.",
+          "previous_hypothesis_id": "R2:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retaining the same strategy and parameters as required.",
+          "remaining_uncertainty": "Whether local neighbors of this parent are actually high.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "D234Y",
+              "G4A",
+              "G232A"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "single:D234Y",
+            "single:G4A",
+            "single:G232A"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Combinations of two or more of these singles may exceed 2.5, but combination effects are untested.",
+          "limitations": "No eligible variants matched previously; singles evidence does not establish additive or epistatic effects.",
+          "mutation_limit_reason": "Cap of 4 mutations limits combinations to a small number of these singles.",
+          "previous_hypothesis_id": "R2:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with zero matched variants; retaining the same strategy and parameters as required.",
+          "remaining_uncertainty": "Whether these singles combine without loss of fluorescence.",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "candidate_counts_by_hypothesis": [
+        {
+          "hypothesis_id": "R3:H1",
+          "strategy": "site_focused_exploration",
+          "matched_count": 1062,
+          "matched_before_mutation_cap": 1500,
+          "failure_reason": null,
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "strategy": "local_parent_optimization",
+          "matched_count": 4,
+          "matched_before_mutation_cap": 4,
+          "failure_reason": null,
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "strategy": "combine_substitutions",
+          "matched_count": 0,
+          "matched_before_mutation_cap": 0,
+          "failure_reason": "no unmeasured variant satisfies the requested strategy conditions",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "deduplicated_matches": 1066,
+      "coverage_fraction": 0.024980081548483853,
+      "matched_set_sha256": "2abf1e5c30cc8e1ada716a511843c6f0f45f4e14dca88b6c3d51cfcaa6ab8dfc",
+      "failure_reason": null
+    }
+  ],
+  "search_summary": {
+    "pool_size": 42674,
+    "excluded_already_measured": 0,
+    "usable_pool_size": 42674,
+    "attempts": [
+      {
+        "attempt": 1,
+        "validated_hypotheses": [
+          {
+            "hypothesis_id": "R3:H1",
+            "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+            "strategy": "site_focused_exploration",
+            "strategy_parameters": {
+              "target_positions": [
+                146,
+                38,
+                163
+              ],
+              "min_required_matches": 1,
+              "preferred_substitutions": [
+                "N146D",
+                "T38A",
+                "V163A"
+              ],
+              "max_total_mutations": 5
+            },
+            "supporting_evidence": [
+              "sub:N146D",
+              "sub:T38A",
+              "sub:V163A",
+              "feedback:R2:09"
+            ],
+            "exploratory": false,
+            "expected_outcome": "Most selected variants are expected to exceed the 2.5 threshold, consistent with the prior round's 20/20 high fraction.",
+            "limitations": "Associations are observational and matched by mutation count only; single measurements are independent and noisy.",
+            "mutation_limit_reason": "Prior round capped at 5 mutations and all 20 measured variants were high; keeping the cap focuses on tractable combinations.",
+            "previous_hypothesis_id": "R2:H1",
+            "decision": "retain",
+            "decision_evidence_ids": [
+              "feedback:R2:09",
+              "feedback:R2:01"
+            ],
+            "decision_reason": "Prior round measured 20 variants with high_fraction 1.0 and mean 3.77, so the same search is retained unchanged.",
+            "remaining_uncertainty": "Whether gains persist in unmeasured backgrounds and beyond 5 mutations.",
+            "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R3:H2",
+            "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+            "strategy": "local_parent_optimization",
+            "strategy_parameters": {
+              "parent_variant_ids": [
+                "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+              ],
+              "max_hamming_distance": 2,
+              "max_total_mutations": 5
+            },
+            "supporting_evidence": [
+              "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Neighbors within two substitutions of the parent may retain fluorescence above 2.5, though this is untested.",
+            "limitations": "No measurements yet; only four eligible neighbors matched, so coverage is limited.",
+            "mutation_limit_reason": "Cap of 5 mutations keeps neighbors near the 3-mutation parent.",
+            "previous_hypothesis_id": "R2:H2",
+            "decision": "retain",
+            "decision_evidence_ids": [],
+            "decision_reason": "Unresolved with no measurements; retaining the same strategy and parameters as required.",
+            "remaining_uncertainty": "Whether local neighbors of this parent are actually high.",
+            "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R3:H3",
+            "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+            "strategy": "combine_substitutions",
+            "strategy_parameters": {
+              "preferred_substitutions": [
+                "L44M",
+                "D234Y",
+                "G4A",
+                "G232A"
+              ],
+              "min_required_matches": 2,
+              "max_total_mutations": 4
+            },
+            "supporting_evidence": [
+              "single:L44M",
+              "single:D234Y",
+              "single:G4A",
+              "single:G232A"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Combinations of two or more of these singles may exceed 2.5, but combination effects are untested.",
+            "limitations": "No eligible variants matched previously; singles evidence does not establish additive or epistatic effects.",
+            "mutation_limit_reason": "Cap of 4 mutations limits combinations to a small number of these singles.",
+            "previous_hypothesis_id": "R2:H3",
+            "decision": "retain",
+            "decision_evidence_ids": [],
+            "decision_reason": "Unresolved with zero matched variants; retaining the same strategy and parameters as required.",
+            "remaining_uncertainty": "Whether these singles combine without loss of fluorescence.",
+            "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+          }
+        ],
+        "candidate_counts_by_hypothesis": [
+          {
+            "hypothesis_id": "R3:H1",
+            "strategy": "site_focused_exploration",
+            "matched_count": 1062,
+            "matched_before_mutation_cap": 1500,
+            "failure_reason": null,
+            "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R3:H2",
+            "strategy": "local_parent_optimization",
+            "matched_count": 4,
+            "matched_before_mutation_cap": 4,
+            "failure_reason": null,
+            "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+          },
+          {
+            "hypothesis_id": "R3:H3",
+            "strategy": "combine_substitutions",
+            "matched_count": 0,
+            "matched_before_mutation_cap": 0,
+            "failure_reason": "no unmeasured variant satisfies the requested strategy conditions",
+            "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+          }
+        ],
+        "deduplicated_matches": 1066,
+        "coverage_fraction": 0.024980081548483853,
+        "matched_set_sha256": "2abf1e5c30cc8e1ada716a511843c6f0f45f4e14dca88b6c3d51cfcaa6ab8dfc",
+        "failure_reason": null
+      }
+    ],
+    "deduplicated_matches": 1066,
+    "coverage_fraction": 0.024980081548483853,
+    "search_revisions": 0,
+    "revision_error": null,
+    "fallback": {
+      "triggered": false,
+      "reason": null,
+      "scored": 0,
+      "selected": 0
+    },
+    "total_scored": 1066,
+    "batch_size": 1024,
+    "scoring_and_selection_seconds": 0.021473299973877147
+  },
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "hypothesis_generation_status": "validated",
+  "selection_seconds": 20.54867440002272,
+  "critic_batches": [
+    {
+      "ids": [
+        "c8d7e14a81ce7359f2ac0ad7c366a3669a0dae3c90f78ba38667686b56011f69",
+        "821d24c313784786cba3c3d5f8cc3a51c58fc2d6d7200d1a6ef7490d04bdb1c4",
+        "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+        "5f7c1293069f437ca1005bcdd436e9492e90ce9a1713edfb88598cf5ddaf13b1",
+        "9e10fc47038bafe94dc6a5d3ca3576a2cf4985ac5065535db7012dad70af25a0",
+        "68e88b112c1ffb31ef4a061c8b7d91a00f5e40f5d059917558cd4314323d00ac",
+        "a21a36858b0a55b054e2810eafcd213453ad53b25b0722214a07f154a3747df0",
+        "82dbef93fe64659df29d3beb8c77586aa99628875e7a112ade261d80c817ffd9",
+        "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+        "5efacc0efc31ec790e02d3fe881fdb58d994a31696be7916f1761d0627fbe6d9"
+      ],
+      "knowledge_packet": null,
+      "status": "ok"
+    },
+    {
+      "ids": [
+        "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+        "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+        "bd7c183fb14f072411836348c5965cc52088a9928276153bbb2f0b763328a233",
+        "b8f11acef036b3a024e060fe96347c76e5d7dd8bad2558f6991ba93a6533fe54",
+        "c9a319ce9793df849ae9ffc241423738279b62fd8fc6e2c9d1f61e30b76ca6c7",
+        "efa27cb2a6b359f1aa3dc0c19cb078d2c9b7849dd30b4b1e4a611c616435cf63",
+        "e863827d6ee2b0815c0f7c2626db64da94434e10fc2627f93d1f416dafe7316e",
+        "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+        "4ecd34140af18c6b9fb344fdd9d4eab2b76e16d5522c7256e02f2fd9ac38e703",
+        "b8cd7a928b193f21535a9ab23f2c05225d0a8aa0b5d024fd3d528df713f84a21"
+      ],
+      "knowledge_packet": null,
+      "status": "ok"
+    }
+  ],
+  "critic_status": "passed",
+  "recommendations": [
+    {
+      "rank": 1,
+      "experiment_variant_id": "c8d7e14a81ce7359f2ac0ad7c366a3669a0dae3c90f78ba38667686b56011f69",
+      "mutant": "S86T:V163A:D190G",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7875213623046875,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 2,
+      "experiment_variant_id": "821d24c313784786cba3c3d5f8cc3a51c58fc2d6d7200d1a6ef7490d04bdb1c4",
+      "mutant": "Y39H:N146D:E172G",
+      "mutation_count": "3",
+      "predicted_fitness": 3.785968780517578,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 3,
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "mutant": "T38A:K41R:K79R:H81Y:V163A",
+      "mutation_count": "5",
+      "predicted_fitness": 3.7779006958007812,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches T38A and V163A at positions 38 and 163; model ranks this five-mutation variant highly. Same-site historical evidence supports the positions.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Higher mutation count and background dependence raise uncertainty; unmodeled interactions could shift outcomes and candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 4,
+      "experiment_variant_id": "5f7c1293069f437ca1005bcdd436e9492e90ce9a1713edfb88598cf5ddaf13b1",
+      "mutant": "V163A:Y182F",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7777671813964844,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 5,
+      "experiment_variant_id": "9e10fc47038bafe94dc6a5d3ca3576a2cf4985ac5065535db7012dad70af25a0",
+      "mutant": "T38A:M153T",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7761077880859375,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 6,
+      "experiment_variant_id": "68e88b112c1ffb31ef4a061c8b7d91a00f5e40f5d059917558cd4314323d00ac",
+      "mutant": "N146D:K214R",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7734107971191406,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 7,
+      "experiment_variant_id": "a21a36858b0a55b054e2810eafcd213453ad53b25b0722214a07f154a3747df0",
+      "mutant": "A37T:T38A",
+      "mutation_count": "2",
+      "predicted_fitness": 3.771697998046875,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 8,
+      "experiment_variant_id": "82dbef93fe64659df29d3beb8c77586aa99628875e7a112ade261d80c817ffd9",
+      "mutant": "K26T:V163A:I229N",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7686500549316406,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 9,
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "mutant": "T38A:I171V",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7682228088378906,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 10,
+      "experiment_variant_id": "5efacc0efc31ec790e02d3fe881fdb58d994a31696be7916f1761d0627fbe6d9",
+      "mutant": "K107R:K113R:N146D:S175R",
+      "mutation_count": "4",
+      "predicted_fitness": 3.7675704956054688,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this four-mutation variant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Higher mutation count and background dependence raise uncertainty; unmodeled interactions could shift outcomes and candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "rank": 11,
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "mutant": "T38A:K101E",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7631607055664062,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule requires a listed site and exact substitution; this candidate matches via T38A. Ridge model ranks it high among rule-matched variants.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions could alter behavior; the second substitution is not directly supported by the cited evidence.",
+      "limitations": "Prediction is model-based; candidate fluorescence is unknown and historical associations are observational, not causal."
+    },
+    {
+      "rank": 12,
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "mutant": "V163A:N164I:I171V",
+      "mutation_count": "3",
+      "predicted_fitness": 3.762462615966797,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this combination highly.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "rank": 13,
+      "experiment_variant_id": "bd7c183fb14f072411836348c5965cc52088a9928276153bbb2f0b763328a233",
+      "mutant": "N135D:V163A:D190N:S208C:Y237C",
+      "mutation_count": "5",
+      "predicted_fitness": 3.761638641357422,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this five-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Higher mutation count increases background dependence and possible unmodeled interactions; other substitutions lack direct cited support.",
+      "limitations": "Model prediction only; candidate fluorescence unknown, historical associations observational, and same-site evidence may involve different residues."
+    },
+    {
+      "rank": 14,
+      "experiment_variant_id": "b8f11acef036b3a024e060fe96347c76e5d7dd8bad2558f6991ba93a6533fe54",
+      "mutant": "T62A:N144D:V163A",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7605819702148438,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this three-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among substitutions could affect behavior; non-cited substitutions add uncertainty.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "rank": 15,
+      "experiment_variant_id": "c9a319ce9793df849ae9ffc241423738279b62fd8fc6e2c9d1f61e30b76ca6c7",
+      "mutant": "V163A:L221Q:M233T",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7600936889648438,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this combination highly.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the additional substitutions could alter outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "rank": 16,
+      "experiment_variant_id": "efa27cb2a6b359f1aa3dc0c19cb078d2c9b7849dd30b4b1e4a611c616435cf63",
+      "mutant": "K158E:V163A",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7597923278808594,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this two-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could shift outcomes; effects are not established.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "rank": 17,
+      "experiment_variant_id": "e863827d6ee2b0815c0f7c2626db64da94434e10fc2627f93d1f416dafe7316e",
+      "mutant": "F46L:T62A:V163A:S175G",
+      "mutation_count": "4",
+      "predicted_fitness": 3.758373260498047,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this four-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Higher mutation count increases background dependence and possible unmodeled interactions; other substitutions lack direct cited support.",
+      "limitations": "Model prediction only; candidate fluorescence unknown, historical associations observational, and same-site evidence may involve different residues."
+    },
+    {
+      "rank": 18,
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "mutant": "N146D:I171V",
+      "mutation_count": "2",
+      "predicted_fitness": 3.757678985595703,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Validated rule requires a listed site and exact substitution; this candidate matches via N146D. Ridge model ranks it high among rule-matched variants.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could alter behavior; effects are not established.",
+      "limitations": "Prediction is model-based; candidate fluorescence is unknown and historical associations are observational, not causal."
+    },
+    {
+      "rank": 19,
+      "experiment_variant_id": "4ecd34140af18c6b9fb344fdd9d4eab2b76e16d5522c7256e02f2fd9ac38e703",
+      "mutant": "V163A:I167V",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7571029663085938,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this two-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could shift outcomes; effects are not established.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "rank": 20,
+      "experiment_variant_id": "b8cd7a928b193f21535a9ab23f2c05225d0a8aa0b5d024fd3d528df713f84a21",
+      "mutant": "V163A:K166R",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7529258728027344,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "R3:H1"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this two-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could alter outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    }
+  ],
+  "recommended_mutation_counts": {
+    "2": 10,
+    "3": 6,
+    "4": 2,
+    "5": 2
+  },
+  "scientific_reviews": [
+    {
+      "experiment_variant_id": "c8d7e14a81ce7359f2ac0ad7c366a3669a0dae3c90f78ba38667686b56011f69",
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "821d24c313784786cba3c3d5f8cc3a51c58fc2d6d7200d1a6ef7490d04bdb1c4",
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "1e1185cd9c3054165f06637f740c1bc7388c08bce6ff26dabee590269fa5b7a3",
+      "scientific_rationale": "Validated rule matches T38A and V163A at positions 38 and 163; model ranks this five-mutation variant highly. Same-site historical evidence supports the positions.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:T38A",
+        "sub:V163A"
+      ],
+      "potential_risks": "Higher mutation count and background dependence raise uncertainty; unmodeled interactions could shift outcomes and candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "5f7c1293069f437ca1005bcdd436e9492e90ce9a1713edfb88598cf5ddaf13b1",
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "9e10fc47038bafe94dc6a5d3ca3576a2cf4985ac5065535db7012dad70af25a0",
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "68e88b112c1ffb31ef4a061c8b7d91a00f5e40f5d059917558cd4314323d00ac",
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "a21a36858b0a55b054e2810eafcd213453ad53b25b0722214a07f154a3747df0",
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "82dbef93fe64659df29d3beb8c77586aa99628875e7a112ade261d80c817ffd9",
+      "scientific_rationale": "Validated rule matches V163A at position 163; model ranks this triple mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "feedback:R2:09",
+        "sub:V163A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "4c02f2389a915879833ffebdc0191125fd6d2332c4bb6118c9ed49e473624c62",
+      "scientific_rationale": "Validated rule matches T38A at position 38; model ranks this double mutant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interaction between the two substitutions could shift outcomes; candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "5efacc0efc31ec790e02d3fe881fdb58d994a31696be7916f1761d0627fbe6d9",
+      "scientific_rationale": "Validated rule matches N146D at position 146; model ranks this four-mutation variant highly. Same-site historical evidence supports the position, not this exact combination.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Higher mutation count and background dependence raise uncertainty; unmodeled interactions could shift outcomes and candidate fluorescence is unknown.",
+      "limitations": "Ridge prediction only; historical associations are observational and do not establish causal effects or experimental success."
+    },
+    {
+      "experiment_variant_id": "0b1da6222622664a4806c32aeac6bfa0ae3f1d83e96148e48fba9745027cc30d",
+      "scientific_rationale": "Validated rule requires a listed site and exact substitution; this candidate matches via T38A. Ridge model ranks it high among rule-matched variants.",
+      "supporting_evidence": [
+        "sub:T38A"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions could alter behavior; the second substitution is not directly supported by the cited evidence.",
+      "limitations": "Prediction is model-based; candidate fluorescence is unknown and historical associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "855c2a1b31489e311d6334eb39b119d1a04fa6bb7a61f7cdcd8f25449d094517",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this combination highly.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among the three substitutions could shift outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "bd7c183fb14f072411836348c5965cc52088a9928276153bbb2f0b763328a233",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this five-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Higher mutation count increases background dependence and possible unmodeled interactions; other substitutions lack direct cited support.",
+      "limitations": "Model prediction only; candidate fluorescence unknown, historical associations observational, and same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "b8f11acef036b3a024e060fe96347c76e5d7dd8bad2558f6991ba93a6533fe54",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this three-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions among substitutions could affect behavior; non-cited substitutions add uncertainty.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "c9a319ce9793df849ae9ffc241423738279b62fd8fc6e2c9d1f61e30b76ca6c7",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this combination highly.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the additional substitutions could alter outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "efa27cb2a6b359f1aa3dc0c19cb078d2c9b7849dd30b4b1e4a611c616435cf63",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this two-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could shift outcomes; effects are not established.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "e863827d6ee2b0815c0f7c2626db64da94434e10fc2627f93d1f416dafe7316e",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this four-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Higher mutation count increases background dependence and possible unmodeled interactions; other substitutions lack direct cited support.",
+      "limitations": "Model prediction only; candidate fluorescence unknown, historical associations observational, and same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "abc7a93c73ba7b10cf3a9ce304447f4bf8834a5b94e6acb23e8f8f6ad7b93238",
+      "scientific_rationale": "Validated rule requires a listed site and exact substitution; this candidate matches via N146D. Ridge model ranks it high among rule-matched variants.",
+      "supporting_evidence": [
+        "sub:N146D"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could alter behavior; effects are not established.",
+      "limitations": "Prediction is model-based; candidate fluorescence is unknown and historical associations are observational, not causal."
+    },
+    {
+      "experiment_variant_id": "4ecd34140af18c6b9fb344fdd9d4eab2b76e16d5522c7256e02f2fd9ac38e703",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 supports elevated fluorescence. Ridge model ranks this two-mutation variant high.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could shift outcomes; effects are not established.",
+      "limitations": "Model-based prediction; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    },
+    {
+      "experiment_variant_id": "b8cd7a928b193f21535a9ab23f2c05225d0a8aa0b5d024fd3d528df713f84a21",
+      "scientific_rationale": "Rule match via V163A; same-site historical evidence at position 163 is consistent with elevated fluorescence. Ridge model ranks this two-mutation variant favorably.",
+      "supporting_evidence": [
+        "sub:V163A",
+        "feedback:R2:09"
+      ],
+      "potential_risks": "Background dependence and unmodeled interactions with the second substitution could alter outcomes; effects are not established.",
+      "limitations": "Model-only ranking; candidate fluorescence unknown and historical associations observational. Same-site evidence may involve different residues."
+    }
+  ],
+  "elapsed_agent_seconds": 45.076412399997935,
+  "llm_calls": [
+    {
+      "phase": "hypotheses",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 27789,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9500,
+        "completion_tokens": 817,
+        "total_tokens": 10317
+      },
+      "status": "invalid_output",
+      "error": "An optional mutation cap requires a value from 1 to 15 and a decision rationale",
+      "elapsed_seconds": 6.100576200027717
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 27955,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9534,
+        "completion_tokens": 840,
+        "total_tokens": 10374
+      },
+      "status": "invalid_output",
+      "error": "Retain requires the same search. Revise or deprioritize requires an alternative search",
+      "elapsed_seconds": 5.919544400006998
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 3,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 27962,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9535,
+        "completion_tokens": 914,
+        "total_tokens": 10449
+      },
+      "status": "ok",
+      "elapsed_seconds": 6.914510500006145
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 6827,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2204,
+        "completion_tokens": 1507,
+        "total_tokens": 3711
+      },
+      "status": "invalid_output",
+      "error": "JSON schema rejected the response (maxLength)",
+      "elapsed_seconds": 6.25365420000162
+    },
+    {
+      "phase": "critic",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 6959,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2229,
+        "completion_tokens": 1494,
+        "total_tokens": 3723
+      },
+      "status": "ok",
+      "elapsed_seconds": 8.285607800004072
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 6891,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2234,
+        "completion_tokens": 1500,
+        "total_tokens": 3734
+      },
+      "status": "ok",
+      "elapsed_seconds": 9.926644300023327
+    }
+  ],
+  "elapsed_seconds": 45.14520030000131
+}

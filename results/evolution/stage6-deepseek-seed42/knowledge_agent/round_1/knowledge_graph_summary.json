@@ -1,0 +1,12 @@
+{
+  "before": {
+    "nodes": 8591,
+    "edges": 19360,
+    "history_size": 3000
+  },
+  "after": {
+    "history_size": 3020,
+    "nodes": 8633,
+    "edges": 19440
+  }
+}

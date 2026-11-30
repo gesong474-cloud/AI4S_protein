@@ -1,0 +1,1612 @@
+{
+  "llm_agent": [
+    {
+      "round": 1,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R1:H1",
+          "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5), since each was individually observed high.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "D234Y",
+              "G4A",
+              "G232A"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "single:D234Y",
+            "single:G4A",
+            "single:G232A"
+          ],
+          "exploratory": false,
+          "expected_outcome": "A substantial fraction of tested combinations are expected to score above 2.5; this is a prediction, not yet measured.",
+          "limitations": "Single high measurements do not establish additive or synergistic effects; combinations may interact unpredictably.",
+          "mutation_limit_reason": "Capping at 4 mutations keeps candidates near the well-sampled 2-4 mutation range.",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "Single high measurements do not establish additive or synergistic effects; combinations may interact unpredictably."
+        },
+        {
+          "hypothesis_id": "R1:H2",
+          "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence, as local sequence neighbors of a high-fitness parent.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Some neighbors are expected to remain above 2.5, but the single top record alone is weak support.",
+          "limitations": "Based on one high measurement; no evidence that nearby substitutions preserve fitness.",
+          "mutation_limit_reason": "Limiting to 5 total mutations stays within observed support.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "Based on one high measurement; no evidence that nearby substitutions preserve fitness."
+        },
+        {
+          "hypothesis_id": "R1:H3",
+          "hypothesis": "Variants carrying high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38,
+              163
+            ],
+            "min_required_matches": 1,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A",
+              "V163A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A",
+            "sub:V163A"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Candidates with these substitutions are expected to show higher high-fraction than matched controls.",
+          "limitations": "Associations are observational and matched deltas are modest; confounding with other substitutions is possible.",
+          "mutation_limit_reason": "Cap at 5 mutations to stay within well-sampled counts.",
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "Associations are observational and matched deltas are modest; confounding with other substitutions is possible."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R1:H1",
+          "matched_count": 0,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [
+            "D234Y",
+            "G232A",
+            "G4A",
+            "L44M"
+          ],
+          "associated_positions": [
+            4,
+            44,
+            232,
+            234
+          ],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "hypothesis_id": "R1:H2",
+          "matched_count": 4,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [],
+          "associated_positions": [],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "hypothesis_id": "R1:H3",
+          "matched_count": 1102,
+          "selected_count": 20,
+          "evaluated_count": 20,
+          "status": "measured",
+          "associated_substitutions": [
+            "A37T",
+            "A87S",
+            "D117G",
+            "D129G",
+            "E172G",
+            "E32G",
+            "E5D",
+            "F223Y",
+            "H25R",
+            "I128F",
+            "I128T",
+            "I128V",
+            "I171V",
+            "I229V",
+            "K101E",
+            "K214E",
+            "K214M",
+            "K3R",
+            "L194P",
+            "L236P",
+            "M153I",
+            "M153T",
+            "N105S",
+            "N144D",
+            "N146D",
+            "N198S",
+            "N198Y",
+            "N212D",
+            "Q157R",
+            "S175G",
+            "S175N",
+            "S175R",
+            "T118A",
+            "T186P",
+            "T230P",
+            "T38A",
+            "T38S",
+            "T43A",
+            "T62A",
+            "V163A",
+            "Y145H",
+            "Y39H",
+            "Y39N"
+          ],
+          "associated_positions": [
+            3,
+            5,
+            25,
+            32,
+            37,
+            38,
+            39,
+            43,
+            62,
+            87,
+            101,
+            105,
+            117,
+            118,
+            128,
+            129,
+            144,
+            145,
+            146,
+            153,
+            157,
+            163,
+            171,
+            172,
+            175,
+            186,
+            194,
+            198,
+            212,
+            214,
+            223,
+            229,
+            230,
+            236
+          ],
+          "n": 20,
+          "mean": 3.8041599426165,
+          "median": 3.8079063036700003,
+          "min": 3.2569323690400003,
+          "max": 4.10786742178,
+          "sample_sd": 0.16759139401333006,
+          "high_fraction": 1.0,
+          "high_count": 20,
+          "elite_count": 13,
+          "elite_fraction": 0.65,
+          "prediction_count": 20,
+          "mae": 0.19720342993964057,
+          "rmse": 0.25366276963169193
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    },
+    {
+      "round": 2,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R2:H1",
+          "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38,
+              163
+            ],
+            "min_required_matches": 1,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A",
+              "V163A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A",
+            "sub:V163A",
+            "feedback:R1:10"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Most selected variants exceed the 2.5 threshold, with some near the top observed fluorescence.",
+          "limitations": "Associations are observational; matched sample sizes vary and single measurements are independent.",
+          "mutation_limit_reason": "Prior round's high-fitness hits were mostly 2-5 mutations; cap keeps search near observed range.",
+          "previous_hypothesis_id": "R1:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R1:10",
+            "feedback:R1:15"
+          ],
+          "decision_reason": "Measured round showed high_fraction 1.0 and elite_fraction 0.65, so the same search is retained.",
+          "remaining_uncertainty": "Whether gains transfer to unmeasured backgrounds and other mutation counts.",
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Some neighbors of the high-fitness parent exceed the 2.5 threshold.",
+          "limitations": "No measurements yet for this line; local proximity does not establish causal benefit.",
+          "mutation_limit_reason": "Parent has 3 mutations; cap 5 allows limited additions.",
+          "previous_hypothesis_id": "R1:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+          "remaining_uncertainty": "Whether local neighbors retain high fluorescence.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "D234Y",
+              "G4A",
+              "G232A"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "single:D234Y",
+            "single:G4A",
+            "single:G232A"
+          ],
+          "exploratory": true,
+          "expected_outcome": "A subset of combinations exceeds the 2.5 threshold.",
+          "limitations": "No measurements yet; combining individually high singles does not guarantee additive benefit.",
+          "mutation_limit_reason": "Cap 4 keeps combinations near observed single/pair range.",
+          "previous_hypothesis_id": "R1:H1",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retain same strategy and parameters.",
+          "remaining_uncertainty": "Whether combined singles remain high in combination.",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R2:H1",
+          "matched_count": 1082,
+          "selected_count": 20,
+          "evaluated_count": 20,
+          "status": "measured",
+          "associated_substitutions": [
+            "D117G",
+            "D117V",
+            "D197N",
+            "E172G",
+            "E235G",
+            "H25R",
+            "I128T",
+            "I229F",
+            "K101E",
+            "K156R",
+            "K166E",
+            "K214E",
+            "K26R",
+            "K3R",
+            "K41R",
+            "K79R",
+            "M153L",
+            "M153T",
+            "M153V",
+            "M233T",
+            "N144S",
+            "N146D",
+            "N146S",
+            "N164D",
+            "N164Y",
+            "N212D",
+            "N212I",
+            "Q184K",
+            "S202G",
+            "S202N",
+            "T118A",
+            "T38A",
+            "T97A",
+            "T97S",
+            "V163A",
+            "V163G",
+            "V68A",
+            "Y143H",
+            "Y151N",
+            "Y39C",
+            "Y39H"
+          ],
+          "associated_positions": [
+            3,
+            25,
+            26,
+            38,
+            39,
+            41,
+            68,
+            79,
+            97,
+            101,
+            117,
+            118,
+            128,
+            143,
+            144,
+            146,
+            151,
+            153,
+            156,
+            163,
+            164,
+            166,
+            172,
+            184,
+            197,
+            202,
+            212,
+            214,
+            229,
+            233,
+            235
+          ],
+          "n": 20,
+          "mean": 3.7668627003695,
+          "median": 3.76953862507,
+          "min": 3.56818151367,
+          "max": 4.00421736961,
+          "sample_sd": 0.11570938083468499,
+          "high_fraction": 1.0,
+          "high_count": 20,
+          "elite_count": 11,
+          "elite_fraction": 0.55,
+          "prediction_count": 20,
+          "mae": 0.11218194517866391,
+          "rmse": 0.1341639100247164
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "matched_count": 4,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [],
+          "associated_positions": [],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "matched_count": 0,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [
+            "D234Y",
+            "G232A",
+            "G4A",
+            "L44M"
+          ],
+          "associated_positions": [
+            4,
+            44,
+            232,
+            234
+          ],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    },
+    {
+      "round": 3,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R3:H1",
+          "hypothesis": "Variants combining high-associated substitutions at positions 146, 38, or 163 (e.g., N146D, T38A, V163A) may show elevated fluorescence relative to matched mutation-count variants.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38,
+              163
+            ],
+            "min_required_matches": 1,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A",
+              "V163A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A",
+            "sub:V163A",
+            "feedback:R2:09"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Most selected variants are expected to exceed the 2.5 threshold, consistent with the prior round's 20/20 high fraction.",
+          "limitations": "Associations are observational and matched by mutation count only; single measurements are independent and noisy.",
+          "mutation_limit_reason": "Prior round capped at 5 mutations and all 20 measured variants were high; keeping the cap focuses on tractable combinations.",
+          "previous_hypothesis_id": "R2:H1",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R2:09",
+            "feedback:R2:01"
+          ],
+          "decision_reason": "Prior round measured 20 variants with high_fraction 1.0 and mean 3.77, so the same search is retained unchanged.",
+          "remaining_uncertainty": "Whether gains persist in unmeasured backgrounds and beyond 5 mutations.",
+          "executable_search": "Match at least 1 mutated sites from [146, 38, 163]. Also match at least one exact substitution from [N146D, T38A, V163A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "hypothesis": "Variants near the top observed variant T62A:K131E:N170D (fitness 4.03) may also show high fluorescence as local sequence neighbors of a high-fitness parent.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Neighbors within two substitutions of the parent may retain fluorescence above 2.5, though this is untested.",
+          "limitations": "No measurements yet; only four eligible neighbors matched, so coverage is limited.",
+          "mutation_limit_reason": "Cap of 5 mutations keeps neighbors near the 3-mutation parent.",
+          "previous_hypothesis_id": "R2:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with no measurements; retaining the same strategy and parameters as required.",
+          "remaining_uncertainty": "Whether local neighbors of this parent are actually high.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "hypothesis": "Variants combining the high-fitness single substitutions L44M, D234Y, G4A, and G232A may retain or exceed the high-fluorescence threshold (2.5).",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "D234Y",
+              "G4A",
+              "G232A"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "single:D234Y",
+            "single:G4A",
+            "single:G232A"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Combinations of two or more of these singles may exceed 2.5, but combination effects are untested.",
+          "limitations": "No eligible variants matched previously; singles evidence does not establish additive or epistatic effects.",
+          "mutation_limit_reason": "Cap of 4 mutations limits combinations to a small number of these singles.",
+          "previous_hypothesis_id": "R2:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Unresolved with zero matched variants; retaining the same strategy and parameters as required.",
+          "remaining_uncertainty": "Whether these singles combine without loss of fluorescence.",
+          "executable_search": "Match at least 2 exact substitutions from [L44M, D234Y, G4A, G232A]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R3:H1",
+          "matched_count": 1062,
+          "selected_count": 20,
+          "evaluated_count": 20,
+          "status": "measured",
+          "associated_substitutions": [
+            "A37T",
+            "D190G",
+            "D190N",
+            "E172G",
+            "F46L",
+            "H81Y",
+            "I167V",
+            "I171V",
+            "I229N",
+            "K101E",
+            "K107R",
+            "K113R",
+            "K158E",
+            "K166R",
+            "K214R",
+            "K26T",
+            "K41R",
+            "K79R",
+            "L221Q",
+            "M153T",
+            "M233T",
+            "N135D",
+            "N144D",
+            "N146D",
+            "N164I",
+            "S175G",
+            "S175R",
+            "S208C",
+            "S86T",
+            "T38A",
+            "T62A",
+            "V163A",
+            "Y182F",
+            "Y237C",
+            "Y39H"
+          ],
+          "associated_positions": [
+            26,
+            37,
+            38,
+            39,
+            41,
+            46,
+            62,
+            79,
+            81,
+            86,
+            101,
+            107,
+            113,
+            135,
+            144,
+            146,
+            153,
+            158,
+            163,
+            164,
+            166,
+            167,
+            171,
+            172,
+            175,
+            182,
+            190,
+            208,
+            214,
+            221,
+            229,
+            233,
+            237
+          ],
+          "n": 20,
+          "mean": 3.7744719873615002,
+          "median": 3.78189392352,
+          "min": 3.5884379110300006,
+          "max": 3.90874359718,
+          "sample_sd": 0.09654873813314364,
+          "high_fraction": 1.0,
+          "high_count": 20,
+          "elite_count": 12,
+          "elite_fraction": 0.6,
+          "prediction_count": 20,
+          "mae": 0.0802442667189179,
+          "rmse": 0.09536761121292055
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "matched_count": 4,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [],
+          "associated_positions": [],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "matched_count": 0,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [
+            "D234Y",
+            "G232A",
+            "G4A",
+            "L44M"
+          ],
+          "associated_positions": [
+            4,
+            44,
+            232,
+            234
+          ],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    }
+  ],
+  "knowledge_agent": [
+    {
+      "round": 1,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R1:H1",
+          "hypothesis": "Variants combining the top observed triple T62A:K131E:N170D with one additional supported substitution may retain fluorescence above the 2.5 cutoff.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "T62A",
+              "K131E",
+              "N170D"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Future measurements may show a subset of these combinations above the 2.5 threshold; this is a prediction, not a measured improvement.",
+          "limitations": "Single high observation; co-occurrence does not establish epistasis; no wild-type value available.",
+          "mutation_limit_reason": "Cap at 4 to limit unvalidated substitution stacking around a 3-mutation parent.",
+          "knowledge_evidence_ids": [
+            "rule:K08",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K08",
+            "K05"
+          ],
+          "biological_rationale": "min_required_matches=2 anchors candidates on the observed high triple while allowing one extra substitution; K08 treats combination effects as uncertain.",
+          "knowledge_based_risks": "K131E is a charge reversal (K04 flag) but is retained because it appears in a high observed record (K09). Combination effects remain heuristic.",
+          "executable_search": "Match at least 2 exact substitutions from [T62A, K131E, N170D]. Total reference-relative mutation count <= 4.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "Single high observation; co-occurrence does not establish epistasis; no wild-type value available."
+        },
+        {
+          "hypothesis_id": "R1:H2",
+          "hypothesis": "Local variants within Hamming 1-2 of the high observed double K158R:Q184L may show fluorescence near or above the 2.5 cutoff.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Some nearby variants may classify high; outcomes are predictions distinct from the existing single observation.",
+          "limitations": "One parent record; nearby substitutions unmeasured; no wild-type baseline.",
+          "mutation_limit_reason": "Cap at 4 to keep variants close to the 2-mutation parent.",
+          "knowledge_evidence_ids": [
+            "rule:K06",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K06",
+            "K05"
+          ],
+          "biological_rationale": "max_hamming_distance=2 follows K06's suggestion to explore Hamming 1-2 around a high measured parent while K05 limits stacking.",
+          "knowledge_based_risks": "Q184L has a large hydropathy change (K04 flag) but is retained as part of the observed high parent (K09). No causal mechanism is claimed.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41]. Total reference-relative mutation count <= 4.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "One parent record; nearby substitutions unmeasured; no wild-type baseline."
+        },
+        {
+          "hypothesis_id": "R1:H3",
+          "hypothesis": "Variants carrying at least two of the positive matched substitutions E111V, V163A, N146D and T38A may be enriched for fluorescence above the 2.5 cutoff.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              111,
+              163,
+              146,
+              38
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "E111V",
+              "V163A",
+              "N146D",
+              "T38A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:E111V",
+            "sub:V163A",
+            "sub:N146D",
+            "sub:T38A"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Future assays may show elevated high fractions among these combinations; this is a prediction, not a measured effect.",
+          "limitations": "Associations are exact-count matched and may depend on background; no candidate measurements exist.",
+          "mutation_limit_reason": "Cap at 5 to reduce unvalidated substitution stacking while allowing multi-site combinations.",
+          "knowledge_evidence_ids": [
+            "rule:K02",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K02",
+            "K05"
+          ],
+          "biological_rationale": "min_required_matches=2 requires at least two distinct listed positions, each tied to a positive matched association (K02), while K05 limits stacking.",
+          "knowledge_based_risks": "E111V and T38A carry chemistry flags (K04) but are retained because of positive matched associations (K09). BLOSUM62 and chemistry are heuristics, not effect predictions.",
+          "executable_search": "Match at least 2 mutated sites from [111, 163, 146, 38]. Also match at least one exact substitution from [E111V, V163A, N146D, T38A]. Total reference-relative mutation count <= 5.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [],
+          "decision_reason": "First round of the experiment.",
+          "remaining_uncertainty": "Associations are exact-count matched and may depend on background; no candidate measurements exist."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R1:H1",
+          "matched_count": 4,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [
+            "K131E",
+            "N170D",
+            "T62A"
+          ],
+          "associated_positions": [
+            62,
+            131,
+            170
+          ],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        },
+        {
+          "hypothesis_id": "R1:H2",
+          "matched_count": 127,
+          "selected_count": 6,
+          "evaluated_count": 6,
+          "status": "measured",
+          "associated_substitutions": [
+            "D129G",
+            "E32V",
+            "F99I",
+            "K101E",
+            "K156E",
+            "K158R",
+            "Q184L",
+            "T203A"
+          ],
+          "associated_positions": [
+            32,
+            99,
+            101,
+            129,
+            156,
+            158,
+            184,
+            203
+          ],
+          "n": 6,
+          "mean": 3.8508913721199995,
+          "median": 3.83042524579,
+          "min": 3.66937172677,
+          "max": 4.0968103969,
+          "sample_sd": 0.141240600687663,
+          "high_fraction": 1.0,
+          "high_count": 6,
+          "elite_count": 5,
+          "elite_fraction": 0.8333333333333334,
+          "prediction_count": 6,
+          "mae": 0.1447268485830989,
+          "rmse": 0.1748615519177148
+        },
+        {
+          "hypothesis_id": "R1:H3",
+          "matched_count": 49,
+          "selected_count": 14,
+          "evaluated_count": 14,
+          "status": "measured",
+          "associated_substitutions": [
+            "D117G",
+            "E111K",
+            "E111V",
+            "E5V",
+            "F71L",
+            "H139N",
+            "H81Y",
+            "K101E",
+            "K107E",
+            "K3E",
+            "K41R",
+            "K79R",
+            "L236P",
+            "N146D",
+            "N146I",
+            "N146S",
+            "Q184K",
+            "S28C",
+            "S28R",
+            "T38A",
+            "T38S",
+            "V163A",
+            "V163G",
+            "Y145H",
+            "Y39H"
+          ],
+          "associated_positions": [
+            3,
+            5,
+            28,
+            38,
+            39,
+            41,
+            71,
+            79,
+            81,
+            101,
+            107,
+            111,
+            117,
+            139,
+            145,
+            146,
+            163,
+            184,
+            236
+          ],
+          "n": 14,
+          "mean": 3.762955508516786,
+          "median": 3.77794355442,
+          "min": 3.55115686684,
+          "max": 3.91041954252,
+          "sample_sd": 0.09755865311303225,
+          "high_fraction": 1.0,
+          "high_count": 14,
+          "elite_count": 9,
+          "elite_fraction": 0.6428571428571429,
+          "prediction_count": 14,
+          "mae": 0.09559725704574211,
+          "rmse": 0.12564935209820538
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    },
+    {
+      "round": 2,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R2:H1",
+          "hypothesis": "Variants within Hamming 1-2 of the high observed double K158R:Q184L may show fluorescence near or above the 2.5 cutoff.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+            "feedback:R1:13",
+            "feedback:R1:19"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Local neighbors of this parent may remain above the 2.5 cutoff; prior round showed 6/6 high with mean ~3.85.",
+          "limitations": "Parent is a double mutant; local neighbors may not transfer to other backgrounds. No wild-type value available.",
+          "mutation_limit_reason": "Cap at 4 total mutations to limit unvalidated substitution stacking around a 2-mutation parent.",
+          "knowledge_evidence_ids": [
+            "rule:K06",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K06",
+            "K05"
+          ],
+          "biological_rationale": "K06 suggests Hamming 1-2 around a high measured parent; the parent K158R:Q184L is the second-highest observed double, and prior local search (R1:H2) yielded 6/6 above cutoff.",
+          "knowledge_based_risks": "K158R and Q184L involve charge/polarity changes flagged by K04; observed high fitness outweighs heuristic chemistry flags per K09.",
+          "previous_hypothesis_id": "R1:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R1:13",
+            "feedback:R1:19"
+          ],
+          "decision_reason": "Prior local search around this parent was measured with 6/6 high and mean ~3.85, so the same search is retained.",
+          "remaining_uncertainty": "Whether additional local neighbors remain high or saturate near the parent.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41]. Total reference-relative mutation count <= 4."
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "hypothesis": "Variants carrying at least two of the positive matched substitutions E111V, V163A, N146D and T38A may be enriched for fluorescence above the 2.5 cutoff.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              111,
+              163,
+              146,
+              38
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "E111V",
+              "V163A",
+              "N146D",
+              "T38A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:E111V",
+            "sub:V163A",
+            "sub:N146D",
+            "sub:T38A",
+            "feedback:R1:05",
+            "feedback:R1:06"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Prior round showed 14/14 above cutoff with mean ~3.76; continued enrichment above 2.5 expected.",
+          "limitations": "Associations are exact-count matched and may depend on background; co-occurrence is not epistasis evidence.",
+          "mutation_limit_reason": "Cap at 5 total mutations to avoid stacking many unvalidated substitutions per K05.",
+          "knowledge_evidence_ids": [
+            "rule:K02",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K02",
+            "K05"
+          ],
+          "biological_rationale": "K02 favors positive exact-count associations with adequate support; E111V, V163A, N146D and T38A each show positive matched deltas, and prior site-focused search was 14/14 high.",
+          "knowledge_based_risks": "E111V and T38A carry polarity/hydropathy flags (K04); observed positive associations outweigh heuristic chemistry per K09.",
+          "previous_hypothesis_id": "R1:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R1:05",
+            "feedback:R1:06"
+          ],
+          "decision_reason": "Prior site-focused search was measured with 14/14 high and low MAE, so the same search is retained.",
+          "remaining_uncertainty": "Whether these substitutions transfer to unmeasured backgrounds.",
+          "executable_search": "Match at least 2 mutated sites from [111, 163, 146, 38]. Also match at least one exact substitution from [E111V, V163A, N146D, T38A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "hypothesis": "Variants combining the top observed double K156E:Q184L with one additional supported substitution may retain fluorescence above the 2.5 cutoff.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "K156E",
+              "Q184L"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:451508f0257845399d0735d8e73304ae7520c7d004b62cd83e9c6bf22031511f",
+            "feedback:R1:13"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Combinations containing both K156E and Q184L may stay above the 2.5 cutoff; outcome unmeasured.",
+          "limitations": "Combination effects are uncertain; co-occurrence is not epistasis evidence. No wild-type value available.",
+          "mutation_limit_reason": "Cap at 4 total mutations to limit stacking around a 2-mutation parent per K05.",
+          "knowledge_evidence_ids": [
+            "rule:K08",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K08",
+            "K05"
+          ],
+          "biological_rationale": "K08 treats combination effects as uncertain; the highest observed variant is K156E:Q184L, so requiring both exact replacements tests whether that combination persists with one added substitution.",
+          "knowledge_based_risks": "K156E is a charge reversal and Q184L a polarity/hydropathy change (K04); observed high fitness outweighs chemistry flags per K09.",
+          "previous_hypothesis_id": null,
+          "decision": "new",
+          "decision_evidence_ids": [
+            "observed:451508f0257845399d0735d8e73304ae7520c7d004b62cd83e9c6bf22031511f"
+          ],
+          "decision_reason": "New line of inquiry anchored on the top observed double, distinct from prior local and site searches.",
+          "remaining_uncertainty": "Whether the top double tolerates an added substitution without loss.",
+          "executable_search": "Match at least 2 exact substitutions from [K156E, Q184L]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R2:H1",
+          "matched_count": 121,
+          "selected_count": 17,
+          "evaluated_count": 17,
+          "status": "measured",
+          "associated_substitutions": [
+            "D190G",
+            "E142V",
+            "I136V",
+            "K158E",
+            "K158R",
+            "K166Q",
+            "L194P",
+            "M153V",
+            "M233V",
+            "N121S",
+            "N144D",
+            "N144S",
+            "Q184L",
+            "Q184P",
+            "S86T",
+            "T62A",
+            "V163E",
+            "Y151H",
+            "Y39N"
+          ],
+          "associated_positions": [
+            39,
+            62,
+            86,
+            121,
+            136,
+            142,
+            144,
+            151,
+            153,
+            158,
+            163,
+            166,
+            184,
+            190,
+            194,
+            233
+          ],
+          "n": 17,
+          "mean": 3.6312597639502946,
+          "median": 3.75248377057,
+          "min": 1.30106518596,
+          "max": 4.0563598297,
+          "sample_sd": 0.6135614351336084,
+          "high_fraction": 0.9411764705882353,
+          "high_count": 16,
+          "elite_count": 8,
+          "elite_fraction": 0.47058823529411764,
+          "prediction_count": 17,
+          "mae": 0.2613342878263283,
+          "rmse": 0.5900459101766633
+        },
+        {
+          "hypothesis_id": "R2:H2",
+          "matched_count": 35,
+          "selected_count": 3,
+          "evaluated_count": 3,
+          "status": "measured",
+          "associated_substitutions": [
+            "E111G",
+            "E111V",
+            "F99S",
+            "M153L",
+            "N146D",
+            "N146S",
+            "S147G",
+            "T38A",
+            "T49A",
+            "V163A"
+          ],
+          "associated_positions": [
+            38,
+            49,
+            99,
+            111,
+            146,
+            147,
+            153,
+            163
+          ],
+          "n": 3,
+          "mean": 3.6536176506766673,
+          "median": 3.610776774130002,
+          "min": 3.60859664214,
+          "max": 3.74147953576,
+          "sample_sd": 0.07609843218931,
+          "high_fraction": 1.0,
+          "high_count": 3,
+          "elite_count": 0,
+          "elite_fraction": 0.0,
+          "prediction_count": 3,
+          "mae": 0.041601799758384704,
+          "rmse": 0.043039433483754976
+        },
+        {
+          "hypothesis_id": "R2:H3",
+          "matched_count": 2,
+          "selected_count": 0,
+          "evaluated_count": 0,
+          "status": "unavailable",
+          "associated_substitutions": [
+            "K156E",
+            "Q184L"
+          ],
+          "associated_positions": [
+            156,
+            184
+          ],
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "sample_sd": null,
+          "high_fraction": null,
+          "n": 0,
+          "high_count": 0,
+          "elite_count": 0,
+          "elite_fraction": null,
+          "prediction_count": 0,
+          "mae": null,
+          "rmse": null
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    },
+    {
+      "round": 3,
+      "hypotheses": [
+        {
+          "hypothesis_id": "R3:H1",
+          "hypothesis": "Variants within Hamming 1-2 of the high observed double K158R:Q184L may show fluorescence near or above the 2.5 cutoff.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+            "feedback:R2:11",
+            "feedback:R2:19"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Most sampled neighbors are predicted above 2.5; some may approach the observed 4.06 maximum.",
+          "limitations": "Parent is a double mutant; neighbor effects are uncertain and single measurements are independent.",
+          "mutation_limit_reason": "Cap at 4 keeps variants close to the observed double parent.",
+          "knowledge_evidence_ids": [
+            "rule:K06",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K06",
+            "K05"
+          ],
+          "biological_rationale": "K06 suggests Hamming 1-2 around a high measured parent; the parent K158R:Q184L scored 3.99 and its neighbor Y39N:K158R scored 4.06.",
+          "knowledge_based_risks": "Q184L has a large hydropathy change and K158R is conservative; observed high scores outweigh heuristic chemistry flags, but background dependence remains.",
+          "previous_hypothesis_id": "R2:H1",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R2:11",
+            "feedback:R2:19"
+          ],
+          "decision_reason": "Prior round matched 121 variants with 94% above cutoff and max 4.06; strategy and parameters unchanged.",
+          "remaining_uncertainty": "Whether gains transfer to unmeasured backgrounds.",
+          "executable_search": "Full-sequence Hamming distance <= 2 from any parent [34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41]. Total reference-relative mutation count <= 4."
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "hypothesis": "Variants carrying at least two of the positive matched substitutions E111V, V163A, N146D and T38A may be enriched for fluorescence above the 2.5 cutoff.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              111,
+              163,
+              146,
+              38
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "E111V",
+              "V163A",
+              "N146D",
+              "T38A"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:E111V",
+            "sub:V163A",
+            "sub:N146D",
+            "sub:T38A",
+            "feedback:R2:08"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Candidates are predicted above 2.5, with matched-count enrichment similar to prior round.",
+          "limitations": "Associations are exact-count matched but background-dependent; only three prior candidates measured.",
+          "mutation_limit_reason": "Cap at 5 limits stacking of unvalidated substitutions.",
+          "knowledge_evidence_ids": [
+            "rule:K02",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K02",
+            "K05"
+          ],
+          "biological_rationale": "K02 favors positive matched associations; E111V, V163A, N146D and T38A each show positive matched deltas with adequate support.",
+          "knowledge_based_risks": "V163A and T38A carry large volume or hydropathy changes; observed positive associations are weighed over heuristic chemistry flags.",
+          "previous_hypothesis_id": "R2:H2",
+          "decision": "retain",
+          "decision_evidence_ids": [
+            "feedback:R2:08",
+            "feedback:R2:10",
+            "feedback:R2:13"
+          ],
+          "decision_reason": "Prior round matched 35 variants, all three measured above cutoff; strategy and parameters unchanged.",
+          "remaining_uncertainty": "Small measured sample; transfer to other backgrounds untested.",
+          "executable_search": "Match at least 2 mutated sites from [111, 163, 146, 38]. Also match at least one exact substitution from [E111V, V163A, N146D, T38A]. Total reference-relative mutation count <= 5."
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "hypothesis": "Variants combining the top observed double K156E:Q184L with one additional supported substitution may retain fluorescence above the 2.5 cutoff.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "K156E",
+              "Q184L"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "observed:451508f0257845399d0735d8e73304ae7520c7d004b62cd83e9c6bf22031511f",
+            "observed:a66aca9e053fac32390c21858eb79e12972a9d8da1c7ed1c40e205df4ab0e026"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Candidates are predicted above 2.5, but combination effects are uncertain.",
+          "limitations": "No prior measurements for this hypothesis; co-occurrence is not evidence of epistasis.",
+          "mutation_limit_reason": "Cap at 4 keeps the observed double plus at most two additions.",
+          "knowledge_evidence_ids": [
+            "rule:K08",
+            "rule:K05"
+          ],
+          "applied_rule_ids": [
+            "K08",
+            "K05"
+          ],
+          "biological_rationale": "K08 treats combination effects as uncertain; the K156E:Q184L double is the top observed record at 4.10 and V163E:Q184L scored 4.02.",
+          "knowledge_based_risks": "Q184L and K156E carry chemistry flags (hydropathy, charge reversal); observed high scores are weighed over heuristic flags, but epistasis is untested.",
+          "previous_hypothesis_id": "R2:H3",
+          "decision": "retain",
+          "decision_evidence_ids": [],
+          "decision_reason": "Prior hypothesis was unresolved with no measurements; strategy and parameters unchanged.",
+          "remaining_uncertainty": "Whether the double's high score persists with added substitutions.",
+          "executable_search": "Match at least 2 exact substitutions from [K156E, Q184L]. Total reference-relative mutation count <= 4."
+        }
+      ],
+      "experimental_outcomes": [
+        {
+          "hypothesis_id": "R3:H1",
+          "matched_count": 104,
+          "selected_count": 15,
+          "evaluated_count": 15,
+          "status": "measured",
+          "associated_substitutions": [
+            "E132K",
+            "E17K",
+            "E90K",
+            "F46L",
+            "K113R",
+            "K158R",
+            "K166E",
+            "K166R",
+            "K26R",
+            "K79R",
+            "L137R",
+            "N164D",
+            "Q184L",
+            "T230A",
+            "T43A",
+            "T97A"
+          ],
+          "associated_positions": [
+            17,
+            26,
+            43,
+            46,
+            79,
+            90,
+            97,
+            113,
+            132,
+            137,
+            158,
+            164,
+            166,
+            184,
+            230
+          ],
+          "n": 15,
+          "mean": 3.7350137340356886,
+          "median": 3.72778247691,
+          "min": 3.65341215771,
+          "max": 3.9207043244,
+          "sample_sd": 0.0630352257319713,
+          "high_fraction": 1.0,
+          "high_count": 15,
+          "elite_count": 3,
+          "elite_fraction": 0.2,
+          "prediction_count": 15,
+          "mae": 0.15060770783126162,
+          "rmse": 0.16228150193372837
+        },
+        {
+          "hypothesis_id": "R3:H2",
+          "matched_count": 32,
+          "selected_count": 3,
+          "evaluated_count": 3,
+          "status": "measured",
+          "associated_substitutions": [
+            "E111V",
+            "F130L",
+            "G232C",
+            "I188T",
+            "K107R",
+            "N146D",
+            "N164D",
+            "Q80R",
+            "T38A",
+            "V163A"
+          ],
+          "associated_positions": [
+            38,
+            80,
+            107,
+            111,
+            130,
+            146,
+            163,
+            164,
+            188,
+            232
+          ],
+          "n": 3,
+          "mean": 3.7355804739333336,
+          "median": 3.77595908989,
+          "min": 3.6400782072300006,
+          "max": 3.79070412468,
+          "sample_sd": 0.08303533116598909,
+          "high_fraction": 1.0,
+          "high_count": 3,
+          "elite_count": 2,
+          "elite_fraction": 0.6666666666666666,
+          "prediction_count": 3,
+          "mae": 0.15024188140403671,
+          "rmse": 0.16769204930238554
+        },
+        {
+          "hypothesis_id": "R3:H3",
+          "matched_count": 2,
+          "selected_count": 2,
+          "evaluated_count": 2,
+          "status": "measured",
+          "associated_substitutions": [
+            "H77R",
+            "K107R",
+            "K156E",
+            "Q184L",
+            "S28G",
+            "V219D"
+          ],
+          "associated_positions": [
+            28,
+            77,
+            107,
+            156,
+            184,
+            219
+          ],
+          "n": 2,
+          "mean": 3.558562845835,
+          "median": 3.558562845835,
+          "min": 3.43421818756,
+          "max": 3.68290750411,
+          "sample_sd": 0.175849902141153,
+          "high_fraction": 1.0,
+          "high_count": 2,
+          "elite_count": 0,
+          "elite_fraction": 0.0,
+          "prediction_count": 2,
+          "mae": 0.1298740619615235,
+          "rmse": 0.13046106264049634
+        }
+      ],
+      "hypothesis_generation_status": "validated",
+      "revision_error": null,
+      "fallback": {
+        "triggered": false,
+        "reason": null,
+        "scored": 0,
+        "selected": 0
+      },
+      "critic_status": "passed"
+    }
+  ]
+}

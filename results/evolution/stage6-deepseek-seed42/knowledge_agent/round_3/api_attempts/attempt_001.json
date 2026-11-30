@@ -1,0 +1,104 @@
+[
+  {
+    "phase": "hypotheses",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 3200,
+    "response_format": "json_object",
+    "input_bytes": 42423,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 14349,
+      "completion_tokens": 1294,
+      "total_tokens": 15643
+    },
+    "status": "invalid_output",
+    "error": "Retain requires the same search. Revise or deprioritize requires an alternative search",
+    "elapsed_seconds": 9.449059900012799
+  },
+  {
+    "phase": "hypotheses",
+    "attempt": 2,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 3200,
+    "response_format": "json_object",
+    "input_bytes": 42596,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 14384,
+      "completion_tokens": 1261,
+      "total_tokens": 15645
+    },
+    "status": "ok",
+    "elapsed_seconds": 9.297320600016974
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 13873,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4650,
+      "completion_tokens": 2467,
+      "total_tokens": 7117
+    },
+    "status": "invalid_output",
+    "error": "JSON schema rejected the response (maxLength)",
+    "elapsed_seconds": 9.628935399989132
+  },
+  {
+    "phase": "critic",
+    "attempt": 2,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 14005,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4675,
+      "completion_tokens": 2271,
+      "total_tokens": 6946
+    },
+    "status": "ok",
+    "elapsed_seconds": 12.320789399993373
+  },
+  {
+    "phase": "critic",
+    "attempt": 1,
+    "mode": "llm",
+    "provider": "api.deepseek.com",
+    "configured_model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 8500,
+    "response_format": "json_object",
+    "input_bytes": 15016,
+    "thinking": "disabled",
+    "returned_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 5118,
+      "completion_tokens": 2599,
+      "total_tokens": 7717
+    },
+    "status": "ok",
+    "elapsed_seconds": 14.257589699991513
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "method": "random",
+  "round": 3,
+  "selection_seconds": 0.01818660000571981,
+  "search_summary": {
+    "usable_pool_size": 42674,
+    "attempts": [],
+    "coverage_fraction": null,
+    "total_scored": 0,
+    "fallback": {
+      "selected": 0
+    }
+  }
+}
