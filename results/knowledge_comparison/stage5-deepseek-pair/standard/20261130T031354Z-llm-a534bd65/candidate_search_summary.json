@@ -1,0 +1,130 @@
+{
+  "mode": "llm",
+  "pool_size": 42714,
+  "excluded_already_measured": 0,
+  "usable_pool_size": 42714,
+  "attempts": [
+    {
+      "attempt": 1,
+      "validated_hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "hypothesis": "Combining substitutions with positive matched associations (e.g., N146D, V163A, I171V, T38A) may yield variants above the 2.5 fluorescence threshold more often than random substitution sets.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "N146D",
+              "V163A",
+              "I171V",
+              "T38A",
+              "K101E",
+              "I123V",
+              "T59S",
+              "M153V"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:V163A",
+            "sub:I171V",
+            "sub:T38A",
+            "sub:K101E",
+            "sub:I123V",
+            "sub:T59S",
+            "sub:M153V"
+          ],
+          "exploratory": false,
+          "expected_outcome": "A higher fraction of designed variants exceeding 2.5 than the overall high_fraction (0.578), though single measurements limit certainty.",
+          "limitations": "Associations are observational and matched by mutation count only; co-occurrence does not establish epistasis or causal benefit.",
+          "mutation_limit_reason": "Cap at 5 mutations to stay within well-sampled count ranges and limit combinatorial uncertainty."
+        },
+        {
+          "hypothesis_id": "H2",
+          "hypothesis": "Variants near the top observed triple T62A:K131E:N170D (within 1-2 substitutions) may retain high fluorescence, suggesting a favorable local sequence neighborhood.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Some neighbors may score above 2.5, but the single high parent record does not guarantee transferable benefit.",
+          "limitations": "Based on one observed record; no replicate or wild-type baseline available, so local enrichment is speculative.",
+          "mutation_limit_reason": "Restrict to 5 total mutations to keep variants near the observed triple's mutation count."
+        },
+        {
+          "hypothesis_id": "H3",
+          "hypothesis": "Substitutions at positions 146, 163, and 171 (N146D, V163A, I171V) may be enriched among high-fluorescence variants relative to other positions.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              163,
+              171
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "N146D",
+              "V163A",
+              "I171V"
+            ],
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:V163A",
+            "sub:I171V"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Candidates carrying at least two of these substitutions may show elevated high_fraction versus the global baseline.",
+          "limitations": "Position-level associations may reflect linked substitutions or mutation-count confounding rather than site-specific effects.",
+          "mutation_limit_reason": "Cap at 5 mutations to match the count range where these associations were observed."
+        }
+      ],
+      "candidate_counts_by_hypothesis": [
+        {
+          "hypothesis_id": "H1",
+          "strategy": "combine_substitutions",
+          "matched_count": 71,
+          "failure_reason": null
+        },
+        {
+          "hypothesis_id": "H2",
+          "strategy": "local_parent_optimization",
+          "matched_count": 4,
+          "failure_reason": null
+        },
+        {
+          "hypothesis_id": "H3",
+          "strategy": "site_focused_exploration",
+          "matched_count": 41,
+          "failure_reason": null
+        }
+      ],
+      "deduplicated_matches": 106,
+      "coverage_fraction": 0.0024816219506484994,
+      "matched_set_sha256": "e00fb652df167bf8059f6e6d15053173bf6d9aa8fedce0c1b15b1e5802171aa7",
+      "failure_reason": null
+    }
+  ],
+  "deduplicated_matches": 106,
+  "coverage_fraction": 0.0024816219506484994,
+  "search_revisions": 0,
+  "revision_error": null,
+  "fallback": {
+    "triggered": false,
+    "reason": null,
+    "scored": 0,
+    "selected": 0
+  },
+  "total_scored": 106,
+  "batch_size": 1024,
+  "scoring_and_selection_seconds": 0.0037032000109320506
+}

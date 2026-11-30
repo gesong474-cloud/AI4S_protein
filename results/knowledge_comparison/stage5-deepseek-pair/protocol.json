@@ -1,0 +1,39 @@
+{
+  "mode": "llm",
+  "pair_order": [
+    "standard",
+    "knowledge"
+  ],
+  "k": 20,
+  "seed": 42,
+  "min_support": 5,
+  "temperature": 0,
+  "input_byte_limit": 48000,
+  "hypothesis_max_tokens": 3200,
+  "critic_max_tokens": 8500,
+  "max_call_attempts": 3,
+  "max_search_revisions": 2,
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "knowledge_scope": "Only the knowledge arm receives the explicit knowledge packets and prompts.",
+  "runs": {
+    "standard": {
+      "status": "completed",
+      "path": "standard/20261130T031354Z-llm-a534bd65"
+    },
+    "knowledge": {
+      "status": "completed",
+      "path": "knowledge/20261130T031959Z-llm-ce91cf14"
+    }
+  },
+  "critic_recovery": {
+    "status": "completed",
+    "original_failed_run": {
+      "status": "failed",
+      "error": "critic failed after 3 attempts: critic prose must name only substitutions present in the candidate",
+      "traces": [
+        "knowledge/20261130T031454Z-llm-8b0ea3cb/agent_trace.json"
+      ]
+    },
+    "reason": "Restore frozen nominations and recover only the knowledge critic in batches of ten."
+  }
+}

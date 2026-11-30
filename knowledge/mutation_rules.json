@@ -1,0 +1,234 @@
+{
+  "risk_thresholds": {
+    "absolute_hydropathy_delta": 2.5,
+    "absolute_volume_delta": 40
+  },
+  "rules": [
+    {
+      "id": "H01",
+      "name": "Standard amino acids",
+      "type": "hard",
+      "description": "Check reference and candidate alphabet and reject unknown residues or stop characters.",
+      "conditions": [
+        "alphabet"
+      ],
+      "rationale": "Sequence validation protects the shared encoding.",
+      "exceptions": "none",
+      "source": "Shared Stage 4 alphabet/schema validation",
+      "applies_to": [
+        "alphabet"
+      ]
+    },
+    {
+      "id": "H02",
+      "name": "Sequence and numbering",
+      "type": "hard",
+      "description": "Check reference residue, 1-based position, length and reconstruction.",
+      "conditions": [
+        "sequence"
+      ],
+      "rationale": "The mutation description must match the sequence.",
+      "exceptions": "none",
+      "source": "Shared Stage 4 mutation validation",
+      "applies_to": [
+        "sequence"
+      ]
+    },
+    {
+      "id": "H03",
+      "name": "Eligible unique candidates",
+      "type": "hard",
+      "description": "Require pool membership and exclude duplicates and already measured IDs.",
+      "conditions": [
+        "membership"
+      ],
+      "rationale": "Protect the single-round experiment boundary.",
+      "exceptions": "none",
+      "source": "Shared Stage 4 pool and deduplication checks",
+      "applies_to": [
+        "membership"
+      ]
+    },
+    {
+      "id": "H04",
+      "name": "Finite prediction",
+      "type": "hard",
+      "description": "Reject non-finite model estimates.",
+      "conditions": [
+        "predicted_fitness"
+      ],
+      "rationale": "Ranking requires finite values.",
+      "exceptions": "none",
+      "source": "Shared Stage 4 predictor validation",
+      "applies_to": [
+        "predicted_fitness"
+      ]
+    },
+    {
+      "id": "K01",
+      "name": "Independent experiments",
+      "type": "soft",
+      "description": "Prefer a high measured single substitution when applicable.",
+      "conditions": [
+        "single"
+      ],
+      "rationale": "This is direct single-mutant evidence for that assay.",
+      "exceptions": "A multimutant background can alter the effect.",
+      "source": "Independent historical observation",
+      "applies_to": [
+        "single"
+      ]
+    },
+    {
+      "id": "K02",
+      "name": "Matched history",
+      "type": "soft",
+      "description": "Favor a positive exact-count association with adequate support.",
+      "conditions": [
+        "association"
+      ],
+      "rationale": "Matching mutation load reduces one confounder.",
+      "exceptions": "Remaining background effects can confound it.",
+      "source": "Stage 4 matching design",
+      "applies_to": [
+        "association"
+      ]
+    },
+    {
+      "id": "K03",
+      "name": "Property similarity",
+      "type": "soft",
+      "description": "When stronger evidence is absent, consider similar chemistry or higher BLOSUM62.",
+      "conditions": [
+        "blosum62",
+        "hydropathy",
+        "volume"
+      ],
+      "rationale": "A block log-odds score is contextual substitution tendency.",
+      "exceptions": "Historical evidence can outweigh matrix preference.",
+      "source": "Henikoff and Henikoff 1992 and side-chain chemistry",
+      "applies_to": [
+        "blosum62",
+        "hydropathy",
+        "volume"
+      ]
+    },
+    {
+      "id": "K04",
+      "name": "Chemical risk",
+      "type": "soft",
+      "description": "Flag charge reversal, polarity change, |ΔKD| ≥ 2.5 or |Δv| ≥ 40.",
+      "conditions": [
+        "charge",
+        "polarity",
+        "hydropathy",
+        "volume"
+      ],
+      "rationale": "Large changes may create context-sensitive effects.",
+      "exceptions": "Flags are heuristic and never exclude a candidate.",
+      "source": "Project thresholds on source scales",
+      "applies_to": [
+        "charge",
+        "polarity",
+        "hydropathy",
+        "volume"
+      ]
+    },
+    {
+      "id": "K05",
+      "name": "Mutation load",
+      "type": "soft",
+      "description": "Avoid stacking many unvalidated substitutions in one hypothesis.",
+      "conditions": [
+        "mutation_count"
+      ],
+      "rationale": "More changes make interpretation harder.",
+      "exceptions": "A supported design can use more changes. A cap is optional and shared.",
+      "source": "Project experimental design rationale",
+      "applies_to": [
+        "mutation_count"
+      ]
+    },
+    {
+      "id": "K06",
+      "name": "Parent neighborhoods",
+      "type": "soft",
+      "description": "Consider Hamming 1–2 around a high measured parent.",
+      "conditions": [
+        "parent_hamming"
+      ],
+      "rationale": "A local neighborhood gives a targeted comparison.",
+      "exceptions": "A justified larger radius is allowed.",
+      "source": "Project experimental design rationale",
+      "applies_to": [
+        "parent_hamming"
+      ]
+    },
+    {
+      "id": "K07",
+      "name": "Special residues",
+      "type": "soft",
+      "description": "Flag changes involving Gly, Pro or Cys.",
+      "conditions": [
+        "special_residue"
+      ],
+      "rationale": "These alter backbone or thiol considerations in some contexts.",
+      "exceptions": "Structure, redox and local pH are unknown here.",
+      "source": "EMBL-EBI side-chain chemistry",
+      "applies_to": [
+        "special_residue"
+      ]
+    },
+    {
+      "id": "K08",
+      "name": "Combinations",
+      "type": "soft",
+      "description": "Treat co-occurrence and combination effects as uncertain.",
+      "conditions": [
+        "pair_observation"
+      ],
+      "rationale": "Observed variants can carry additional changes.",
+      "exceptions": "Matched experimental designs can test interactions.",
+      "source": "Observational interpretation",
+      "applies_to": [
+        "pair_observation"
+      ]
+    },
+    {
+      "id": "K09",
+      "name": "Evidence priority",
+      "type": "soft",
+      "description": "Retain supported aggressive substitutions despite a chemistry flag.",
+      "conditions": [
+        "charge",
+        "hydropathy",
+        "volume",
+        "blosum62"
+      ],
+      "rationale": "A generic property signal can conflict with assay evidence.",
+      "exceptions": "Document the context instead of excluding the candidate.",
+      "source": "Project evidence hierarchy",
+      "applies_to": [
+        "charge",
+        "hydropathy",
+        "volume",
+        "blosum62"
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "Measurement boundary",
+      "type": "soft",
+      "description": "Use 2.5 as a classification cutoff and report unmeasured candidates as predictions.",
+      "conditions": [
+        "classification_cutoff"
+      ],
+      "rationale": "The input lacks a measured WT benchmark.",
+      "exceptions": "none",
+      "source": "Assay metadata and Stage 4 evidence boundary",
+      "applies_to": [
+        "classification_cutoff"
+      ]
+    }
+  ]
+}

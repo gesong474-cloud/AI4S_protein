@@ -2,6 +2,7 @@
 
 import math
 import re
+from copy import deepcopy
 
 from data_processing import AMINO_ACIDS
 from features import ID
@@ -13,6 +14,16 @@ REVIEW_SCHEMA = obj({"reviews": array(obj({
     ID: VARIANT_ID, "scientific_rationale": text_field(300), "supporting_evidence": EVIDENCE_REFS,
     "potential_risks": text_field(260), "limitations": text_field(260),
 }), 1, 20)})
+KNOWLEDGE_REVIEW_SCHEMA = deepcopy(REVIEW_SCHEMA)
+REVIEW_KNOWLEDGE_FIELDS = {
+    "knowledge_evidence_ids": array(text_field(80), 1, 8),
+    "applied_rule_ids": array({"type": "string", "pattern": "^K(?:0[1-9]|10)$"}, 1, 8),
+    "knowledge_based_risks": text_field(340),
+}
+review_items = KNOWLEDGE_REVIEW_SCHEMA["properties"]["reviews"]["items"]
+review_items["properties"].update(REVIEW_KNOWLEDGE_FIELDS)
+review_items["required"].extend(REVIEW_KNOWLEDGE_FIELDS)
+CRITIC_OUTPUT_TOKENS = 8500
 MUTATION_MENTION = re.compile(rf"\b[{AMINO_ACIDS}][1-9][0-9]{{0,2}}[{AMINO_ACIDS}]\b", re.IGNORECASE)
 
 
@@ -48,8 +59,8 @@ def validate_reviews(reviews, allowed, candidate_tokens):
         key = item[ID]
         if not set(item["supporting_evidence"]).issubset(allowed[key]):
             raise InvalidOutput("critic cites evidence outside the recommendation's hypothesis references")
-        for field in ("scientific_rationale", "potential_risks", "limitations"):
-            mentioned = {token.upper() for token in MUTATION_MENTION.findall(item[field])}
+        for field in ("scientific_rationale", "potential_risks", "limitations", "knowledge_based_risks"):
+            mentioned = {token.upper() for token in MUTATION_MENTION.findall(item.get(field, ""))}
             if not mentioned.issubset(candidate_tokens[key]):
                 raise InvalidOutput("critic prose must name only substitutions present in the candidate")
 
@@ -82,7 +93,7 @@ def candidate_evidence(candidate, hypothesis, evidence, index):
             yield key
 
 
-def review_recommendations(client, instruction, recommendations, hypotheses, evidence, index):
+def review_recommendations(client, instruction, recommendations, hypotheses, evidence, index, knowledge_packet=None):
     known = {item["hypothesis_id"]: item for item in hypotheses}
     allowed = {row[ID]: sorted({key for label in row["matched_hypothesis_ids"]
                                 for key in candidate_evidence(row, known[label], evidence, index)})
@@ -95,8 +106,19 @@ def review_recommendations(client, instruction, recommendations, hypotheses, evi
         "hypotheses": hypotheses,
         "evidence": {key: evidence[key] for key in sorted(cited)},
     }
-    response = client.complete("critic", instruction, payload, REVIEW_SCHEMA, max_tokens=6400,
-                               validate=lambda result: validate_reviews(
-                                   result["reviews"], allowed, {key: index.tokens[key] for key in allowed}))
+    schema = REVIEW_SCHEMA
+    if knowledge_packet is not None:
+        payload["knowledge"] = knowledge_packet
+        schema = KNOWLEDGE_REVIEW_SCHEMA
+
+    def validate(result):
+        validate_reviews(result["reviews"], allowed, {key: index.tokens[key] for key in allowed})
+        if knowledge_packet is not None:
+            from knowledge_retriever import validate_knowledge_reviews
+
+            validate_knowledge_reviews(result["reviews"], knowledge_packet)
+
+    response = client.complete("critic", instruction, payload, schema, max_tokens=CRITIC_OUTPUT_TOKENS,
+                               validate=validate)
     by_id = {row[ID]: row for row in response["reviews"]}
     return [by_id[row[ID]] for row in recommendations]

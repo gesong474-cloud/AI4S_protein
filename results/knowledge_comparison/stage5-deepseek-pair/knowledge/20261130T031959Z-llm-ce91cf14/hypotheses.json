@@ -1,0 +1,109 @@
+{
+  "mode": "llm",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "hypothesis": "Variants combining the high measured single L44M with the positive matched association I171V may retain fluorescence above the 2.5 cutoff.",
+      "strategy": "combine_substitutions",
+      "strategy_parameters": {
+        "preferred_substitutions": [
+          "L44M",
+          "I171V"
+        ],
+        "min_required_matches": 2,
+        "max_total_mutations": 3
+      },
+      "supporting_evidence": [
+        "single:L44M",
+        "sub:I171V"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Future measurements of L44M:I171V-containing variants may classify as high; unmeasured, so this is a prediction.",
+      "limitations": "Single and association evidence come from different variant backgrounds; no combination measurement exists.",
+      "mutation_limit_reason": "Cap at 3 to limit unvalidated stacking per K05.",
+      "knowledge_evidence_ids": [
+        "rule:K01",
+        "rule:K02",
+        "rule:K05",
+        "mutation_annotation:L44M",
+        "mutation_annotation:I171V"
+      ],
+      "applied_rule_ids": [
+        "K01",
+        "K02",
+        "K05"
+      ],
+      "biological_rationale": "min_required_matches=2 requires both L44M (high single, single:L44M) and I171V (positive matched association, sub:I171V), pairing measured single support with a supported association.",
+      "knowledge_based_risks": "L44M and I171V are conservative chemistry changes; combination behavior is uncertain (K08) and no causal effect is claimed."
+    },
+    {
+      "hypothesis_id": "H2",
+      "hypothesis": "Local variants within Hamming 1-2 of the top observed variant T62A:K131E:N170D may show high fluorescence.",
+      "strategy": "local_parent_optimization",
+      "strategy_parameters": {
+        "parent_variant_ids": [
+          "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+        ],
+        "max_hamming_distance": 2,
+        "max_total_mutations": 5
+      },
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "exploratory": true,
+      "expected_outcome": "Near-parent variants may remain above cutoff; outcomes are predictions distinct from the observed parent record.",
+      "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent.",
+      "mutation_limit_reason": "Cap at 5 to avoid stacking many unvalidated substitutions (K05).",
+      "knowledge_evidence_ids": [
+        "rule:K06",
+        "rule:K05",
+        "mutation_annotation:T62A",
+        "mutation_annotation:K131E",
+        "mutation_annotation:N170D"
+      ],
+      "applied_rule_ids": [
+        "K06",
+        "K05"
+      ],
+      "biological_rationale": "max_hamming_distance=2 searches close to the observed high parent (observed:32ce8a...), consistent with K06's Hamming 1-2 suggestion.",
+      "knowledge_based_risks": "K131E is a charge reversal (K04 flag); supported parent history outweighs heuristic chemistry per K09, but no mechanism is asserted."
+    },
+    {
+      "hypothesis_id": "H3",
+      "hypothesis": "Variants carrying positive matched associations at positions 146 and 38 may be enriched for high fluorescence.",
+      "strategy": "site_focused_exploration",
+      "strategy_parameters": {
+        "target_positions": [
+          146,
+          38
+        ],
+        "min_required_matches": 2,
+        "preferred_substitutions": [
+          "N146D",
+          "T38A"
+        ],
+        "max_total_mutations": 4
+      },
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "exploratory": false,
+      "expected_outcome": "Candidates with both N146D and T38A may classify high; unmeasured and predicted only.",
+      "limitations": "Associations are exact-count matched but background-dependent; no direct combination data.",
+      "mutation_limit_reason": "Cap at 4 to limit unvalidated stacking (K05).",
+      "knowledge_evidence_ids": [
+        "rule:K02",
+        "rule:K05",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "biological_rationale": "min_required_matches=2 requires substitutions at both listed positions, anchored on positive matched associations sub:N146D and sub:T38A.",
+      "knowledge_based_risks": "Both are modest chemistry changes; co-occurrence does not establish epistasis (K08), and no causal effect is claimed."
+    }
+  ]
+}

@@ -102,21 +102,31 @@ def prompt_summary(analysis):
         analysis["substitution_associations"],
         key=lambda row: (row["matched_low_support"], -(row["matched_delta"] or 0), -row["n"], row["evidence_id"]),
     )[:22]
+    negatives = sorted((row for row in analysis["substitution_associations"]
+                        if row["matched_delta"] is not None and row["matched_delta"] < 0
+                        and row not in associations),
+                       key=lambda row: (row["matched_delta"], -row["n"], row["evidence_id"]))[:4]
+
+    def compact(rows):
+        return [{key: row[key] for key in
+                 ("evidence_id", "substitution", "position", "n", "mean", "median", "high_fraction",
+                  "low_support", "matched_low_support", "matched_delta")} |
+                {"matched_sample_sizes": [[group["mutation_count"], group["n_with"], group["n_without"]]
+                                          for group in row["matched_backgrounds"] if not group["low_support"]]}
+                for row in rows]
+
     return {
         "global": analysis["global"], "threshold": analysis["fitness_threshold"],
         "min_support": analysis["min_support"],
         "mutation_counts": analysis["mutation_count_distribution"],
         "top": analysis["top_observed_variants"],
         "singles": analysis["independent_single_mutations"][:12],
-        "associations": [{key: row[key] for key in
-                          ("evidence_id", "substitution", "position", "n", "mean", "median",
-                           "high_fraction", "low_support", "matched_low_support", "matched_delta")} |
-                         {"matched_sample_sizes": [[group["mutation_count"], group["n_with"], group["n_without"]]
-                                                   for group in row["matched_backgrounds"] if not group["low_support"]]}
-                         for row in associations],
+        "associations": compact(associations),
+        "negative_associations": compact(negatives),
         "pairs": analysis["observed_pair_cooccurrences"][:6],
     }
 
 
 def evidence_index(summary):
-    return {row["evidence_id"]: row for key in ("top", "singles", "associations", "pairs") for row in summary[key]}
+    return {row["evidence_id"]: row for key in ("top", "singles", "associations", "negative_associations", "pairs")
+            for row in summary.get(key, [])}

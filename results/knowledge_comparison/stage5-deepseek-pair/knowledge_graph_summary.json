@@ -1,0 +1,24 @@
+{
+  "nodes": 8591,
+  "edges": 19360,
+  "node_types": {
+    "Property": 18,
+    "AminoAcid": 20,
+    "Position": 238,
+    "KnowledgeRule": 14,
+    "ObservedVariant": 3000,
+    "ExperimentalObservation": 3000,
+    "Mutation": 1150,
+    "StatisticalAssociation": 1151
+  },
+  "relations": {
+    "has_property": 120,
+    "applies_to": 22,
+    "has_measured_fitness": 3000,
+    "contains": 11616,
+    "occurs_at": 1150,
+    "substitutes_from": 1150,
+    "substitutes_to": 1150,
+    "associated_with": 1152
+  }
+}

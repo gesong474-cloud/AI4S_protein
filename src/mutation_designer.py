@@ -119,7 +119,13 @@ def merge_and_deduplicate_candidates(hypotheses, index):
     matched, counts = defaultdict(list), []
     for hypothesis in hypotheses:
         name = hypothesis["strategy"]
-        ids = SEARCH[name](index, **hypothesis["strategy_parameters"])
+        params = dict(hypothesis["strategy_parameters"])
+        cap = params.pop("max_total_mutations", None)
+        ids = SEARCH[name](index, **params)
+        if cap is not None:
+            if not 1 <= cap <= 15:
+                raise ValueError("Invalid maximum total mutation count")
+            ids = {key for key in ids if len(index.tokens[key]) <= cap}
         counts.append({"hypothesis_id": hypothesis["hypothesis_id"], "strategy": name,
                        "matched_count": len(ids), "failure_reason": None if ids else "no exact matches"})
         for key in ids:

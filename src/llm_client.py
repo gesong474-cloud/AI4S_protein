@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from jsonschema import Draft202012Validator
 
-INPUT_LIMIT = 24_000
+INPUT_LIMIT = 48_000
 MAX_RESPONSE_BYTES = 320_000
 MAX_TRIES = 3
 
@@ -83,12 +83,14 @@ class BaseClient:
         user_text = json.dumps({"input": payload, "response_schema": schema}, ensure_ascii=True,
                                allow_nan=False, separators=(",", ":"))
         initial = len(instruction.encode("utf-8")) + len(user_text.encode("utf-8"))
-        if initial > INPUT_LIMIT - 160:
+        if initial > INPUT_LIMIT:
             raise LLMError(f"{phase} exceeds the bounded prompt input budget ({initial} bytes)")
         correction = ""
         for attempt in range(1, MAX_TRIES + 1):
             messages = [{"role": "system", "content": instruction + correction},
                         {"role": "user", "content": user_text}]
+            if initial + len(correction.encode("utf-8")) > INPUT_LIMIT:
+                raise LLMError(f"{phase} retry exceeds the same {INPUT_LIMIT}-byte input limit")
             started = time.perf_counter()
             call = {"phase": phase, "attempt": attempt, "mode": self.mode, "provider": self.provider,
                     "configured_model": self.model, "temperature": 0, "max_tokens": max_tokens,
@@ -102,7 +104,8 @@ class BaseClient:
                 validate(parsed)
             except InvalidOutput as error:
                 call.update(status="invalid_output", error=str(error))
-                correction = "\nYour prior answer did not validate. Return a JSON object matching the schema and evidence constraints."
+                correction = ("\nYour prior answer did not validate. Correct this issue and return the requested JSON: "
+                              + str(error))
             except LLMError as error:
                 call.update(status="api_error", error=str(error))
             else:
@@ -178,6 +181,11 @@ class MockClient(BaseClient):
                 "potential_risks": "Effects may depend on the unmeasured substitution background.",
                 "limitations": "The score is a model estimate. Candidate fluorescence has not been measured here.",
             } for row in payload["recommendations"]]}
+            if "knowledge" in payload:
+                for review in result["reviews"]:
+                    allowed = payload["knowledge"]["allowed_by_candidate"][review["experiment_variant_id"]]
+                    review.update(knowledge_evidence_ids=allowed[:2], applied_rule_ids=["K10"],
+                                  knowledge_based_risks="Possible property effects remain untested.")
         return (result if isinstance(result, str) else json.dumps(result)), self.model, {}
 
 
@@ -219,4 +227,15 @@ def mock_hypotheses(payload):
                                         "min_required_matches": 1},
             [r["evidence_id"] for r in sites], "Explore observed sites in alternate substitution backgrounds.",
             not bool(supported))
+    if "knowledge" in payload:
+        for item in result:
+            strategy = item["strategy"]
+            rule = "K06" if strategy == "local_parent_optimization" else "K10"
+            if strategy != "local_parent_optimization" and set(
+                    item["strategy_parameters"].get("preferred_substitutions", [])
+            ).intersection(payload["knowledge"]["positive_matched_substitutions"]):
+                rule = "K02"
+            item.update(knowledge_evidence_ids=[f"rule:{rule}"], applied_rule_ids=[rule],
+                        biological_rationale="The fixture uses a supplied rule when choosing the search parameters.",
+                        knowledge_based_risks="Property and matched-history evidence are contextual.")
     return {"hypotheses": result}

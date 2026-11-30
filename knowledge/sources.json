@@ -1,0 +1,53 @@
+{
+  "kyte_doolittle": {
+    "citation": "Kyte J and Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol 157 (1982) 105-132.",
+    "doi": "10.1016/0022-2836(82)90515-0",
+    "url": "https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html",
+    "use": "Hydropathy lookup"
+  },
+  "grantham": {
+    "citation": "Grantham R. Amino acid difference formula to help explain protein evolution. Science 185 (1974) 862-864, Table 1.",
+    "url": "https://doi.org/10.1126/science.185.4154.862",
+    "table": "https://maialab.org/grantham/reference/amino_acids_properties.html",
+    "use": "Polarity p and side-chain molecular volume v, direct transcription of the table"
+  },
+  "blosum62": {
+    "citation": "Henikoff S and Henikoff JG. Amino acid substitution matrices from protein blocks. PNAS 89 (1992) 10915-10919.",
+    "url": "https://doi.org/10.1073/pnas.89.22.10915",
+    "loader": "Bio.Align.substitution_matrices.load('BLOSUM62')",
+    "use": "Block-alignment substitution log odds, restricted to the 20 standard residues"
+  },
+  "side_chain": {
+    "citation": "EMBL-EBI Training, Foundations of Protein Structure, Side chain chemistry and Ionisation and pKa values.",
+    "url": "https://www.ebi.ac.uk/training/online/courses/foundations-protein-structure/fundamentals-of-protein-composition/the-building-blocks-amino-acids/general-structure/",
+    "ionisation": "https://www.ebi.ac.uk/training/online/courses/foundations-protein-structure/fundamentals-of-protein-composition/the-building-blocks-amino-acids/ionisation-and-pka-values/",
+    "use": "Qualitative side-chain chemistry and pH qualifications"
+  },
+  "scales": {
+    "hydropathy": {
+      "source": "kyte_doolittle",
+      "definition": "Kyte–Doolittle hydropathy, higher is more hydrophobic on this scale",
+      "unit": "dimensionless index"
+    },
+    "numerical_polarity": {
+      "source": "grantham",
+      "definition": "Grantham Table 1 polarity p",
+      "unit": "original polarity scale points"
+    },
+    "molecular_volume": {
+      "source": "grantham",
+      "definition": "Grantham Table 1 side-chain molecular volume v",
+      "unit": "original Table 1 volume units, without rescaling"
+    },
+    "blosum62": {
+      "source": "blosum62",
+      "definition": "BLOSUM62 substitution log-odds score",
+      "unit": "integer half-bit score"
+    },
+    "qualitative": {
+      "source": "side_chain",
+      "definition": "Nominal side-chain classification near neutral pH, excluding termini. Polarity denotes polar side-chain functional groups by project convention, independent of hydropathy."
+    }
+  },
+  "caveat": "The static sources supply general residue properties, not GFP assay outcomes or evidence of a candidate effect."
+}

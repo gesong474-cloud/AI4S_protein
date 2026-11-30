@@ -182,7 +182,7 @@ For a real run, copy `.env.example` to `.env` or set the three variables in the 
 python src/run_agent.py --mode llm --k 20
 ```
 
-The real client sends JSON schema instructions and validates responses before using them. For the official DeepSeek endpoint (`https://api.deepseek.com` with an optional `/v1`), it explicitly disables thinking mode when requesting a JSON object. It uses a 90-second per-attempt timeout, up to three attempts per structured call, and explicit output token limits of 2,300 for hypotheses and 6,400 for the critic. The input is bounded to 24,000 UTF-8 bytes. The hypothesis prompt includes up to 20 observed variants, 12 measured single substitutions, 22 association records and six observed pairs. It excludes full sequence arrays. Each recommendation review receives only the applicable historical evidence references. Missing configuration or failed real calls are reported with the execution mode. The preserved Mock run uses the deterministic `gfp-mock-v1` fixture and zero external API calls. [DeepSeek JSON output documentation](https://api-docs.deepseek.com/guides/json_mode/)
+The real client sends JSON schema instructions and validates responses before using them. For the official DeepSeek endpoint (`https://api.deepseek.com` with an optional `/v1`), it explicitly disables thinking mode when requesting a JSON object. It uses a 90-second per-attempt timeout and up to three attempts per structured call. The historical Stage 4 run used a 24,000-byte input limit and output caps of 2,300 and 6,400 tokens. The shared settings below apply to new runs. Prompts exclude full candidate sequence arrays. Each recommendation review receives only applicable historical evidence references. Missing configuration or failed real calls are reported with the execution mode. The preserved Mock run uses the deterministic `gfp-mock-v1` fixture and zero external API calls. [DeepSeek JSON output documentation](https://api-docs.deepseek.com/guides/json_mode/)
 
 ### Search, evidence and access
 
@@ -201,5 +201,53 @@ The study covers one recommendation round. Observational associations and model 
 The [real run](results/agent/20261129T152050Z-llm-866ef86e) used the official DeepSeek endpoint and returned `deepseek-flash` for the hypothesis and critic requests. It completed in 31.04 seconds and used 21,852 tokens across three calls, including one rejected critic response. The three rules matched 74, 4 and 73 candidates. Ridge scored 135 distinct candidates, and a corrected critique reviewed all 20 nominations. The run used no search revisions or model-only fallback.
 
 The [previous Mock run](results/agent/20261129T144309Z-mock-96dee696) remains separate. It scored 3,119 candidates, of which 10 also matched the real DeepSeek plan. Both runs used the same locked Ridge predictor and candidate pool. The scored-set comparison shows the effect of the search decisions, with experimental candidate scores outside the scope of both runs.
+
+## Stage 5 — knowledge-enabled paired comparison
+
+The new pair uses the Stage 4 workflow in two modes. Both arms share the measured-history summary, candidate pool, locked Ridge model, hard checks, three search strategies, selection and tie-breaking. The knowledge arm adds a bounded, attributable packet to hypothesis generation and adds candidate-specific chemistry to scientific review. Review runs after the ranking has been fixed. Offline physicochemical annotation uses the same Python function in both arms after recommendations are saved.
+
+### Static and dynamic knowledge
+
+- `knowledge/amino_acid_properties.json` stores the 20 standard amino acids. The Kyte–Doolittle index, Grantham polarity `p`, and Grantham side-chain volume `v` preserve the values from their respective sources. Qualitative charge and polarity describe the side chain near neutral pH with environment qualifications for His, Cys and Tyr. `knowledge/sources.json` records each source, scale and unit convention. [ExPASy hydropathy](https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html) · [Grantham Table 1 data](https://maialab.org/grantham/reference/amino_acids_properties.html)
+- `src/mutation_annotation.py` loads BLOSUM62 from Biopython and calculates mutant-minus-reference deltas, sign categories, charge reversals, polarity and aromaticity changes, and Gly/Pro/Cys flags. BLOSUM62 is a substitution log-odds scale. [Henikoff and Henikoff (1992)](https://doi.org/10.1073/pnas.89.22.10915)
+- `knowledge/mutation_rules.json` defines four shared hard constraints. K01 and K02 prioritize direct single measurements and adequately supported matched associations. K03, K04 and K07 cover chemistry and context flags. K05 and K06 cover mutation load and parent neighborhoods. K08 cautions on combinations. K09 allows strong history to outweigh generic flags. K10 maintains the classification and measurement boundaries. Both arms can explicitly choose a cap of 1–15 with a rationale. No cap is implicit.
+- `src/knowledge_graph.py` builds a NetworkX graph with typed relations and history-only measured nodes. `query` can retrieve a local neighborhood by substitution, position or measured variant ID. Association and co-occurrence edges record observational evidence.
+- `src/knowledge_retriever.py` selects local residue and mutation records for the compact common summary. It also supplies bounded graph relations, rules and evidence references. Hypothesis citations must be in scope and review citations must apply to the particular candidate. The common summary includes up to four supported negative associations as well as the existing measured records.
+
+### Run the comparison
+
+Use the pinned Python 3.12 dependencies. The same fixed live protocol is written to disk before requests. The standard arm runs first and the knowledge arm second. Both use `deepseek-flash`, temperature 0, 90-second timeout, a 48,000 UTF-8 byte input limit, output caps of 3,200 and 8,500 tokens for the two phases, and three attempts per structured call. Seed 42 governs the shared ranking tie-break. The trace records actual input sizes and the knowledge payloads.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python src/compare_knowledge.py --mode mock
+python src/compare_knowledge.py --mode llm
+```
+
+Live mode reads the local ignored `.env` through the existing API loader. Each invocation creates a new pair directory under `results/knowledge_comparison/`. Optional `--output` takes a new directory. `--resume-analysis PATH` rebuilds offline reports from a completed pair without making API calls. If the knowledge critic exhausts its attempts after a validated search, `--resume-critic PATH` restores the frozen candidate set and ranking and reviews only those candidates in two batches of ten. The original trace stays in the pair and the comparison counts its calls and failures. Prior Stage 4 runs remain available under `results/agent/`.
+
+The pair includes both arm directories, a protocol, comparison summary, hypotheses and nominations tables, substitution-event and per-variant property tables, position counts, a knowledge-utilization audit, node and edge CSV exports, GraphML, and seven 300 DPI figures. Reports distinguish equal weight per variant from equal weight per substitution event. Mean pairwise Hamming distance uses all 190 pairs of the Top-20 full sequences.
+
+One pair can show which rules were used and how searches and recommendations differed. It cannot distinguish all run-to-run LLM variability from the effect of knowledge input. Properties and Ridge estimates support prioritization for future measurement. Pretraining exposure to public GFP information remains possible.
+
+### Recorded real DeepSeek pair
+
+The [Stage 5 pair](results/knowledge_comparison/stage5-deepseek-pair) shared the same measured-history summary and Ridge artifact. The standard arm matched and scored 106 candidates. The knowledge arm matched 13 with its validated rules. A search revision failed validation, after which the shared fallback scored the remaining eligible candidates and filled seven slots. The knowledge critic initially failed its structured review checks. Its review-only recovery verified the original candidate-set fingerprint and reused the ranking without resampling hypotheses. Both the failed trace and completed result are stored.
+
+| Metric | Standard | Knowledge |
+|---|---:|---:|
+| Hypothesis coverage of pool | 0.2482% | 0.0304% |
+| Candidates scored | 106 | 42,714 |
+| Model-only fallback nominations | 0 | 7 |
+| Mean predicted fitness in Top-20 | 3.8590 | 3.6649 |
+| Maximum predicted fitness in Top-20 | 4.0604 | 4.1530 |
+| Mean pairwise Hamming distance | 5.295 | 5.500 |
+| Equal-variant mean BLOSUM62 | 0.640 | 0.403 |
+| Charge reversal per substitution event | 10.45% | 7.81% |
+| Polarity change per substitution event | 17.91% | 34.38% |
+| Real API calls including failed replies | 4 | 11 |
+
+The Top-20 sets overlap at three sequences (Jaccard 0.0811). The knowledge maximum was a model-only fallback, so it cannot be attributed to a knowledge-guided match. The observed-history graph contains 8,591 nodes and 19,360 edges. Full event- and variant-weighted statistics, assay evidence references and call records are in the comparison directory.
 
 The example Mock run uses 3,000 measured variants and a pool of 42,714 unlabeled variants. Its three search rules match 14, 131 and 2,989 variants, with 3,119 distinct sequences scored and no fallback. Eighteen of the 20 recommendations contain a substitution at position 153. This concentration reflects the search and ranking used in this run. Real API evaluation requires the provider configuration described above.

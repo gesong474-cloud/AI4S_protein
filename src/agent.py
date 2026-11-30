@@ -1,6 +1,7 @@
 """Single-round hypothesis-guided GFP recommendation workflow."""
 
 import hashlib
+import json
 from collections import Counter
 from time import perf_counter
 
@@ -10,7 +11,7 @@ from data_analyst import analyze_history, evidence_index, prompt_summary
 from evaluate_fitness import SEED, tie_priority
 from features import ID
 from hypothesis_generator import generate_hypotheses
-from llm_client import LLMError
+from llm_client import INPUT_LIMIT, LLMError
 from mutation_designer import CandidateIndex, merge_and_deduplicate_candidates
 from scientific_critic import review_recommendations, validate_recommendations
 
@@ -27,6 +28,10 @@ SELECTION_RULE = ("Rank predicted fitness descending, breaking ties by the seed-
 
 def fingerprint(ids):
     return hashlib.sha256("\n".join(sorted(ids)).encode("ascii")).hexdigest()
+
+
+def encoded_json(data):
+    return json.dumps(data, ensure_ascii=True, separators=(",", ":"), sort_keys=True, allow_nan=False).encode("ascii")
 
 
 def score_candidates(ids, index, matches, predictor, source):
@@ -56,7 +61,7 @@ def ranked(rows):
 
 
 def recommend(history, candidate_pool, predictor, k=20, *, reference, cutoff, client, prompts,
-              min_support=5, trace=None):
+              min_support=5, trace=None, knowledge=None, resume_search=None):
     if not 1 <= k <= 20:
         raise ValueError("k must be in the range 1-20 for one bounded scientific review")
     trace = {} if trace is None else trace
@@ -71,13 +76,29 @@ def recommend(history, candidate_pool, predictor, k=20, *, reference, cutoff, cl
     summary = prompt_summary(analysis)
     evidence = evidence_index(summary)
     trace["llm_input_data_summary"] = summary
+    trace["experimental_summary_sha256"] = hashlib.sha256(encoded_json(summary)).hexdigest()
+    trace["prompt_input_byte_limit"] = INPUT_LIMIT
+    knowledge_packet = None
+    if knowledge is not None:
+        knowledge.bind_history(history, analysis)
+        knowledge_packet = knowledge.for_hypotheses(summary)
+        trace["knowledge_hypothesis_packet"] = knowledge_packet
+        trace["knowledge_hypothesis_packet_bytes"] = len(encoded_json(knowledge_packet))
     rounds, previous = [], None
     trace["search_attempts"] = rounds
     revision_error = None
-    for attempt in range(MAX_SEARCH_REVISIONS + 1):
+    if resume_search is not None:
+        rounds.extend(resume_search["attempts"])
+        hypotheses = rounds[-1]["validated_hypotheses"]
+        matches, counts = merge_and_deduplicate_candidates(hypotheses, index)
+        if (rounds[-1]["matched_set_sha256"] != fingerprint(matches)
+                or rounds[-1]["candidate_counts_by_hypothesis"] != counts):
+            raise ValueError("Recovered search does not reproduce the frozen candidate set")
+        revision_error = resume_search["revision_error"]
+    for attempt in range(MAX_SEARCH_REVISIONS + 1 if resume_search is None else 0):
         try:
             hypotheses = generate_hypotheses(client, prompts["hypotheses"], summary, evidence, index.history,
-                                             reference, k, previous)
+                                             reference, k, previous, knowledge_packet)
         except LLMError as error:
             if not rounds:
                 raise
@@ -119,8 +140,33 @@ def recommend(history, candidate_pool, predictor, k=20, *, reference, cutoff, cl
         "fallback": fallback, "total_scored": len(predictions), "batch_size": 1024,
         "scoring_and_selection_seconds": perf_counter() - score_start,
     }
+    if resume_search is not None:
+        for key in ("deduplicated_matches", "search_revisions", "fallback", "total_scored"):
+            if search_summary[key] != resume_search[key]:
+                raise ValueError(f"Recovered search differs from the frozen {key}")
+        search_summary["critic_only_recovery"] = True
     trace.update({"search_summary": search_summary, "deterministic_checks": deterministic})
-    reviews = review_recommendations(client, prompts["critic"], selected, hypotheses, evidence, index)
+    critic_packet = None
+    if knowledge is not None:
+        critic_packet = knowledge.for_critic(selected, hypotheses)
+        trace["knowledge_critic_packet"] = critic_packet
+        trace["knowledge_critic_packet_bytes"] = len(encoded_json(critic_packet))
+    if resume_search is None:
+        reviews = review_recommendations(client, prompts["critic"], selected, hypotheses, evidence, index, critic_packet)
+    else:
+        reviews = []
+        trace["critic_recovery_batches"] = []
+        for first in range(0, len(selected), 10):
+            batch = selected[first:first+10]
+            packet = knowledge.for_critic(batch, hypotheses) if knowledge is not None else None
+            correction = (f"\nReturn exactly {len(batch)} reviews, one for every recommendation in this batch. "
+                          "Use at most three references or codes in each list. Keep rationale and risks short. "
+                          "Use position numbers and omit mutation notation in free text.")
+            trace["critic_recovery_batches"].append({
+                "ids": [row[ID] for row in batch], "prompt_suffix": correction, "knowledge_packet": packet,
+                "knowledge_packet_bytes": len(encoded_json(packet)) if packet else 0})
+            reviews.extend(review_recommendations(
+                client, prompts["critic"] + correction, batch, hypotheses, evidence, index, packet))
     recommendations = []
     for rank, (row, review) in enumerate(zip(selected, reviews, strict=True), start=1):
         recommendations.append({"rank": rank, **{key: row[key] for key in

@@ -1,6 +1,8 @@
 """Generate and validate bounded, evidence-linked candidate search decisions."""
 
 from features import ID
+from copy import deepcopy
+
 from llm_client import InvalidOutput
 from mutation_designer import substitution_fields
 
@@ -39,6 +41,19 @@ HYPOTHESIS_SCHEMA = obj({"hypotheses": array({"oneOf": [
          "exploratory": {"type": "boolean"}, "expected_outcome": text_field(240), "limitations": text_field(300)})
     for strategy, params in STRATEGIES.items()
 ]}, 1, 3)})
+for branch in HYPOTHESIS_SCHEMA["properties"]["hypotheses"]["items"]["oneOf"]:
+    branch["properties"]["strategy_parameters"]["properties"]["max_total_mutations"] = integer(1, 15)
+    branch["properties"]["mutation_limit_reason"] = text_field(220)
+
+KNOWLEDGE_HYPOTHESIS_SCHEMA = deepcopy(HYPOTHESIS_SCHEMA)
+for branch in KNOWLEDGE_HYPOTHESIS_SCHEMA["properties"]["hypotheses"]["items"]["oneOf"]:
+    extras = {"knowledge_evidence_ids": array(text_field(80), 1, 8),
+              "applied_rule_ids": array({"type": "string", "pattern": "^K(?:0[1-9]|10)$"}, 1, 8),
+              "biological_rationale": text_field(370), "knowledge_based_risks": text_field(300)}
+    branch["properties"].update(extras)
+    branch["required"].extend(extras)
+
+HYPOTHESIS_OUTPUT_TOKENS = 3200
 
 
 def validate_hypotheses(hypotheses, evidence, observed, reference):
@@ -53,6 +68,9 @@ def validate_hypotheses(hypotheses, evidence, observed, reference):
             raise InvalidOutput("hypothesis cites evidence outside the provided summary")
         cited = [evidence[key] for key in ids]
         strategy, params = item["strategy"], item["strategy_parameters"]
+        cap = params.get("max_total_mutations")
+        if cap is not None and (not 1 <= cap <= 15 or not item.get("mutation_limit_reason", "").strip()):
+            raise InvalidOutput("An optional mutation cap requires a value from 1 to 15 and a decision rationale")
         substitution_positions = {}
         try:
             for token in params.get("preferred_substitutions", []):
@@ -98,10 +116,24 @@ def validate_hypotheses(hypotheses, evidence, observed, reference):
                 raise InvalidOutput("unsupported search choices must be marked exploratory")
 
 
-def generate_hypotheses(client, instruction, summary, evidence, observed, reference, k, previous=None):
-    response = client.complete("hypotheses", instruction, {
+def generate_hypotheses(client, instruction, summary, evidence, observed, reference, k, previous=None,
+                        knowledge_packet=None):
+    payload = {
         "objective": "Prioritize GFP variants for future fluorescence experiments", "budget": k,
         "reference_length": len(reference), "evidence": summary, "previous_search_feedback": previous,
-    }, HYPOTHESIS_SCHEMA, max_tokens=2300,
-        validate=lambda payload: validate_hypotheses(payload["hypotheses"], evidence, observed, reference))
+    }
+    schema = HYPOTHESIS_SCHEMA
+    if knowledge_packet is not None:
+        payload["knowledge"] = knowledge_packet
+        schema = KNOWLEDGE_HYPOTHESIS_SCHEMA
+
+    def validate(output):
+        validate_hypotheses(output["hypotheses"], evidence, observed, reference)
+        if knowledge_packet is not None:
+            from knowledge_retriever import validate_knowledge_hypotheses
+
+            validate_knowledge_hypotheses(output["hypotheses"], knowledge_packet, observed)
+
+    response = client.complete("hypotheses", instruction, payload, schema, max_tokens=HYPOTHESIS_OUTPUT_TOKENS,
+                               validate=validate)
     return response["hypotheses"]

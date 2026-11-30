@@ -1,0 +1,85 @@
+{
+  "hypothesis_rule_counts": {
+    "K01": 1,
+    "K02": 2,
+    "K05": 3,
+    "K06": 1
+  },
+  "hypothesis_citation_counts": {
+    "rule:K01": 1,
+    "rule:K02": 2,
+    "rule:K05": 3,
+    "mutation_annotation:L44M": 1,
+    "mutation_annotation:I171V": 1,
+    "rule:K06": 1,
+    "mutation_annotation:T62A": 1,
+    "mutation_annotation:K131E": 1,
+    "mutation_annotation:N170D": 1,
+    "mutation_annotation:N146D": 1,
+    "mutation_annotation:T38A": 1
+  },
+  "critic_rule_counts": {
+    "K03": 7,
+    "K04": 16,
+    "K07": 7,
+    "K02": 9,
+    "K05": 13,
+    "K06": 4
+  },
+  "conflicting_positive_association_and_generic_risk": [
+    {
+      "substitution": "T38A",
+      "blosum62": 0,
+      "chemical_flags": [
+        "large_hydropathy_change",
+        "polarity_change"
+      ],
+      "hypotheses": [
+        "H3"
+      ]
+    }
+  ],
+  "measured_parent_chemistry_flags": [
+    {
+      "hypothesis_id": "H2",
+      "substitution": "T62A",
+      "parent_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+      "measured_parent_fitness": 4.0308440072400025,
+      "chemical_flags": [
+        "polarity_change",
+        "large_hydropathy_change"
+      ]
+    },
+    {
+      "hypothesis_id": "H2",
+      "substitution": "K131E",
+      "parent_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+      "measured_parent_fitness": 4.0308440072400025,
+      "chemical_flags": [
+        "charge_reversal"
+      ]
+    }
+  ],
+  "search_parameter_sets_differ": true,
+  "matched_candidate_sets_differ": true,
+  "shared_hypothesis_matched_candidates": 7,
+  "hypothesis_matched_set_jaccard": 0.0625,
+  "scored_candidate_sets_differ": true,
+  "shared_scored_candidates": 106,
+  "scored_set_jaccard": 0.0024816219506484994,
+  "hypotheses_without_top20": {
+    "standard": [
+      "H2"
+    ],
+    "knowledge": [
+      "H1"
+    ]
+  },
+  "matches_per_recommendation_budget": {
+    "standard": 5.3,
+    "knowledge": 0.65
+  },
+  "hypothesis_packet_bytes": 13206,
+  "critic_packet_bytes": 10203,
+  "interpretation": "One paired draw demonstrates use and observed differences only. It does not isolate stochastic LLM variation or establish a true fitness gain."
+}

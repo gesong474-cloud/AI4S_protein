@@ -1,0 +1,579 @@
+{
+  "mode": "llm",
+  "shared_configuration": {
+    "seed": 42,
+    "provider": "api.deepseek.com",
+    "model": "deepseek-flash",
+    "experimental_summary_sha256": "a98d1dde924347817b85b6fc4f77e7b54d261e438cbb733289212c2c7827be01",
+    "prompt_input_byte_limit": 48000,
+    "history_size": 3000,
+    "candidate_pool_size": 42714,
+    "requested_recommendations": 20,
+    "min_support": 5,
+    "predictor": {
+      "family": "ridge",
+      "params": {
+        "alpha": 10,
+        "solver": "lsqr",
+        "tol": 1e-07,
+        "max_iter": 3000
+      }
+    },
+    "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review."
+  },
+  "arms": {
+    "standard": {
+      "recommendations": 20,
+      "mutation_count_distribution": {
+        "2": 3,
+        "3": 9,
+        "4": 6,
+        "5": 2
+      },
+      "mutation_positions": {
+        "5": 1,
+        "25": 2,
+        "38": 7,
+        "39": 2,
+        "41": 1,
+        "68": 1,
+        "71": 1,
+        "79": 1,
+        "81": 1,
+        "101": 5,
+        "107": 1,
+        "117": 1,
+        "139": 1,
+        "144": 2,
+        "146": 6,
+        "151": 1,
+        "153": 3,
+        "158": 1,
+        "163": 12,
+        "164": 2,
+        "170": 1,
+        "171": 10,
+        "175": 1,
+        "184": 1,
+        "229": 1,
+        "236": 1
+      },
+      "substitution_frequencies": {
+        "D117G": 1,
+        "E5V": 1,
+        "F71L": 1,
+        "H139R": 1,
+        "H25R": 2,
+        "H81Y": 1,
+        "I171T": 2,
+        "I171V": 8,
+        "I229V": 1,
+        "K101E": 5,
+        "K107E": 1,
+        "K158E": 1,
+        "K41R": 1,
+        "K79R": 1,
+        "L236P": 1,
+        "M153I": 1,
+        "M153V": 2,
+        "N144D": 1,
+        "N144S": 1,
+        "N146D": 5,
+        "N146S": 1,
+        "N164D": 1,
+        "N164I": 1,
+        "N170D": 1,
+        "Q184K": 1,
+        "S175N": 1,
+        "T38A": 6,
+        "T38S": 1,
+        "V163A": 9,
+        "V163G": 2,
+        "V163L": 1,
+        "V68A": 1,
+        "Y151C": 1,
+        "Y39F": 1,
+        "Y39H": 1
+      },
+      "predicted_fitness_mean": 3.8590187072753905,
+      "predicted_fitness_max": 4.060413360595703,
+      "predicted_fitness_by_selection_source": {
+        "hypothesis": {
+          "n": 20,
+          "mean": 3.8590187072753905,
+          "max": 4.060413360595703
+        }
+      },
+      "mean_pairwise_hamming": 5.294736842105263,
+      "exact_matches": 106,
+      "pool_coverage": 0.0024816219506484994,
+      "scored": 106,
+      "fallback_selected": 0,
+      "search_revisions": 0,
+      "evidence_category_counts": {
+        "supported_hypothesis": 20
+      },
+      "variant_weighted": {
+        "mean_blosum62": 0.64,
+        "fraction_positive_blosum62": 0.5641666666666667,
+        "fraction_zero_blosum62": 0.3025,
+        "fraction_negative_blosum62": 0.13333333333333333,
+        "mean_absolute_hydropathy_change": 1.8163333333333334,
+        "mean_absolute_volume_change": 32.11833333333333,
+        "fraction_with_charge_reversals": 0.3,
+        "fraction_with_polarity_changes": 0.5,
+        "fraction_with_special_residue_substitutions": 0.15
+      },
+      "substitution_event_weighted": {
+        "mutation_count": 67,
+        "mean_blosum62": 0.6417910447761194,
+        "fraction_positive_blosum62": 0.5671641791044776,
+        "fraction_zero_blosum62": 0.29850746268656714,
+        "fraction_negative_blosum62": 0.13432835820895522,
+        "charge_reversals": 7,
+        "polarity_changes": 12,
+        "mean_absolute_hydropathy_change": 1.8253731343283581,
+        "mean_absolute_volume_change": 32.21641791044776,
+        "special_residue_substitutions": 5,
+        "charge_reversal_fraction": 0.1044776119402985,
+        "polarity_change_fraction": 0.1791044776119403,
+        "special_residue_fraction": 0.07462686567164178,
+        "G_substitution_fraction": 0.04477611940298507,
+        "P_substitution_fraction": 0.014925373134328358,
+        "C_substitution_fraction": 0.014925373134328358
+      },
+      "hypotheses_without_top20": [
+        "H2"
+      ],
+      "api_calls": 4,
+      "runtime_seconds": 60.12723279999045,
+      "token_usage": {
+        "prompt_tokens": 20058,
+        "completion_tokens": 9952,
+        "total_tokens": 30010
+      },
+      "call_failures": [
+        {
+          "phase": "critic",
+          "attempt": 1,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 8500,
+          "response_format": "json_object",
+          "input_bytes": 12408,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 4124,
+            "completion_tokens": 3121,
+            "total_tokens": 7245
+          },
+          "status": "invalid_output",
+          "error": "critic prose must name only substitutions present in the candidate",
+          "elapsed_seconds": 17.869057999996585
+        },
+        {
+          "phase": "critic",
+          "attempt": 2,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 8500,
+          "response_format": "json_object",
+          "input_bytes": 12561,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 4151,
+            "completion_tokens": 3105,
+            "total_tokens": 7256
+          },
+          "status": "invalid_output",
+          "error": "critic prose must name only substitutions present in the candidate",
+          "elapsed_seconds": 17.456763499998488
+        }
+      ],
+      "total_input_bytes_by_call": [
+        21694,
+        12408,
+        12561,
+        12561
+      ]
+    },
+    "knowledge": {
+      "recommendations": 20,
+      "mutation_count_distribution": {
+        "1": 2,
+        "2": 4,
+        "3": 7,
+        "4": 3,
+        "5": 3,
+        "6": 1
+      },
+      "mutation_positions": {
+        "3": 1,
+        "5": 2,
+        "28": 1,
+        "32": 1,
+        "37": 2,
+        "38": 11,
+        "43": 1,
+        "62": 3,
+        "78": 1,
+        "84": 1,
+        "101": 1,
+        "107": 1,
+        "114": 2,
+        "128": 2,
+        "129": 2,
+        "131": 1,
+        "145": 1,
+        "146": 9,
+        "153": 2,
+        "163": 5,
+        "170": 3,
+        "171": 1,
+        "175": 2,
+        "176": 1,
+        "182": 1,
+        "198": 2,
+        "214": 1,
+        "223": 2,
+        "225": 1
+      },
+      "substitution_frequencies": {
+        "A37T": 1,
+        "A37V": 1,
+        "D129G": 2,
+        "E32K": 1,
+        "E5D": 1,
+        "E5V": 1,
+        "F114L": 1,
+        "F114S": 1,
+        "F223L": 1,
+        "F223Y": 1,
+        "F84L": 1,
+        "I128F": 1,
+        "I128V": 1,
+        "I171V": 1,
+        "K101E": 1,
+        "K107E": 1,
+        "K131E": 1,
+        "K214E": 1,
+        "K3R": 1,
+        "M153I": 1,
+        "M153T": 1,
+        "M78T": 1,
+        "N146D": 7,
+        "N146I": 1,
+        "N146S": 1,
+        "N170D": 2,
+        "N170Y": 1,
+        "N198D": 1,
+        "N198S": 1,
+        "S175G": 1,
+        "S175N": 1,
+        "S28R": 1,
+        "T225A": 1,
+        "T38A": 6,
+        "T38I": 1,
+        "T38S": 4,
+        "T43A": 1,
+        "T62A": 2,
+        "T62S": 1,
+        "V163A": 5,
+        "V176A": 1,
+        "Y145H": 1,
+        "Y182F": 1
+      },
+      "predicted_fitness_mean": 3.664864349365234,
+      "predicted_fitness_max": 4.153034210205078,
+      "predicted_fitness_by_selection_source": {
+        "hypothesis": {
+          "n": 13,
+          "mean": 3.4542007446289062,
+          "max": 3.7800216674804688
+        },
+        "fallback": {
+          "n": 7,
+          "mean": 4.056096758161273,
+          "max": 4.153034210205078
+        }
+      },
+      "mean_pairwise_hamming": 5.5,
+      "exact_matches": 13,
+      "pool_coverage": 0.00030434986187198576,
+      "scored": 42714,
+      "fallback_selected": 7,
+      "search_revisions": 1,
+      "evidence_category_counts": {
+        "fallback_no_hypothesis": 7,
+        "supported_hypothesis": 9,
+        "exploratory_only": 4
+      },
+      "variant_weighted": {
+        "mean_blosum62": 0.4033333333333333,
+        "fraction_positive_blosum62": 0.5291666666666667,
+        "fraction_zero_blosum62": 0.31333333333333335,
+        "fraction_negative_blosum62": 0.1575,
+        "mean_absolute_hydropathy_change": 1.609,
+        "mean_absolute_volume_change": 29.271666666666665,
+        "fraction_with_charge_reversals": 0.2,
+        "fraction_with_polarity_changes": 0.7,
+        "fraction_with_special_residue_substitutions": 0.15
+      },
+      "substitution_event_weighted": {
+        "mutation_count": 64,
+        "mean_blosum62": 0.421875,
+        "fraction_positive_blosum62": 0.484375,
+        "fraction_zero_blosum62": 0.359375,
+        "fraction_negative_blosum62": 0.15625,
+        "charge_reversals": 5,
+        "polarity_changes": 22,
+        "mean_absolute_hydropathy_change": 1.8078125,
+        "mean_absolute_volume_change": 30.328125,
+        "special_residue_substitutions": 3,
+        "charge_reversal_fraction": 0.078125,
+        "polarity_change_fraction": 0.34375,
+        "special_residue_fraction": 0.046875,
+        "G_substitution_fraction": 0.046875,
+        "P_substitution_fraction": 0.0,
+        "C_substitution_fraction": 0.0
+      },
+      "hypotheses_without_top20": [
+        "H1"
+      ],
+      "api_calls": 11,
+      "runtime_seconds": 191.62216489999264,
+      "token_usage": {
+        "prompt_tokens": 113687,
+        "completion_tokens": 29922,
+        "total_tokens": 143609
+      },
+      "call_failures": [
+        {
+          "phase": "hypotheses",
+          "attempt": 1,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 3200,
+          "response_format": "json_object",
+          "input_bytes": 37567,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 12958,
+            "completion_tokens": 1196,
+            "total_tokens": 14154
+          },
+          "status": "invalid_output",
+          "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+          "elapsed_seconds": 10.323205300010159
+        },
+        {
+          "phase": "hypotheses",
+          "attempt": 2,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 3200,
+          "response_format": "json_object",
+          "input_bytes": 37727,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 12986,
+            "completion_tokens": 1303,
+            "total_tokens": 14289
+          },
+          "status": "invalid_output",
+          "error": "hypothesis cites evidence outside the provided summary",
+          "elapsed_seconds": 10.714484099997208
+        },
+        {
+          "phase": "hypotheses",
+          "attempt": 1,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 3200,
+          "response_format": "json_object",
+          "input_bytes": 38614,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 13272,
+            "completion_tokens": 1226,
+            "total_tokens": 14498
+          },
+          "status": "invalid_output",
+          "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+          "elapsed_seconds": 9.056013800000073
+        },
+        {
+          "phase": "hypotheses",
+          "attempt": 2,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 3200,
+          "response_format": "json_object",
+          "input_bytes": 38774,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 13300,
+            "completion_tokens": 1160,
+            "total_tokens": 14460
+          },
+          "status": "invalid_output",
+          "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+          "elapsed_seconds": 8.60783100000117
+        },
+        {
+          "phase": "hypotheses",
+          "attempt": 3,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 3200,
+          "response_format": "json_object",
+          "input_bytes": 38774,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 13300,
+            "completion_tokens": 1028,
+            "total_tokens": 14328
+          },
+          "status": "invalid_output",
+          "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+          "elapsed_seconds": 7.671001700000488
+        },
+        {
+          "phase": "critic",
+          "attempt": 1,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 8500,
+          "response_format": "json_object",
+          "input_bytes": 23730,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 8109,
+            "completion_tokens": 6230,
+            "total_tokens": 14339
+          },
+          "status": "invalid_output",
+          "error": "JSON schema rejected the response (maxItems)",
+          "elapsed_seconds": 33.17381429999659
+        },
+        {
+          "phase": "critic",
+          "attempt": 2,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 8500,
+          "response_format": "json_object",
+          "input_bytes": 23861,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 8134,
+            "completion_tokens": 6217,
+            "total_tokens": 14351
+          },
+          "status": "invalid_output",
+          "error": "JSON schema rejected the response (maxItems)",
+          "elapsed_seconds": 32.56622599999537
+        },
+        {
+          "phase": "critic",
+          "attempt": 3,
+          "mode": "llm",
+          "provider": "api.deepseek.com",
+          "configured_model": "deepseek-flash",
+          "temperature": 0,
+          "max_tokens": 8500,
+          "response_format": "json_object",
+          "input_bytes": 23861,
+          "thinking": "disabled",
+          "returned_model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 8134,
+            "completion_tokens": 5318,
+            "total_tokens": 13452
+          },
+          "status": "invalid_output",
+          "error": "critic prose must name only substitutions present in the candidate",
+          "elapsed_seconds": 28.47431360000337
+        }
+      ],
+      "total_input_bytes_by_call": [
+        37567,
+        37727,
+        37708,
+        38614,
+        38774,
+        38774,
+        23730,
+        23861,
+        23861,
+        16663,
+        16302
+      ]
+    }
+  },
+  "graph": {
+    "nodes": 8591,
+    "edges": 19360,
+    "node_types": {
+      "Property": 18,
+      "AminoAcid": 20,
+      "Position": 238,
+      "KnowledgeRule": 14,
+      "ObservedVariant": 3000,
+      "ExperimentalObservation": 3000,
+      "Mutation": 1150,
+      "StatisticalAssociation": 1151
+    },
+    "relations": {
+      "has_property": 120,
+      "applies_to": 22,
+      "has_measured_fitness": 3000,
+      "contains": 11616,
+      "occurs_at": 1150,
+      "substitutes_from": 1150,
+      "substitutes_to": 1150,
+      "associated_with": 1152
+    }
+  },
+  "top20_overlap": 3,
+  "overlap_ids": [
+    "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+    "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+    "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2"
+  ],
+  "top20_jaccard": 0.08108108108108109,
+  "denominators": {
+    "variant_weighted": "One weight per nominated variant",
+    "substitution_event_weighted": "One weight per substitution occurrence across nominations",
+    "mean_pairwise_hamming": "All 190 unordered pairs among the 20 full sequences",
+    "position_frequency": "Variant counts per reference position among 20"
+  },
+  "limitations": "Observed differences in one paired pass may include LLM variability. Candidate fitness is unknown. Pretraining exposure to public GFP information cannot be excluded."
+}

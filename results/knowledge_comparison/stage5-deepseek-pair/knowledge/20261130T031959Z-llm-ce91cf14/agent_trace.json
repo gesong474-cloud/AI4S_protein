@@ -1,0 +1,5666 @@
+{
+  "run_id": "20261130T031959Z-llm-ce91cf14",
+  "provider": "api.deepseek.com",
+  "model": "deepseek-flash",
+  "mode": "llm",
+  "status": "completed_with_fallback",
+  "requested_recommendations": 20,
+  "min_support": 5,
+  "knowledge_enabled": true,
+  "input_files_sha256": {
+    "data/splits/train_initial.csv": "8a581a9f51f01fdd16a887cfb6bb5c00c1e78908989a45301586ba528ca01054",
+    "data/splits/candidate_pool.csv": "94fe4536a2dca0aab2f203fbd8e6f85e981b57f9e029b358003438801889fc14",
+    "data/processed/gfp_wildtype.fasta": "2f7ef468edac9a00aab7658250d3b9ec94a96b0b3fbd5087ea561a2673cea23f",
+    "data/processed/gfp_metadata.json": "9257639c1f71f90565a5f378c9fc17c22ee368ea4567438009e7336ec97e1ca9",
+    "models/fitness_predictor.joblib": "5924b918b454ecaf38d66d05b082b74a4c7916d5b49178dda8cc1cd44ca12af7",
+    "prompts/hypothesis_prompt.txt": "72843c17926c91c1f587bb3b80206499c86925f751d7c75a0dfead737b660e8a",
+    "prompts/critic_prompt.txt": "de2790bad9a4d63cb8e0e3d2c3adb2e4c0e676bfc47aea11fa15b8ac3680f356",
+    "prompts/knowledge_hypothesis_prompt.txt": "adc1754965a67847539f342e10219d9bd246cc0bccfbe2fbd6d2561877417697",
+    "prompts/knowledge_critic_prompt.txt": "85231d68712f1180559d97cb68e0b07fe7ca415ab44c6144a5c8e129bb56b359",
+    "knowledge/amino_acid_properties.json": "844c7fc851f946bebb0ae92d59e2d498e2230b164c9e8e32039a1a258a059168",
+    "knowledge/sources.json": "36389cde5e4a1d67759c7235fbc98192d62f20036fe3712c00720770bf195c10",
+    "knowledge/mutation_rules.json": "1dc09c75b8444030ddcb895b0ab240a1c1e6ff3f19764ae0812f88a2ef430cd0"
+  },
+  "predictor": {
+    "family": "ridge",
+    "params": {
+      "alpha": 10,
+      "solver": "lsqr",
+      "tol": 1e-07,
+      "max_iter": 3000
+    }
+  },
+  "critic_recovery_from_run": "20261130T031454Z-llm-8b0ea3cb",
+  "seed": 42,
+  "history_size": 3000,
+  "candidate_pool_size": 42714,
+  "excluded_already_measured": 0,
+  "usable_pool_size": 42714,
+  "selection_rule": "Rank predicted fitness descending, breaking ties by the seed-42 Stage 3 hash of the ID. Keep hypothesis-matched slots and fill any shortfall by scoring the remaining pool. Order the resulting recommendation set by the same ranking before review.",
+  "llm_input_data_summary": {
+    "global": {
+      "n": 3000,
+      "mean": 2.6515651030772736,
+      "median": 3.301912919395,
+      "min": 1.2927631864700002,
+      "max": 4.0308440072400025,
+      "sample_sd": 1.063525842300403,
+      "high_fraction": 0.5776666666666667,
+      "quantiles": {
+        "0.01": 1.3001746209267,
+        "0.05": 1.3010299896189998,
+        "0.25": 1.428343488925,
+        "0.5": 3.301912919395,
+        "0.75": 3.6201511422750006,
+        "0.95": 3.7646905000624997,
+        "0.99": 3.873790377083
+      }
+    },
+    "threshold": 2.5,
+    "min_support": 5,
+    "mutation_counts": {
+      "1": 63,
+      "2": 741,
+      "3": 716,
+      "4": 544,
+      "5": 396,
+      "6": 269,
+      "7": 127,
+      "8": 77,
+      "9": 38,
+      "10": 19,
+      "11": 5,
+      "12": 4,
+      "13": 1
+    },
+    "top": [
+      {
+        "evidence_id": "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "experiment_variant_id": "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d",
+        "mutant": "T62A:K131E:N170D",
+        "mutation_count": 3,
+        "experimental_fitness": 4.0308440072400025
+      },
+      {
+        "evidence_id": "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "experiment_variant_id": "34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41",
+        "mutant": "K158R:Q184L",
+        "mutation_count": 2,
+        "experimental_fitness": 3.99114915276
+      },
+      {
+        "evidence_id": "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "experiment_variant_id": "baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff",
+        "mutant": "K3R:G4S:L178H:Q184R",
+        "mutation_count": 4,
+        "experimental_fitness": 3.99040768365
+      },
+      {
+        "evidence_id": "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "experiment_variant_id": "5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c",
+        "mutant": "N135D:T203I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98790874121
+      },
+      {
+        "evidence_id": "observed:16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "experiment_variant_id": "16cb919d5f3219d4511d77624d190ba6551ee66c6378bbfe23ce840410d2cd75",
+        "mutant": "Y39H:N146D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.98177902479
+      },
+      {
+        "evidence_id": "observed:5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "experiment_variant_id": "5d82d17489f3e050f260674adda89bd15b7559ffe46313b578bffab4950e8022",
+        "mutant": "K131E:M233K:D234G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.96326824301
+      },
+      {
+        "evidence_id": "observed:f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "experiment_variant_id": "f568856728d51f28fe55d93a69537d9e3ea9bb5857e002a8ad849e36c1d7bfa0",
+        "mutant": "E32V:E172V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.95462864826
+      },
+      {
+        "evidence_id": "observed:c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "experiment_variant_id": "c85f01b135f27b5e8981acf54d171085144469828b9abb2e04ec8b8a24e642b7",
+        "mutant": "K158E:M233V",
+        "mutation_count": 2,
+        "experimental_fitness": 3.94619655391
+      },
+      {
+        "evidence_id": "observed:5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "experiment_variant_id": "5856e351c9414bd5cb93b3673d440684ca5ee7b75238d1a1fb1a8729b78b746a",
+        "mutant": "E132G:D133G",
+        "mutation_count": 2,
+        "experimental_fitness": 3.93621785145
+      },
+      {
+        "evidence_id": "observed:e3d201e1d86cabdfeae61b4050fd361a6163fbc5d5e1a9f74acc269b4d9479ab",
+        "experiment_variant_id": "e3d201e1d86cabdfeae61b4050fd361a6163fbc5d5e1a9f74acc269b4d9479ab",
+        "mutant": "E6K:N144D:K156R:K214R:Y237C",
+        "mutation_count": 5,
+        "experimental_fitness": 3.92993048033
+      },
+      {
+        "evidence_id": "observed:e957a81546910633a584af9abbfccb187043d026a38e53a6b64fcafccfebcb9f",
+        "experiment_variant_id": "e957a81546910633a584af9abbfccb187043d026a38e53a6b64fcafccfebcb9f",
+        "mutant": "I171V:N198D",
+        "mutation_count": 2,
+        "experimental_fitness": 3.92264093089
+      },
+      {
+        "evidence_id": "observed:bacac42e81fce58394759210d81b63fed344f0f036f2f4be7cdc278764677683",
+        "experiment_variant_id": "bacac42e81fce58394759210d81b63fed344f0f036f2f4be7cdc278764677683",
+        "mutant": "E6G:S72C",
+        "mutation_count": 2,
+        "experimental_fitness": 3.9083769665
+      },
+      {
+        "evidence_id": "observed:be5713ac05433ea2dfd4e089e09d3b01007de560fd055d70bebacc8513ed398b",
+        "experiment_variant_id": "be5713ac05433ea2dfd4e089e09d3b01007de560fd055d70bebacc8513ed398b",
+        "mutant": "I128V:I152V:G160A:I171V",
+        "mutation_count": 4,
+        "experimental_fitness": 3.90770327746
+      },
+      {
+        "evidence_id": "observed:660020a734e653fc9398eb2da421614fbc9de719497decf773f4af028fab6324",
+        "experiment_variant_id": "660020a734e653fc9398eb2da421614fbc9de719497decf773f4af028fab6324",
+        "mutant": "T62A:L178I",
+        "mutation_count": 2,
+        "experimental_fitness": 3.90668189269
+      },
+      {
+        "evidence_id": "observed:6ca120dc00137725ea6ce4cf34955b9d7e0c57642b856cfeea8a729cfb5e20ed",
+        "experiment_variant_id": "6ca120dc00137725ea6ce4cf34955b9d7e0c57642b856cfeea8a729cfb5e20ed",
+        "mutant": "F99S:Q157R:I171V",
+        "mutation_count": 3,
+        "experimental_fitness": 3.9037610673300014
+      },
+      {
+        "evidence_id": "observed:486e361953d61fb850a6736f7a90ec56ac50fa4e1b4d83e25b8d416292773318",
+        "experiment_variant_id": "486e361953d61fb850a6736f7a90ec56ac50fa4e1b4d83e25b8d416292773318",
+        "mutant": "Y39C:I136V:K166E",
+        "mutation_count": 3,
+        "experimental_fitness": 3.90222052435
+      },
+      {
+        "evidence_id": "observed:f5848270f826876e5b2adfdb2208f552302933896adf8c11182d613ccccca88d",
+        "experiment_variant_id": "f5848270f826876e5b2adfdb2208f552302933896adf8c11182d613ccccca88d",
+        "mutant": "T9A:A227T",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89854724542
+      },
+      {
+        "evidence_id": "observed:4c3a0610ab49769da3c76a59ec7372a6c991480cf5d94b91327dcbcb703f941c",
+        "experiment_variant_id": "4c3a0610ab49769da3c76a59ec7372a6c991480cf5d94b91327dcbcb703f941c",
+        "mutant": "E34V:K158R:D197G",
+        "mutation_count": 3,
+        "experimental_fitness": 3.89752569017
+      },
+      {
+        "evidence_id": "observed:3180428326d5edf8c934b987cdf3d3a229fddc51d0b6001f2d55b082e3f35838",
+        "experiment_variant_id": "3180428326d5edf8c934b987cdf3d3a229fddc51d0b6001f2d55b082e3f35838",
+        "mutant": "V93I:L221Q",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89651251107
+      },
+      {
+        "evidence_id": "observed:b4ee8c12da46fa2e5beb6b2e1ab8d969e86c9b113795d56edf7ebbbec0591742",
+        "experiment_variant_id": "b4ee8c12da46fa2e5beb6b2e1ab8d969e86c9b113795d56edf7ebbbec0591742",
+        "mutant": "K79R:V163A",
+        "mutation_count": 2,
+        "experimental_fitness": 3.89607581354
+      }
+    ],
+    "singles": [
+      {
+        "evidence_id": "single:L44M",
+        "experiment_variant_id": "c41b9df226274d299a4cb097280524a31e42fb324950a47b493cd2500484c56d",
+        "substitution": "L44M",
+        "experimental_fitness": 3.8286611477900014
+      },
+      {
+        "evidence_id": "single:D234Y",
+        "experiment_variant_id": "f069d4eb19f6968cd58837892796fd4f00f0acde2a79cbd3664107b5b53d7a20",
+        "substitution": "D234Y",
+        "experimental_fitness": 3.82637788676
+      },
+      {
+        "evidence_id": "single:G4A",
+        "experiment_variant_id": "9c1dc6955da84c85ccd282e791b82fe509805a28312d59e932c7dcd87286b261",
+        "substitution": "G4A",
+        "experimental_fitness": 3.818887546655
+      },
+      {
+        "evidence_id": "single:G232A",
+        "experiment_variant_id": "508ce6ec523c6384ea8977cec60d016289e3650745228b788cfe667fb3053db5",
+        "substitution": "G232A",
+        "experimental_fitness": 3.7994149902
+      },
+      {
+        "evidence_id": "single:D19H",
+        "experiment_variant_id": "df6143dc84f1ca6ef8e96ff81e455e44f65dedadcbe961d663dbe74943de9612",
+        "substitution": "D19H",
+        "experimental_fitness": 3.77418866083
+      },
+      {
+        "evidence_id": "single:S72C",
+        "experiment_variant_id": "ffcf8e64d4de4f18914adfb46397ad0625b6f3f41dc754bed07df19ed506d281",
+        "substitution": "S72C",
+        "experimental_fitness": 3.74985888163
+      },
+      {
+        "evidence_id": "single:S175G",
+        "experiment_variant_id": "402b9b1af937ba8e98cb20708bb685eb63523fce35157e4d4b0feaea0da0ab85",
+        "substitution": "S175G",
+        "experimental_fitness": 3.73778415115071
+      },
+      {
+        "evidence_id": "single:N159K",
+        "experiment_variant_id": "a0668632eaaed4462c0914167c17f78ea40a5d97fea1cd2279254e41822ded02",
+        "substitution": "N159K",
+        "experimental_fitness": 3.73362544434
+      },
+      {
+        "evidence_id": "single:D197V",
+        "experiment_variant_id": "d1b97a5b9d683769e3f1a9ab8fa829dd875e90783e154c6e43803390feb24f37",
+        "substitution": "D197V",
+        "experimental_fitness": 3.73338899253429
+      },
+      {
+        "evidence_id": "single:S175R",
+        "experiment_variant_id": "3f290dc26779c4e70801f7f484b56d1890f47a50cbcb48f4f02bab997f913cda",
+        "substitution": "S175R",
+        "experimental_fitness": 3.73173411327
+      },
+      {
+        "evidence_id": "single:E235G",
+        "experiment_variant_id": "90fb29085ff22afa225f723415971dfea63c17315ddc8ede67a3e0876fd1ef02",
+        "substitution": "E235G",
+        "experimental_fitness": 3.727375019617
+      },
+      {
+        "evidence_id": "single:I152V",
+        "experiment_variant_id": "557857a67ff1e7ed04470342c2855b2257e3976ee9bd81b99648e3e5c565906e",
+        "substitution": "I152V",
+        "experimental_fitness": 3.72633993437167
+      }
+    ],
+    "associations": [
+      {
+        "evidence_id": "sub:E111V",
+        "substitution": "E111V",
+        "position": 111,
+        "n": 18,
+        "mean": 2.7144682814105554,
+        "median": 3.366556001615,
+        "high_fraction": 0.6111111111111112,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 1.101579827958461,
+        "matched_sample_sizes": [
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K162M",
+        "substitution": "K162M",
+        "position": 162,
+        "n": 15,
+        "mean": 2.941281609492,
+        "median": 3.39705748134,
+        "high_fraction": 0.7333333333333333,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.9263707678401669,
+        "matched_sample_sizes": [
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M153V",
+        "substitution": "M153V",
+        "position": 153,
+        "n": 28,
+        "mean": 2.7326677197292852,
+        "median": 3.404840016655,
+        "high_fraction": 0.6071428571428571,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7575150415204557,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:V163A",
+        "substitution": "V163A",
+        "position": 163,
+        "n": 44,
+        "mean": 3.110497948352273,
+        "median": 3.642446627245,
+        "high_fraction": 0.75,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.7385213974021523,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            14,
+            702
+          ],
+          [
+            4,
+            5,
+            539
+          ],
+          [
+            5,
+            8,
+            388
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K166E",
+        "substitution": "K166E",
+        "position": 166,
+        "n": 35,
+        "mean": 2.676752114777428,
+        "median": 3.3863639934500003,
+        "high_fraction": 0.5714285714285714,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6686180585114764,
+        "matched_sample_sizes": [
+          [
+            4,
+            11,
+            533
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T59S",
+        "substitution": "T59S",
+        "position": 59,
+        "n": 17,
+        "mean": 3.0641102291899998,
+        "median": 3.56929811044,
+        "high_fraction": 0.7647058823529411,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.653285373630554,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            711
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I123V",
+        "substitution": "I123V",
+        "position": 123,
+        "n": 26,
+        "mean": 2.936805467367308,
+        "median": 3.44047731456,
+        "high_fraction": 0.6923076923076923,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6514031288453622,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            708
+          ],
+          [
+            4,
+            5,
+            539
+          ],
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N105S",
+        "substitution": "N105S",
+        "position": 105,
+        "n": 22,
+        "mean": 2.866708562707727,
+        "median": 3.4525711645849997,
+        "high_fraction": 0.6818181818181818,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6478249935410545,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            538
+          ],
+          [
+            5,
+            6,
+            390
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:H81L",
+        "substitution": "H81L",
+        "position": 81,
+        "n": 16,
+        "mean": 2.8434007181137497,
+        "median": 3.2671486835,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6468465877035916,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T203A",
+        "substitution": "T203A",
+        "position": 203,
+        "n": 32,
+        "mean": 2.7180878372721873,
+        "median": 3.3535016898850003,
+        "high_fraction": 0.625,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6402507977054641,
+        "matched_sample_sizes": [
+          [
+            3,
+            7,
+            709
+          ],
+          [
+            5,
+            7,
+            389
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K107E",
+        "substitution": "K107E",
+        "position": 107,
+        "n": 34,
+        "mean": 2.437945406128235,
+        "median": 1.6256693590500002,
+        "high_fraction": 0.47058823529411764,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6314490796909008,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I128F",
+        "substitution": "I128F",
+        "position": 128,
+        "n": 21,
+        "mean": 2.9981497813071436,
+        "median": 3.5085654405,
+        "high_fraction": 0.7619047619047619,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6231957831837054,
+        "matched_sample_sizes": [
+          [
+            4,
+            6,
+            538
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N146D",
+        "substitution": "N146D",
+        "position": 146,
+        "n": 26,
+        "mean": 3.2597843424,
+        "median": 3.602034325045,
+        "high_fraction": 0.8461538461538461,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6104665828057831,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            734
+          ],
+          [
+            3,
+            7,
+            709
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M233K",
+        "substitution": "M233K",
+        "position": 233,
+        "n": 22,
+        "mean": 2.8165716261377267,
+        "median": 3.4879637150050002,
+        "high_fraction": 0.6363636363636364,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6061768105404517,
+        "matched_sample_sizes": [
+          [
+            3,
+            8,
+            708
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T97S",
+        "substitution": "T97S",
+        "position": 97,
+        "n": 17,
+        "mean": 2.9628200663182347,
+        "median": 3.61481836719,
+        "high_fraction": 0.7058823529411765,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.6055912676319437,
+        "matched_sample_sizes": [
+          [
+            3,
+            6,
+            710
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:T38A",
+        "substitution": "T38A",
+        "position": 38,
+        "n": 27,
+        "mean": 3.2647751377851852,
+        "median": 3.6203779531,
+        "high_fraction": 0.8518518518518519,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5916674998353396,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            6,
+            710
+          ],
+          [
+            4,
+            10,
+            534
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:S175C",
+        "substitution": "S175C",
+        "position": 175,
+        "n": 15,
+        "mean": 2.7058603921200004,
+        "median": 3.3105745304900003,
+        "high_fraction": 0.6,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5864812794265157,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:K101E",
+        "substitution": "K101E",
+        "position": 101,
+        "n": 32,
+        "mean": 3.171598013312969,
+        "median": 3.5697121053450003,
+        "high_fraction": 0.8125,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5784548430580396,
+        "matched_sample_sizes": [
+          [
+            2,
+            8,
+            733
+          ],
+          [
+            3,
+            9,
+            707
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:I171V",
+        "substitution": "I171V",
+        "position": 171,
+        "n": 29,
+        "mean": 3.1438531104348275,
+        "median": 3.67238658893,
+        "high_fraction": 0.7586206896551724,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5634551471543185,
+        "matched_sample_sizes": [
+          [
+            2,
+            7,
+            734
+          ],
+          [
+            3,
+            8,
+            708
+          ],
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:L221Q",
+        "substitution": "L221Q",
+        "position": 221,
+        "n": 28,
+        "mean": 2.5264980529307146,
+        "median": 3.18223917652,
+        "high_fraction": 0.5357142857142857,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.5546928455117502,
+        "matched_sample_sizes": [
+          [
+            4,
+            7,
+            537
+          ],
+          [
+            6,
+            5,
+            264
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:D19V",
+        "substitution": "D19V",
+        "position": 19,
+        "n": 21,
+        "mean": 3.0455264196109533,
+        "median": 3.57034220112,
+        "high_fraction": 0.7619047619047619,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.540220207504591,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            711
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:N144S",
+        "substitution": "N144S",
+        "position": 144,
+        "n": 38,
+        "mean": 2.9564351041905264,
+        "median": 3.57789723741,
+        "high_fraction": 0.7105263157894737,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": 0.535341654688795,
+        "matched_sample_sizes": [
+          [
+            2,
+            6,
+            735
+          ],
+          [
+            3,
+            13,
+            703
+          ],
+          [
+            6,
+            6,
+            263
+          ]
+        ]
+      }
+    ],
+    "negative_associations": [
+      {
+        "evidence_id": "sub:L60P",
+        "substitution": "L60P",
+        "position": 60,
+        "n": 27,
+        "mean": 1.4551906118203706,
+        "median": 1.44496163616,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.317212643757148,
+        "matched_sample_sizes": [
+          [
+            3,
+            5,
+            711
+          ],
+          [
+            4,
+            8,
+            536
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92H",
+        "substitution": "Y92H",
+        "position": 92,
+        "n": 15,
+        "mean": 1.387775318419333,
+        "median": 1.30122367787,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.256796944752304,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:Y92C",
+        "substitution": "Y92C",
+        "position": 92,
+        "n": 14,
+        "mean": 1.410149698249286,
+        "median": 1.303001510215,
+        "high_fraction": 0.0,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.2331200985425232,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      },
+      {
+        "evidence_id": "sub:M88T",
+        "substitution": "M88T",
+        "position": 88,
+        "n": 24,
+        "mean": 1.6014778361512498,
+        "median": 1.4297071695649999,
+        "high_fraction": 0.08333333333333333,
+        "low_support": false,
+        "matched_low_support": false,
+        "matched_delta": -1.2090185481112954,
+        "matched_sample_sizes": [
+          [
+            4,
+            5,
+            539
+          ]
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "evidence_id": "pair:F99L|L236P",
+        "substitutions": [
+          "F99L",
+          "L236P"
+        ],
+        "n": 5,
+        "mean": 1.96561009478,
+        "median": 1.57927707802,
+        "min": 1.30347556358,
+        "max": 3.72790496427,
+        "sample_sd": 0.9939723793143902,
+        "high_fraction": 0.2,
+        "evidence_type": "observed_pair_presence_in_experimental_variants"
+      }
+    ]
+  },
+  "experimental_summary_sha256": "a98d1dde924347817b85b6fc4f77e7b54d261e438cbb733289212c2c7827be01",
+  "prompt_input_byte_limit": 48000,
+  "knowledge_hypothesis_packet": {
+    "amino_acid_fields": [
+      "charge",
+      "polarity",
+      "hydropathy",
+      "numerical_polarity",
+      "molecular_volume",
+      "aromatic",
+      "chemical_groups",
+      "notes"
+    ],
+    "amino_acids": {
+      "aa:A": [
+        "neutral",
+        "nonpolar",
+        1.8,
+        8.1,
+        31,
+        false,
+        [
+          "methyl"
+        ],
+        "Small aliphatic side chain."
+      ],
+      "aa:C": [
+        "neutral_context_dependent",
+        "polar",
+        2.5,
+        5.5,
+        55,
+        false,
+        [
+          "thiol"
+        ],
+        "Thiol ionization and disulfide formation depend on environment and redox state."
+      ],
+      "aa:D": [
+        "negative",
+        "polar",
+        -3.5,
+        13,
+        54,
+        false,
+        [
+          "carboxylate"
+        ],
+        "Usually deprotonated near neutral pH. Local environment can shift protonation."
+      ],
+      "aa:E": [
+        "negative",
+        "polar",
+        -3.5,
+        12.3,
+        83,
+        false,
+        [
+          "carboxylate"
+        ],
+        "Usually deprotonated near neutral pH. Local environment can shift protonation."
+      ],
+      "aa:F": [
+        "neutral",
+        "nonpolar",
+        2.8,
+        5.2,
+        132,
+        true,
+        [
+          "phenyl"
+        ],
+        "Aromatic side chain without a polar substituent."
+      ],
+      "aa:G": [
+        "neutral",
+        "nonpolar",
+        -0.4,
+        9,
+        3,
+        false,
+        [
+          "hydrogen"
+        ],
+        "The small side chain permits backbone conformations unavailable to many other residues."
+      ],
+      "aa:H": [
+        "neutral_or_positive",
+        "polar",
+        -3.2,
+        10.4,
+        96,
+        true,
+        [
+          "imidazole"
+        ],
+        "Imidazole protonation can change near neutral pH and with local environment."
+      ],
+      "aa:I": [
+        "neutral",
+        "nonpolar",
+        4.5,
+        5.2,
+        111,
+        false,
+        [
+          "branched alkyl"
+        ],
+        "Beta-branched hydrophobic side chain."
+      ],
+      "aa:K": [
+        "positive",
+        "polar",
+        -3.9,
+        11.3,
+        119,
+        false,
+        [
+          "primary amine"
+        ],
+        "Side-chain amine is usually protonated near neutral pH."
+      ],
+      "aa:L": [
+        "neutral",
+        "nonpolar",
+        3.8,
+        4.9,
+        111,
+        false,
+        [
+          "branched alkyl"
+        ],
+        "Branched aliphatic side chain."
+      ],
+      "aa:M": [
+        "neutral",
+        "nonpolar",
+        1.9,
+        5.7,
+        105,
+        false,
+        [
+          "thioether"
+        ],
+        "Thioether sulfur can undergo oxidation."
+      ],
+      "aa:N": [
+        "neutral",
+        "polar",
+        -3.5,
+        11.6,
+        56,
+        false,
+        [
+          "carboxamide"
+        ],
+        "Side-chain amide can donate and accept hydrogen bonds."
+      ],
+      "aa:P": [
+        "neutral",
+        "nonpolar",
+        -1.6,
+        8,
+        32.5,
+        false,
+        [
+          "pyrrolidine"
+        ],
+        "The side chain closes onto backbone nitrogen and constrains backbone geometry."
+      ],
+      "aa:Q": [
+        "neutral",
+        "polar",
+        -3.5,
+        10.5,
+        85,
+        false,
+        [
+          "carboxamide"
+        ],
+        "Side-chain amide can donate and accept hydrogen bonds."
+      ],
+      "aa:R": [
+        "positive",
+        "polar",
+        -4.5,
+        10.5,
+        124,
+        false,
+        [
+          "guanidinium"
+        ],
+        "The guanidinium group is usually protonated near neutral pH."
+      ],
+      "aa:S": [
+        "neutral",
+        "polar",
+        -0.8,
+        9.2,
+        32,
+        false,
+        [
+          "primary alcohol"
+        ],
+        "Small hydroxyl-bearing side chain."
+      ],
+      "aa:T": [
+        "neutral",
+        "polar",
+        -0.7,
+        8.6,
+        61,
+        false,
+        [
+          "secondary alcohol"
+        ],
+        "Beta-branched hydroxyl-bearing side chain."
+      ],
+      "aa:V": [
+        "neutral",
+        "nonpolar",
+        4.2,
+        5.9,
+        84,
+        false,
+        [
+          "branched alkyl"
+        ],
+        "Beta-branched aliphatic side chain."
+      ],
+      "aa:Y": [
+        "neutral_context_dependent",
+        "polar",
+        -1.3,
+        6.2,
+        136,
+        true,
+        [
+          "phenol"
+        ],
+        "The phenol is mostly neutral near pH 7. Deprotonation depends on pH and local environment."
+      ]
+    },
+    "properties": {
+      "property:hydropathy": "Kyte\u2013Doolittle index",
+      "property:volume": "Grantham Table 1 v units",
+      "property:polarity": "Qualitative functional group category. Numeric values use Grantham p.",
+      "property:blosum62": "Henikoff block-alignment substitution log odds",
+      "property:charge": "Nominal charge near neutral pH. Histidine, cysteine and tyrosine depend on environment."
+    },
+    "mutation_fields": [
+      "position",
+      "wt",
+      "alt",
+      "blosum62",
+      "delta_hydropathy",
+      "delta_volume",
+      "charge_reversal",
+      "polarity_change",
+      "aromaticity_change",
+      "risks"
+    ],
+    "mutations": {
+      "mutation_annotation:D197V": [
+        197,
+        "D",
+        "V",
+        -3,
+        7.7,
+        30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:D19H": [
+        19,
+        "D",
+        "H",
+        -1,
+        0.3,
+        42,
+        false,
+        false,
+        "gained",
+        [
+          "large_volume_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:D19V": [
+        19,
+        "D",
+        "V",
+        -3,
+        7.7,
+        30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:D234Y": [
+        234,
+        "D",
+        "Y",
+        -3,
+        2.2,
+        82,
+        false,
+        false,
+        "gained",
+        [
+          "large_volume_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:E111V": [
+        111,
+        "E",
+        "V",
+        -2,
+        7.7,
+        1,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:E235G": [
+        235,
+        "E",
+        "G",
+        -2,
+        3.1,
+        -80,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:G232A": [
+        232,
+        "G",
+        "A",
+        0,
+        2.2,
+        28,
+        false,
+        false,
+        "unchanged",
+        [
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:G4A": [
+        4,
+        "G",
+        "A",
+        0,
+        2.2,
+        28,
+        false,
+        false,
+        "unchanged",
+        [
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:G4S": [
+        4,
+        "G",
+        "S",
+        0,
+        -0.4,
+        29,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:H81L": [
+        81,
+        "H",
+        "L",
+        -3,
+        7.0,
+        15,
+        false,
+        true,
+        "lost",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:I123V": [
+        123,
+        "I",
+        "V",
+        3,
+        -0.3,
+        -27,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:I128F": [
+        128,
+        "I",
+        "F",
+        0,
+        -1.7,
+        21,
+        false,
+        false,
+        "gained",
+        []
+      ],
+      "mutation_annotation:I152V": [
+        152,
+        "I",
+        "V",
+        3,
+        -0.3,
+        -27,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:I171V": [
+        171,
+        "I",
+        "V",
+        3,
+        -0.3,
+        -27,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:K101E": [
+        101,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K107E": [
+        107,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K131E": [
+        131,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K158R": [
+        158,
+        "K",
+        "R",
+        2,
+        -0.6,
+        5,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:K162M": [
+        162,
+        "K",
+        "M",
+        -1,
+        5.8,
+        -14,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:K166E": [
+        166,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K3R": [
+        3,
+        "K",
+        "R",
+        2,
+        -0.6,
+        5,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:L178H": [
+        178,
+        "L",
+        "H",
+        -3,
+        -7.0,
+        -15,
+        false,
+        true,
+        "gained",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:L221Q": [
+        221,
+        "L",
+        "Q",
+        -2,
+        -7.3,
+        -26,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:L44M": [
+        44,
+        "L",
+        "M",
+        2,
+        -1.9,
+        -6,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:L60P": [
+        60,
+        "L",
+        "P",
+        -3,
+        -5.4,
+        -78.5,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change",
+          "large_volume_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:M153V": [
+        153,
+        "M",
+        "V",
+        1,
+        2.3,
+        -21,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:M233K": [
+        233,
+        "M",
+        "K",
+        -1,
+        -5.8,
+        14,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:M88T": [
+        88,
+        "M",
+        "T",
+        -1,
+        -2.6,
+        -44,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:N105S": [
+        105,
+        "N",
+        "S",
+        1,
+        2.7,
+        -24,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:N135D": [
+        135,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:N144S": [
+        144,
+        "N",
+        "S",
+        1,
+        2.7,
+        -24,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:N146D": [
+        146,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:N159K": [
+        159,
+        "N",
+        "K",
+        0,
+        -0.4,
+        63,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:N170D": [
+        170,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:Q184L": [
+        184,
+        "Q",
+        "L",
+        -2,
+        7.3,
+        26,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:Q184R": [
+        184,
+        "Q",
+        "R",
+        1,
+        -1.0,
+        39,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:S175C": [
+        175,
+        "S",
+        "C",
+        -1,
+        3.3,
+        23,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change",
+          "special_residue_context",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:S175G": [
+        175,
+        "S",
+        "G",
+        0,
+        0.4,
+        -29,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:S175R": [
+        175,
+        "S",
+        "R",
+        -1,
+        -3.7,
+        92,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:S72C": [
+        72,
+        "S",
+        "C",
+        -1,
+        3.3,
+        23,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change",
+          "special_residue_context",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:T203A": [
+        203,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T203I": [
+        203,
+        "T",
+        "I",
+        -1,
+        5.2,
+        50,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:T38A": [
+        38,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T59S": [
+        59,
+        "T",
+        "S",
+        1,
+        -0.1,
+        -29,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:T62A": [
+        62,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T97S": [
+        97,
+        "T",
+        "S",
+        1,
+        -0.1,
+        -29,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:V163A": [
+        163,
+        "V",
+        "A",
+        0,
+        -2.4,
+        -53,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:Y92C": [
+        92,
+        "Y",
+        "C",
+        -2,
+        3.8,
+        -81,
+        false,
+        false,
+        "lost",
+        [
+          "large_hydropathy_change",
+          "large_volume_change",
+          "special_residue_context",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:Y92H": [
+        92,
+        "Y",
+        "H",
+        2,
+        -1.9,
+        -40,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change",
+          "pH_or_environment_context"
+        ]
+      ]
+    },
+    "rules": {
+      "rule:K01": "Prefer a high measured single substitution when applicable.",
+      "rule:K02": "Favor a positive exact-count association with adequate support.",
+      "rule:K03": "When stronger evidence is absent, consider similar chemistry or higher BLOSUM62.",
+      "rule:K04": "Flag charge reversal, polarity change, |\u0394KD| \u2265 2.5 or |\u0394v| \u2265 40.",
+      "rule:K05": "Avoid stacking many unvalidated substitutions in one hypothesis.",
+      "rule:K06": "Consider Hamming 1\u20132 around a high measured parent.",
+      "rule:K07": "Flag changes involving Gly, Pro or Cys.",
+      "rule:K08": "Treat co-occurrence and combination effects as uncertain.",
+      "rule:K09": "Retain supported aggressive substitutions despite a chemistry flag.",
+      "rule:K10": "Use 2.5 as a classification cutoff and report unmeasured candidates as predictions."
+    },
+    "rule_scopes": {
+      "K06": [
+        "local_parent_optimization"
+      ],
+      "K08": [
+        "combine_substitutions"
+      ]
+    },
+    "experimental_references": {
+      "E111V": [
+        "sub:E111V"
+      ],
+      "K162M": [
+        "sub:K162M"
+      ],
+      "M153V": [
+        "sub:M153V"
+      ],
+      "V163A": [
+        "sub:V163A"
+      ],
+      "K166E": [
+        "sub:K166E"
+      ],
+      "T59S": [
+        "sub:T59S"
+      ],
+      "I123V": [
+        "sub:I123V"
+      ],
+      "N105S": [
+        "sub:N105S"
+      ],
+      "H81L": [
+        "sub:H81L"
+      ],
+      "T203A": [
+        "sub:T203A"
+      ],
+      "K107E": [
+        "sub:K107E"
+      ],
+      "I128F": [
+        "sub:I128F"
+      ],
+      "N146D": [
+        "sub:N146D"
+      ],
+      "M233K": [
+        "sub:M233K"
+      ],
+      "T97S": [
+        "sub:T97S"
+      ],
+      "T38A": [
+        "sub:T38A"
+      ],
+      "S175C": [
+        "sub:S175C"
+      ],
+      "K101E": [
+        "sub:K101E"
+      ],
+      "I171V": [
+        "sub:I171V"
+      ],
+      "L221Q": [
+        "sub:L221Q"
+      ],
+      "D19V": [
+        "sub:D19V"
+      ],
+      "N144S": [
+        "sub:N144S"
+      ],
+      "L60P": [
+        "sub:L60P"
+      ],
+      "Y92H": [
+        "sub:Y92H"
+      ],
+      "Y92C": [
+        "sub:Y92C"
+      ],
+      "M88T": [
+        "sub:M88T"
+      ],
+      "L44M": [
+        "single:L44M"
+      ],
+      "D234Y": [
+        "single:D234Y"
+      ],
+      "G4A": [
+        "single:G4A"
+      ],
+      "G232A": [
+        "single:G232A"
+      ],
+      "D19H": [
+        "single:D19H"
+      ],
+      "S72C": [
+        "single:S72C"
+      ],
+      "S175G": [
+        "single:S175G"
+      ],
+      "N159K": [
+        "single:N159K"
+      ],
+      "D197V": [
+        "single:D197V"
+      ],
+      "S175R": [
+        "single:S175R"
+      ],
+      "E235G": [
+        "single:E235G"
+      ],
+      "I152V": [
+        "single:I152V"
+      ],
+      "K131E": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "T62A": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "N170D": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "Q184L": [
+        "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+      ],
+      "K158R": [
+        "observed:34dd36f737828c332f434814736486930ff7f02edc149e5b35e3bfd457330c41"
+      ],
+      "L178H": [
+        "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff"
+      ],
+      "G4S": [
+        "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff"
+      ],
+      "Q184R": [
+        "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff"
+      ],
+      "K3R": [
+        "observed:baf3bcf24c7da052f99e8744cd0a50bbb1e736ce2645da477d997fdb2523f6ff"
+      ],
+      "T203I": [
+        "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c"
+      ],
+      "N135D": [
+        "observed:5168355cd5628513d59b8aa60cf6f5364c79d27e40759fd5a83639a73b355c1c"
+      ]
+    },
+    "positive_matched_substitutions": [
+      "D19V",
+      "E111V",
+      "H81L",
+      "I123V",
+      "I128F",
+      "I171V",
+      "K101E",
+      "K107E",
+      "K162M",
+      "K166E",
+      "L221Q",
+      "M153V",
+      "M233K",
+      "N105S",
+      "N144S",
+      "N146D",
+      "S175C",
+      "T203A",
+      "T38A",
+      "T59S",
+      "T97S",
+      "V163A"
+    ],
+    "graph_relations": [
+      [
+        "mutation:E111V",
+        "associated_with",
+        "association:sub:E111V"
+      ],
+      [
+        "mutation:E111V",
+        "occurs_at",
+        "position:111"
+      ],
+      [
+        "mutation:E111V",
+        "substitutes_from",
+        "aa:E"
+      ],
+      [
+        "mutation:E111V",
+        "substitutes_to",
+        "aa:V"
+      ],
+      [
+        "mutation:K162M",
+        "associated_with",
+        "association:sub:K162M"
+      ],
+      [
+        "mutation:K162M",
+        "occurs_at",
+        "position:162"
+      ],
+      [
+        "mutation:K162M",
+        "substitutes_from",
+        "aa:K"
+      ],
+      [
+        "mutation:K162M",
+        "substitutes_to",
+        "aa:M"
+      ],
+      [
+        "mutation:M153V",
+        "associated_with",
+        "association:sub:M153V"
+      ],
+      [
+        "mutation:M153V",
+        "occurs_at",
+        "position:153"
+      ],
+      [
+        "mutation:M153V",
+        "substitutes_from",
+        "aa:M"
+      ],
+      [
+        "mutation:M153V",
+        "substitutes_to",
+        "aa:V"
+      ],
+      [
+        "mutation:V163A",
+        "associated_with",
+        "association:sub:V163A"
+      ],
+      [
+        "mutation:V163A",
+        "occurs_at",
+        "position:163"
+      ],
+      [
+        "mutation:V163A",
+        "substitutes_from",
+        "aa:V"
+      ],
+      [
+        "mutation:V163A",
+        "substitutes_to",
+        "aa:A"
+      ],
+      [
+        "mutation:K166E",
+        "associated_with",
+        "association:sub:K166E"
+      ],
+      [
+        "mutation:K166E",
+        "occurs_at",
+        "position:166"
+      ],
+      [
+        "mutation:K166E",
+        "substitutes_from",
+        "aa:K"
+      ],
+      [
+        "mutation:K166E",
+        "substitutes_to",
+        "aa:E"
+      ],
+      [
+        "mutation:T59S",
+        "associated_with",
+        "association:sub:T59S"
+      ],
+      [
+        "mutation:T59S",
+        "occurs_at",
+        "position:59"
+      ],
+      [
+        "mutation:T59S",
+        "substitutes_from",
+        "aa:T"
+      ],
+      [
+        "mutation:T59S",
+        "substitutes_to",
+        "aa:S"
+      ],
+      [
+        "mutation:I123V",
+        "associated_with",
+        "association:sub:I123V"
+      ],
+      [
+        "mutation:I123V",
+        "occurs_at",
+        "position:123"
+      ],
+      [
+        "mutation:I123V",
+        "substitutes_from",
+        "aa:I"
+      ],
+      [
+        "mutation:I123V",
+        "substitutes_to",
+        "aa:V"
+      ],
+      [
+        "mutation:N105S",
+        "associated_with",
+        "association:sub:N105S"
+      ],
+      [
+        "mutation:N105S",
+        "occurs_at",
+        "position:105"
+      ],
+      [
+        "mutation:N105S",
+        "substitutes_from",
+        "aa:N"
+      ],
+      [
+        "mutation:N105S",
+        "substitutes_to",
+        "aa:S"
+      ]
+    ],
+    "limitations": [
+      "BLOSUM62 is a block-alignment log-odds score.",
+      "Chemical risks and count cutoffs are optional heuristics.",
+      "Observed associations can depend on background.",
+      "This workflow has no measured wild-type score or candidate measurements."
+    ]
+  },
+  "knowledge_hypothesis_packet_bytes": 13206,
+  "search_attempts": [
+    {
+      "attempt": 1,
+      "validated_hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "hypothesis": "Variants combining the high measured single L44M with the positive matched association I171V may retain fluorescence above the 2.5 cutoff.",
+          "strategy": "combine_substitutions",
+          "strategy_parameters": {
+            "preferred_substitutions": [
+              "L44M",
+              "I171V"
+            ],
+            "min_required_matches": 2,
+            "max_total_mutations": 3
+          },
+          "supporting_evidence": [
+            "single:L44M",
+            "sub:I171V"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Future measurements of L44M:I171V-containing variants may classify as high; unmeasured, so this is a prediction.",
+          "limitations": "Single and association evidence come from different variant backgrounds; no combination measurement exists.",
+          "mutation_limit_reason": "Cap at 3 to limit unvalidated stacking per K05.",
+          "knowledge_evidence_ids": [
+            "rule:K01",
+            "rule:K02",
+            "rule:K05",
+            "mutation_annotation:L44M",
+            "mutation_annotation:I171V"
+          ],
+          "applied_rule_ids": [
+            "K01",
+            "K02",
+            "K05"
+          ],
+          "biological_rationale": "min_required_matches=2 requires both L44M (high single, single:L44M) and I171V (positive matched association, sub:I171V), pairing measured single support with a supported association.",
+          "knowledge_based_risks": "L44M and I171V are conservative chemistry changes; combination behavior is uncertain (K08) and no causal effect is claimed."
+        },
+        {
+          "hypothesis_id": "H2",
+          "hypothesis": "Local variants within Hamming 1-2 of the top observed variant T62A:K131E:N170D may show high fluorescence.",
+          "strategy": "local_parent_optimization",
+          "strategy_parameters": {
+            "parent_variant_ids": [
+              "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "max_hamming_distance": 2,
+            "max_total_mutations": 5
+          },
+          "supporting_evidence": [
+            "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+          ],
+          "exploratory": true,
+          "expected_outcome": "Near-parent variants may remain above cutoff; outcomes are predictions distinct from the observed parent record.",
+          "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent.",
+          "mutation_limit_reason": "Cap at 5 to avoid stacking many unvalidated substitutions (K05).",
+          "knowledge_evidence_ids": [
+            "rule:K06",
+            "rule:K05",
+            "mutation_annotation:T62A",
+            "mutation_annotation:K131E",
+            "mutation_annotation:N170D"
+          ],
+          "applied_rule_ids": [
+            "K06",
+            "K05"
+          ],
+          "biological_rationale": "max_hamming_distance=2 searches close to the observed high parent (observed:32ce8a...), consistent with K06's Hamming 1-2 suggestion.",
+          "knowledge_based_risks": "K131E is a charge reversal (K04 flag); supported parent history outweighs heuristic chemistry per K09, but no mechanism is asserted."
+        },
+        {
+          "hypothesis_id": "H3",
+          "hypothesis": "Variants carrying positive matched associations at positions 146 and 38 may be enriched for high fluorescence.",
+          "strategy": "site_focused_exploration",
+          "strategy_parameters": {
+            "target_positions": [
+              146,
+              38
+            ],
+            "min_required_matches": 2,
+            "preferred_substitutions": [
+              "N146D",
+              "T38A"
+            ],
+            "max_total_mutations": 4
+          },
+          "supporting_evidence": [
+            "sub:N146D",
+            "sub:T38A"
+          ],
+          "exploratory": false,
+          "expected_outcome": "Candidates with both N146D and T38A may classify high; unmeasured and predicted only.",
+          "limitations": "Associations are exact-count matched but background-dependent; no direct combination data.",
+          "mutation_limit_reason": "Cap at 4 to limit unvalidated stacking (K05).",
+          "knowledge_evidence_ids": [
+            "rule:K02",
+            "rule:K05",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38A"
+          ],
+          "applied_rule_ids": [
+            "K02",
+            "K05"
+          ],
+          "biological_rationale": "min_required_matches=2 requires substitutions at both listed positions, anchored on positive matched associations sub:N146D and sub:T38A.",
+          "knowledge_based_risks": "Both are modest chemistry changes; co-occurrence does not establish epistasis (K08), and no causal effect is claimed."
+        }
+      ],
+      "candidate_counts_by_hypothesis": [
+        {
+          "hypothesis_id": "H1",
+          "strategy": "combine_substitutions",
+          "matched_count": 0,
+          "failure_reason": "no exact matches"
+        },
+        {
+          "hypothesis_id": "H2",
+          "strategy": "local_parent_optimization",
+          "matched_count": 4,
+          "failure_reason": null
+        },
+        {
+          "hypothesis_id": "H3",
+          "strategy": "site_focused_exploration",
+          "matched_count": 9,
+          "failure_reason": null
+        }
+      ],
+      "deduplicated_matches": 13,
+      "coverage_fraction": 0.00030434986187198576,
+      "matched_set_sha256": "c120b4a85516ca213d113fd203889a833529aa1f8db8e0eb80d0891c8f6d8189",
+      "failure_reason": "fewer than k exact matches"
+    }
+  ],
+  "search_summary": {
+    "pool_size": 42714,
+    "excluded_already_measured": 0,
+    "usable_pool_size": 42714,
+    "attempts": [
+      {
+        "attempt": 1,
+        "validated_hypotheses": [
+          {
+            "hypothesis_id": "H1",
+            "hypothesis": "Variants combining the high measured single L44M with the positive matched association I171V may retain fluorescence above the 2.5 cutoff.",
+            "strategy": "combine_substitutions",
+            "strategy_parameters": {
+              "preferred_substitutions": [
+                "L44M",
+                "I171V"
+              ],
+              "min_required_matches": 2,
+              "max_total_mutations": 3
+            },
+            "supporting_evidence": [
+              "single:L44M",
+              "sub:I171V"
+            ],
+            "exploratory": false,
+            "expected_outcome": "Future measurements of L44M:I171V-containing variants may classify as high; unmeasured, so this is a prediction.",
+            "limitations": "Single and association evidence come from different variant backgrounds; no combination measurement exists.",
+            "mutation_limit_reason": "Cap at 3 to limit unvalidated stacking per K05.",
+            "knowledge_evidence_ids": [
+              "rule:K01",
+              "rule:K02",
+              "rule:K05",
+              "mutation_annotation:L44M",
+              "mutation_annotation:I171V"
+            ],
+            "applied_rule_ids": [
+              "K01",
+              "K02",
+              "K05"
+            ],
+            "biological_rationale": "min_required_matches=2 requires both L44M (high single, single:L44M) and I171V (positive matched association, sub:I171V), pairing measured single support with a supported association.",
+            "knowledge_based_risks": "L44M and I171V are conservative chemistry changes; combination behavior is uncertain (K08) and no causal effect is claimed."
+          },
+          {
+            "hypothesis_id": "H2",
+            "hypothesis": "Local variants within Hamming 1-2 of the top observed variant T62A:K131E:N170D may show high fluorescence.",
+            "strategy": "local_parent_optimization",
+            "strategy_parameters": {
+              "parent_variant_ids": [
+                "32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+              ],
+              "max_hamming_distance": 2,
+              "max_total_mutations": 5
+            },
+            "supporting_evidence": [
+              "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+            ],
+            "exploratory": true,
+            "expected_outcome": "Near-parent variants may remain above cutoff; outcomes are predictions distinct from the observed parent record.",
+            "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent.",
+            "mutation_limit_reason": "Cap at 5 to avoid stacking many unvalidated substitutions (K05).",
+            "knowledge_evidence_ids": [
+              "rule:K06",
+              "rule:K05",
+              "mutation_annotation:T62A",
+              "mutation_annotation:K131E",
+              "mutation_annotation:N170D"
+            ],
+            "applied_rule_ids": [
+              "K06",
+              "K05"
+            ],
+            "biological_rationale": "max_hamming_distance=2 searches close to the observed high parent (observed:32ce8a...), consistent with K06's Hamming 1-2 suggestion.",
+            "knowledge_based_risks": "K131E is a charge reversal (K04 flag); supported parent history outweighs heuristic chemistry per K09, but no mechanism is asserted."
+          },
+          {
+            "hypothesis_id": "H3",
+            "hypothesis": "Variants carrying positive matched associations at positions 146 and 38 may be enriched for high fluorescence.",
+            "strategy": "site_focused_exploration",
+            "strategy_parameters": {
+              "target_positions": [
+                146,
+                38
+              ],
+              "min_required_matches": 2,
+              "preferred_substitutions": [
+                "N146D",
+                "T38A"
+              ],
+              "max_total_mutations": 4
+            },
+            "supporting_evidence": [
+              "sub:N146D",
+              "sub:T38A"
+            ],
+            "exploratory": false,
+            "expected_outcome": "Candidates with both N146D and T38A may classify high; unmeasured and predicted only.",
+            "limitations": "Associations are exact-count matched but background-dependent; no direct combination data.",
+            "mutation_limit_reason": "Cap at 4 to limit unvalidated stacking (K05).",
+            "knowledge_evidence_ids": [
+              "rule:K02",
+              "rule:K05",
+              "mutation_annotation:N146D",
+              "mutation_annotation:T38A"
+            ],
+            "applied_rule_ids": [
+              "K02",
+              "K05"
+            ],
+            "biological_rationale": "min_required_matches=2 requires substitutions at both listed positions, anchored on positive matched associations sub:N146D and sub:T38A.",
+            "knowledge_based_risks": "Both are modest chemistry changes; co-occurrence does not establish epistasis (K08), and no causal effect is claimed."
+          }
+        ],
+        "candidate_counts_by_hypothesis": [
+          {
+            "hypothesis_id": "H1",
+            "strategy": "combine_substitutions",
+            "matched_count": 0,
+            "failure_reason": "no exact matches"
+          },
+          {
+            "hypothesis_id": "H2",
+            "strategy": "local_parent_optimization",
+            "matched_count": 4,
+            "failure_reason": null
+          },
+          {
+            "hypothesis_id": "H3",
+            "strategy": "site_focused_exploration",
+            "matched_count": 9,
+            "failure_reason": null
+          }
+        ],
+        "deduplicated_matches": 13,
+        "coverage_fraction": 0.00030434986187198576,
+        "matched_set_sha256": "c120b4a85516ca213d113fd203889a833529aa1f8db8e0eb80d0891c8f6d8189",
+        "failure_reason": "fewer than k exact matches"
+      }
+    ],
+    "deduplicated_matches": 13,
+    "coverage_fraction": 0.00030434986187198576,
+    "search_revisions": 1,
+    "revision_error": "hypotheses failed after 3 attempts: Knowledge citations must be supplied IDs relevant to the proposed choices",
+    "fallback": {
+      "triggered": true,
+      "reason": "Validated hypotheses matched fewer than k after bounded search revisions",
+      "scored": 42701,
+      "selected": 7
+    },
+    "total_scored": 42714,
+    "batch_size": 1024,
+    "scoring_and_selection_seconds": 1.03826209998806,
+    "critic_only_recovery": true
+  },
+  "deterministic_checks": {
+    "sequence_length": "passed",
+    "standard_amino_acids": "passed",
+    "mutation_description": "passed",
+    "unmeasured_pool_membership": "passed",
+    "unique_recommendations": "passed",
+    "finite_predictions": "passed",
+    "hypothesis_provenance": "passed"
+  },
+  "knowledge_critic_packet": {
+    "mutation_fields": [
+      "position",
+      "wt",
+      "alt",
+      "blosum62",
+      "delta_hydropathy",
+      "delta_volume",
+      "charge_reversal",
+      "polarity_change",
+      "aromaticity_change",
+      "risks"
+    ],
+    "mutations": {
+      "mutation_annotation:A37T": [
+        37,
+        "A",
+        "T",
+        0,
+        -2.5,
+        30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:A37V": [
+        37,
+        "A",
+        "V",
+        0,
+        2.4,
+        53,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:D129G": [
+        129,
+        "D",
+        "G",
+        -1,
+        3.1,
+        -51,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:E32K": [
+        32,
+        "E",
+        "K",
+        1,
+        -0.4,
+        36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:E5D": [
+        5,
+        "E",
+        "D",
+        2,
+        0.0,
+        -29,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:E5V": [
+        5,
+        "E",
+        "V",
+        -2,
+        7.7,
+        1,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:F114L": [
+        114,
+        "F",
+        "L",
+        0,
+        1.0,
+        -21,
+        false,
+        false,
+        "lost",
+        []
+      ],
+      "mutation_annotation:F114S": [
+        114,
+        "F",
+        "S",
+        -2,
+        -3.6,
+        -100,
+        false,
+        true,
+        "lost",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:F223L": [
+        223,
+        "F",
+        "L",
+        0,
+        1.0,
+        -21,
+        false,
+        false,
+        "lost",
+        []
+      ],
+      "mutation_annotation:F223Y": [
+        223,
+        "F",
+        "Y",
+        3,
+        -4.1,
+        4,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:F84L": [
+        84,
+        "F",
+        "L",
+        0,
+        1.0,
+        -21,
+        false,
+        false,
+        "lost",
+        []
+      ],
+      "mutation_annotation:I128F": [
+        128,
+        "I",
+        "F",
+        0,
+        -1.7,
+        21,
+        false,
+        false,
+        "gained",
+        []
+      ],
+      "mutation_annotation:I128V": [
+        128,
+        "I",
+        "V",
+        3,
+        -0.3,
+        -27,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:I171V": [
+        171,
+        "I",
+        "V",
+        3,
+        -0.3,
+        -27,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:K101E": [
+        101,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K107E": [
+        107,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K131E": [
+        131,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K214E": [
+        214,
+        "K",
+        "E",
+        1,
+        0.4,
+        -36,
+        true,
+        false,
+        "unchanged",
+        [
+          "charge_reversal"
+        ]
+      ],
+      "mutation_annotation:K3R": [
+        3,
+        "K",
+        "R",
+        2,
+        -0.6,
+        5,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:M153I": [
+        153,
+        "M",
+        "I",
+        1,
+        2.6,
+        6,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:M153T": [
+        153,
+        "M",
+        "T",
+        -1,
+        -2.6,
+        -44,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:M78T": [
+        78,
+        "M",
+        "T",
+        -1,
+        -2.6,
+        -44,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:N146D": [
+        146,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:N146I": [
+        146,
+        "N",
+        "I",
+        -3,
+        8.0,
+        55,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:N146S": [
+        146,
+        "N",
+        "S",
+        1,
+        2.7,
+        -24,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:N170D": [
+        170,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:N170Y": [
+        170,
+        "N",
+        "Y",
+        -2,
+        2.2,
+        80,
+        false,
+        false,
+        "gained",
+        [
+          "large_volume_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:N198D": [
+        198,
+        "N",
+        "D",
+        1,
+        0.0,
+        -2,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:N198S": [
+        198,
+        "N",
+        "S",
+        1,
+        2.7,
+        -24,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:S175G": [
+        175,
+        "S",
+        "G",
+        0,
+        0.4,
+        -29,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "special_residue_context"
+        ]
+      ],
+      "mutation_annotation:S175N": [
+        175,
+        "S",
+        "N",
+        1,
+        -2.7,
+        24,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:S28R": [
+        28,
+        "S",
+        "R",
+        -1,
+        -3.7,
+        92,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:T225A": [
+        225,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T38A": [
+        38,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T38I": [
+        38,
+        "T",
+        "I",
+        -1,
+        5.2,
+        50,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:T38S": [
+        38,
+        "T",
+        "S",
+        1,
+        -0.1,
+        -29,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:T43A": [
+        43,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T62A": [
+        62,
+        "T",
+        "A",
+        0,
+        2.5,
+        -30,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change"
+        ]
+      ],
+      "mutation_annotation:T62S": [
+        62,
+        "T",
+        "S",
+        1,
+        -0.1,
+        -29,
+        false,
+        false,
+        "unchanged",
+        []
+      ],
+      "mutation_annotation:V163A": [
+        163,
+        "V",
+        "A",
+        0,
+        -2.4,
+        -53,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:V176A": [
+        176,
+        "V",
+        "A",
+        0,
+        -2.4,
+        -53,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change"
+        ]
+      ],
+      "mutation_annotation:Y145H": [
+        145,
+        "Y",
+        "H",
+        2,
+        -1.9,
+        -40,
+        false,
+        false,
+        "unchanged",
+        [
+          "large_volume_change",
+          "pH_or_environment_context"
+        ]
+      ],
+      "mutation_annotation:Y182F": [
+        182,
+        "Y",
+        "F",
+        3,
+        4.1,
+        -4,
+        false,
+        true,
+        "unchanged",
+        [
+          "polarity_change",
+          "large_hydropathy_change",
+          "pH_or_environment_context"
+        ]
+      ]
+    },
+    "rules": {
+      "rule:K02": "Favor a positive exact-count association with adequate support.",
+      "rule:K03": "When stronger evidence is absent, consider similar chemistry or higher BLOSUM62.",
+      "rule:K04": "Flag charge reversal, polarity change, |\u0394KD| \u2265 2.5 or |\u0394v| \u2265 40.",
+      "rule:K05": "Avoid stacking many unvalidated substitutions in one hypothesis.",
+      "rule:K06": "Consider Hamming 1\u20132 around a high measured parent.",
+      "rule:K07": "Flag changes involving Gly, Pro or Cys.",
+      "rule:K09": "Retain supported aggressive substitutions despite a chemistry flag.",
+      "rule:K10": "Use 2.5 as a classification cutoff and report unmeasured candidates as predictions."
+    },
+    "allowed_by_candidate": {
+      "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17": [
+        "mutation_annotation:A37T",
+        "mutation_annotation:I128V",
+        "mutation_annotation:S175G",
+        "mutation_annotation:V163A",
+        "mutation_annotation:Y145H",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "d844b832d946c313b610121c82d7b49a7fb300496c2aba94b71d6c7aacacf66a": [
+        "mutation_annotation:A37V",
+        "mutation_annotation:E32K",
+        "mutation_annotation:F223Y",
+        "mutation_annotation:K107E",
+        "mutation_annotation:N198D",
+        "mutation_annotation:Y182F",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919": [
+        "mutation_annotation:K101E",
+        "mutation_annotation:T38S",
+        "mutation_annotation:V163A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d": [
+        "mutation_annotation:I171V",
+        "mutation_annotation:M153I",
+        "mutation_annotation:S175N",
+        "mutation_annotation:T38A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81": [
+        "mutation_annotation:D129G",
+        "mutation_annotation:I128F",
+        "mutation_annotation:N198S",
+        "mutation_annotation:T43A",
+        "mutation_annotation:V163A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a": [
+        "mutation_annotation:D129G",
+        "mutation_annotation:K214E",
+        "mutation_annotation:K3R",
+        "mutation_annotation:T62A",
+        "mutation_annotation:V163A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50": [
+        "mutation_annotation:E5D",
+        "mutation_annotation:M153T",
+        "mutation_annotation:V163A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2": [
+        "mutation_annotation:E5V",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "f47253d1aa304232f5a6c6fc0caf827f6c888273452557665d77e3f1b9c783f0": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "8928c65d0840ec977ebeef19e1e70d295d34a594696875610ec766a449cfe514": [
+        "mutation_annotation:N146S",
+        "mutation_annotation:S28R",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "997373655ecedeba09aa027c78cff2164532a61b1fa19a124b9084000d705814": [
+        "mutation_annotation:N170Y",
+        "mutation_annotation:T62A",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "ec87c07f69ca1f4e49a5c8b01dc12ca010d20ec66a4286c4f9c1205ca2b34f66": [
+        "mutation_annotation:N170D",
+        "mutation_annotation:T62S",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "24e0618a7688a0f6646027a0d8d4ef8ede64d9fcf14b33efda99d9b1ee5b5783": [
+        "mutation_annotation:N170D",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "9827e20acb9af8106d0b0afe3ec3169a444a8c8490a59f01cf8bfd3f68665a2b": [
+        "mutation_annotation:F114L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "45f6462d893971378f1cb731645bcfff95c07b86e6bcb46a04d107746a6ce20d": [
+        "mutation_annotation:M78T",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "abd2d244890d2160da7a553c3b64cff0ef3e81b5f1f27939c6749aa4bc0fb8ff": [
+        "mutation_annotation:F223L",
+        "mutation_annotation:N146I",
+        "mutation_annotation:T225A",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "3974f45ddb6b7863e5a4b45a0afcadfd9a6310a2fbe81807f54d92c6eee9261c": [
+        "mutation_annotation:K131E",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "b6e38dd0b6e5b8dabc56663419b382e9f61775b637db286023c0d9143182b66b": [
+        "mutation_annotation:F84L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "mutation_annotation:V176A",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ],
+      "b942a300b7a950cc9badaf02b5667da7e829cf1c0e6c922515804ff835b49e30": [
+        "mutation_annotation:F114S",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38I",
+        "rule:K02",
+        "rule:K03",
+        "rule:K04",
+        "rule:K05",
+        "rule:K07",
+        "rule:K09",
+        "rule:K10"
+      ]
+    },
+    "limitations": [
+      "BLOSUM62 is a block-alignment log-odds score.",
+      "Chemical risks and count cutoffs are optional heuristics.",
+      "Observed associations can depend on background.",
+      "This workflow has no measured wild-type score or candidate measurements."
+    ]
+  },
+  "knowledge_critic_packet_bytes": 10203,
+  "critic_recovery_batches": [
+    {
+      "ids": [
+        "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17",
+        "d844b832d946c313b610121c82d7b49a7fb300496c2aba94b71d6c7aacacf66a",
+        "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+        "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+        "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81",
+        "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+        "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50",
+        "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+        "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+        "f47253d1aa304232f5a6c6fc0caf827f6c888273452557665d77e3f1b9c783f0"
+      ],
+      "prompt_suffix": "\nReturn exactly 10 reviews, one for every recommendation in this batch. Use at most three references or codes in each list. Keep rationale and risks short. Use position numbers and omit mutation notation in free text.",
+      "knowledge_packet": {
+        "mutation_fields": [
+          "position",
+          "wt",
+          "alt",
+          "blosum62",
+          "delta_hydropathy",
+          "delta_volume",
+          "charge_reversal",
+          "polarity_change",
+          "aromaticity_change",
+          "risks"
+        ],
+        "mutations": {
+          "mutation_annotation:A37T": [
+            37,
+            "A",
+            "T",
+            0,
+            -2.5,
+            30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:A37V": [
+            37,
+            "A",
+            "V",
+            0,
+            2.4,
+            53,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:D129G": [
+            129,
+            "D",
+            "G",
+            -1,
+            3.1,
+            -51,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change",
+              "special_residue_context"
+            ]
+          ],
+          "mutation_annotation:E32K": [
+            32,
+            "E",
+            "K",
+            1,
+            -0.4,
+            36,
+            true,
+            false,
+            "unchanged",
+            [
+              "charge_reversal"
+            ]
+          ],
+          "mutation_annotation:E5D": [
+            5,
+            "E",
+            "D",
+            2,
+            0.0,
+            -29,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:E5V": [
+            5,
+            "E",
+            "V",
+            -2,
+            7.7,
+            1,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:F223Y": [
+            223,
+            "F",
+            "Y",
+            3,
+            -4.1,
+            4,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "pH_or_environment_context"
+            ]
+          ],
+          "mutation_annotation:I128F": [
+            128,
+            "I",
+            "F",
+            0,
+            -1.7,
+            21,
+            false,
+            false,
+            "gained",
+            []
+          ],
+          "mutation_annotation:I128V": [
+            128,
+            "I",
+            "V",
+            3,
+            -0.3,
+            -27,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:I171V": [
+            171,
+            "I",
+            "V",
+            3,
+            -0.3,
+            -27,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:K101E": [
+            101,
+            "K",
+            "E",
+            1,
+            0.4,
+            -36,
+            true,
+            false,
+            "unchanged",
+            [
+              "charge_reversal"
+            ]
+          ],
+          "mutation_annotation:K107E": [
+            107,
+            "K",
+            "E",
+            1,
+            0.4,
+            -36,
+            true,
+            false,
+            "unchanged",
+            [
+              "charge_reversal"
+            ]
+          ],
+          "mutation_annotation:K214E": [
+            214,
+            "K",
+            "E",
+            1,
+            0.4,
+            -36,
+            true,
+            false,
+            "unchanged",
+            [
+              "charge_reversal"
+            ]
+          ],
+          "mutation_annotation:K3R": [
+            3,
+            "K",
+            "R",
+            2,
+            -0.6,
+            5,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:M153I": [
+            153,
+            "M",
+            "I",
+            1,
+            2.6,
+            6,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:M153T": [
+            153,
+            "M",
+            "T",
+            -1,
+            -2.6,
+            -44,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:N146D": [
+            146,
+            "N",
+            "D",
+            1,
+            0.0,
+            -2,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:N198D": [
+            198,
+            "N",
+            "D",
+            1,
+            0.0,
+            -2,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:N198S": [
+            198,
+            "N",
+            "S",
+            1,
+            2.7,
+            -24,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:S175G": [
+            175,
+            "S",
+            "G",
+            0,
+            0.4,
+            -29,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "special_residue_context"
+            ]
+          ],
+          "mutation_annotation:S175N": [
+            175,
+            "S",
+            "N",
+            1,
+            -2.7,
+            24,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T38A": [
+            38,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T38S": [
+            38,
+            "T",
+            "S",
+            1,
+            -0.1,
+            -29,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:T43A": [
+            43,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T62A": [
+            62,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:V163A": [
+            163,
+            "V",
+            "A",
+            0,
+            -2.4,
+            -53,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:Y145H": [
+            145,
+            "Y",
+            "H",
+            2,
+            -1.9,
+            -40,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_volume_change",
+              "pH_or_environment_context"
+            ]
+          ],
+          "mutation_annotation:Y182F": [
+            182,
+            "Y",
+            "F",
+            3,
+            4.1,
+            -4,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "pH_or_environment_context"
+            ]
+          ]
+        },
+        "rules": {
+          "rule:K02": "Favor a positive exact-count association with adequate support.",
+          "rule:K03": "When stronger evidence is absent, consider similar chemistry or higher BLOSUM62.",
+          "rule:K04": "Flag charge reversal, polarity change, |\u0394KD| \u2265 2.5 or |\u0394v| \u2265 40.",
+          "rule:K05": "Avoid stacking many unvalidated substitutions in one hypothesis.",
+          "rule:K07": "Flag changes involving Gly, Pro or Cys.",
+          "rule:K09": "Retain supported aggressive substitutions despite a chemistry flag.",
+          "rule:K10": "Use 2.5 as a classification cutoff and report unmeasured candidates as predictions."
+        },
+        "allowed_by_candidate": {
+          "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17": [
+            "mutation_annotation:A37T",
+            "mutation_annotation:I128V",
+            "mutation_annotation:S175G",
+            "mutation_annotation:V163A",
+            "mutation_annotation:Y145H",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "d844b832d946c313b610121c82d7b49a7fb300496c2aba94b71d6c7aacacf66a": [
+            "mutation_annotation:A37V",
+            "mutation_annotation:E32K",
+            "mutation_annotation:F223Y",
+            "mutation_annotation:K107E",
+            "mutation_annotation:N198D",
+            "mutation_annotation:Y182F",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919": [
+            "mutation_annotation:K101E",
+            "mutation_annotation:T38S",
+            "mutation_annotation:V163A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d": [
+            "mutation_annotation:I171V",
+            "mutation_annotation:M153I",
+            "mutation_annotation:S175N",
+            "mutation_annotation:T38A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81": [
+            "mutation_annotation:D129G",
+            "mutation_annotation:I128F",
+            "mutation_annotation:N198S",
+            "mutation_annotation:T43A",
+            "mutation_annotation:V163A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a": [
+            "mutation_annotation:D129G",
+            "mutation_annotation:K214E",
+            "mutation_annotation:K3R",
+            "mutation_annotation:T62A",
+            "mutation_annotation:V163A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50": [
+            "mutation_annotation:E5D",
+            "mutation_annotation:M153T",
+            "mutation_annotation:V163A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2": [
+            "mutation_annotation:E5V",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc": [
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "f47253d1aa304232f5a6c6fc0caf827f6c888273452557665d77e3f1b9c783f0": [
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38S",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ]
+        },
+        "limitations": [
+          "BLOSUM62 is a block-alignment log-odds score.",
+          "Chemical risks and count cutoffs are optional heuristics.",
+          "Observed associations can depend on background.",
+          "This workflow has no measured wild-type score or candidate measurements."
+        ]
+      },
+      "knowledge_packet_bytes": 6341
+    },
+    {
+      "ids": [
+        "8928c65d0840ec977ebeef19e1e70d295d34a594696875610ec766a449cfe514",
+        "997373655ecedeba09aa027c78cff2164532a61b1fa19a124b9084000d705814",
+        "ec87c07f69ca1f4e49a5c8b01dc12ca010d20ec66a4286c4f9c1205ca2b34f66",
+        "24e0618a7688a0f6646027a0d8d4ef8ede64d9fcf14b33efda99d9b1ee5b5783",
+        "9827e20acb9af8106d0b0afe3ec3169a444a8c8490a59f01cf8bfd3f68665a2b",
+        "45f6462d893971378f1cb731645bcfff95c07b86e6bcb46a04d107746a6ce20d",
+        "abd2d244890d2160da7a553c3b64cff0ef3e81b5f1f27939c6749aa4bc0fb8ff",
+        "3974f45ddb6b7863e5a4b45a0afcadfd9a6310a2fbe81807f54d92c6eee9261c",
+        "b6e38dd0b6e5b8dabc56663419b382e9f61775b637db286023c0d9143182b66b",
+        "b942a300b7a950cc9badaf02b5667da7e829cf1c0e6c922515804ff835b49e30"
+      ],
+      "prompt_suffix": "\nReturn exactly 10 reviews, one for every recommendation in this batch. Use at most three references or codes in each list. Keep rationale and risks short. Use position numbers and omit mutation notation in free text.",
+      "knowledge_packet": {
+        "mutation_fields": [
+          "position",
+          "wt",
+          "alt",
+          "blosum62",
+          "delta_hydropathy",
+          "delta_volume",
+          "charge_reversal",
+          "polarity_change",
+          "aromaticity_change",
+          "risks"
+        ],
+        "mutations": {
+          "mutation_annotation:F114L": [
+            114,
+            "F",
+            "L",
+            0,
+            1.0,
+            -21,
+            false,
+            false,
+            "lost",
+            []
+          ],
+          "mutation_annotation:F114S": [
+            114,
+            "F",
+            "S",
+            -2,
+            -3.6,
+            -100,
+            false,
+            true,
+            "lost",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:F223L": [
+            223,
+            "F",
+            "L",
+            0,
+            1.0,
+            -21,
+            false,
+            false,
+            "lost",
+            []
+          ],
+          "mutation_annotation:F84L": [
+            84,
+            "F",
+            "L",
+            0,
+            1.0,
+            -21,
+            false,
+            false,
+            "lost",
+            []
+          ],
+          "mutation_annotation:K131E": [
+            131,
+            "K",
+            "E",
+            1,
+            0.4,
+            -36,
+            true,
+            false,
+            "unchanged",
+            [
+              "charge_reversal"
+            ]
+          ],
+          "mutation_annotation:M78T": [
+            78,
+            "M",
+            "T",
+            -1,
+            -2.6,
+            -44,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:N146D": [
+            146,
+            "N",
+            "D",
+            1,
+            0.0,
+            -2,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:N146I": [
+            146,
+            "N",
+            "I",
+            -3,
+            8.0,
+            55,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:N146S": [
+            146,
+            "N",
+            "S",
+            1,
+            2.7,
+            -24,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:N170D": [
+            170,
+            "N",
+            "D",
+            1,
+            0.0,
+            -2,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:N170Y": [
+            170,
+            "N",
+            "Y",
+            -2,
+            2.2,
+            80,
+            false,
+            false,
+            "gained",
+            [
+              "large_volume_change",
+              "pH_or_environment_context"
+            ]
+          ],
+          "mutation_annotation:S28R": [
+            28,
+            "S",
+            "R",
+            -1,
+            -3.7,
+            92,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:T225A": [
+            225,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T38A": [
+            38,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T38I": [
+            38,
+            "T",
+            "I",
+            -1,
+            5.2,
+            50,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change",
+              "large_volume_change"
+            ]
+          ],
+          "mutation_annotation:T38S": [
+            38,
+            "T",
+            "S",
+            1,
+            -0.1,
+            -29,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:T62A": [
+            62,
+            "T",
+            "A",
+            0,
+            2.5,
+            -30,
+            false,
+            true,
+            "unchanged",
+            [
+              "polarity_change",
+              "large_hydropathy_change"
+            ]
+          ],
+          "mutation_annotation:T62S": [
+            62,
+            "T",
+            "S",
+            1,
+            -0.1,
+            -29,
+            false,
+            false,
+            "unchanged",
+            []
+          ],
+          "mutation_annotation:V176A": [
+            176,
+            "V",
+            "A",
+            0,
+            -2.4,
+            -53,
+            false,
+            false,
+            "unchanged",
+            [
+              "large_volume_change"
+            ]
+          ]
+        },
+        "rules": {
+          "rule:K02": "Favor a positive exact-count association with adequate support.",
+          "rule:K03": "When stronger evidence is absent, consider similar chemistry or higher BLOSUM62.",
+          "rule:K04": "Flag charge reversal, polarity change, |\u0394KD| \u2265 2.5 or |\u0394v| \u2265 40.",
+          "rule:K05": "Avoid stacking many unvalidated substitutions in one hypothesis.",
+          "rule:K06": "Consider Hamming 1\u20132 around a high measured parent.",
+          "rule:K07": "Flag changes involving Gly, Pro or Cys.",
+          "rule:K09": "Retain supported aggressive substitutions despite a chemistry flag.",
+          "rule:K10": "Use 2.5 as a classification cutoff and report unmeasured candidates as predictions."
+        },
+        "allowed_by_candidate": {
+          "8928c65d0840ec977ebeef19e1e70d295d34a594696875610ec766a449cfe514": [
+            "mutation_annotation:N146S",
+            "mutation_annotation:S28R",
+            "mutation_annotation:T38A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "997373655ecedeba09aa027c78cff2164532a61b1fa19a124b9084000d705814": [
+            "mutation_annotation:N170Y",
+            "mutation_annotation:T62A",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K06",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "ec87c07f69ca1f4e49a5c8b01dc12ca010d20ec66a4286c4f9c1205ca2b34f66": [
+            "mutation_annotation:N170D",
+            "mutation_annotation:T62S",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K06",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "24e0618a7688a0f6646027a0d8d4ef8ede64d9fcf14b33efda99d9b1ee5b5783": [
+            "mutation_annotation:N170D",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K06",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "9827e20acb9af8106d0b0afe3ec3169a444a8c8490a59f01cf8bfd3f68665a2b": [
+            "mutation_annotation:F114L",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "45f6462d893971378f1cb731645bcfff95c07b86e6bcb46a04d107746a6ce20d": [
+            "mutation_annotation:M78T",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38S",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "abd2d244890d2160da7a553c3b64cff0ef3e81b5f1f27939c6749aa4bc0fb8ff": [
+            "mutation_annotation:F223L",
+            "mutation_annotation:N146I",
+            "mutation_annotation:T225A",
+            "mutation_annotation:T38A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "3974f45ddb6b7863e5a4b45a0afcadfd9a6310a2fbe81807f54d92c6eee9261c": [
+            "mutation_annotation:K131E",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K06",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "b6e38dd0b6e5b8dabc56663419b382e9f61775b637db286023c0d9143182b66b": [
+            "mutation_annotation:F84L",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38S",
+            "mutation_annotation:V176A",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ],
+          "b942a300b7a950cc9badaf02b5667da7e829cf1c0e6c922515804ff835b49e30": [
+            "mutation_annotation:F114S",
+            "mutation_annotation:N146D",
+            "mutation_annotation:T38I",
+            "rule:K02",
+            "rule:K03",
+            "rule:K04",
+            "rule:K05",
+            "rule:K07",
+            "rule:K09",
+            "rule:K10"
+          ]
+        },
+        "limitations": [
+          "BLOSUM62 is a block-alignment log-odds score.",
+          "Chemical risks and count cutoffs are optional heuristics.",
+          "Observed associations can depend on background.",
+          "This workflow has no measured wild-type score or candidate measurements."
+        ]
+      },
+      "knowledge_packet_bytes": 5285
+    }
+  ],
+  "recommendations": [
+    {
+      "rank": 1,
+      "experiment_variant_id": "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17",
+      "mutant": "A37T:I128V:Y145H:V163A:S175G",
+      "mutation_count": "5",
+      "predicted_fitness": 4.153034210205078,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone places this 5-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Chemistry flags at several positions (polarity, volume, hydropathy) are heuristic concerns, not measured liabilities.",
+      "limitations": "Fallback ranking reflects model prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge/polarity/hydropathy/volume changes and K07 flags Gly at position 175; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 2,
+      "experiment_variant_id": "d844b832d946c313b610121c82d7b49a7fb300496c2aba94b71d6c7aacacf66a",
+      "mutant": "E32K:A37V:K107E:Y182F:N198D:F223Y",
+      "mutation_count": "6",
+      "predicted_fitness": 4.072391510009766,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 6-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Charge reversals at positions 32 and 107 and polarity/hydropathy changes elsewhere are heuristic flags, not measured risks.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and polarity/hydropathy changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 3,
+      "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+      "mutant": "T38S:K101E:V163A",
+      "mutation_count": "3",
+      "predicted_fitness": 4.060413360595703,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 3-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "A charge reversal at position 101 and a volume change at position 163 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and volume change; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 4,
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "mutant": "T38A:M153I:I171V:S175N",
+      "mutation_count": "4",
+      "predicted_fitness": 4.038768768310547,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 4-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity and hydropathy changes at positions 38 and 153 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity and hydropathy changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 5,
+      "experiment_variant_id": "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81",
+      "mutant": "T43A:I128F:D129G:V163A:N198S",
+      "mutation_count": "5",
+      "predicted_fitness": 4.026805877685547,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 5-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity, hydropathy and volume changes at positions 43, 129, 163 and 198 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity, hydropathy and volume changes and K07 flags Gly at position 129; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 6,
+      "experiment_variant_id": "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+      "mutant": "K3R:T62A:D129G:V163A:K214E",
+      "mutation_count": "5",
+      "predicted_fitness": 4.0252685546875,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 5-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "A charge reversal at position 214 and polarity/hydropathy changes at positions 62 and 129 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and polarity/hydropathy changes and K07 flags Gly at position 129; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 7,
+      "experiment_variant_id": "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50",
+      "mutant": "E5D:M153T:V163A",
+      "mutation_count": "3",
+      "predicted_fitness": 4.015995025634766,
+      "selection_source": "fallback",
+      "hypothesis_ids": [],
+      "strategy": [],
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 3-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity, hydropathy and volume changes at positions 153 and 163 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity, hydropathy and volume changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "rank": 8,
+      "experiment_variant_id": "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+      "mutant": "E5V:T38A:N146D",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7800216674804688,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires substitutions at positions 146 and 38, both positive exact-count associations; this candidate carries both, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "The position 5 change adds polarity and hydropathy flags; co-occurrence of associations does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 5 polarity/hydropathy change; this is an untested property-based concern, distinct from the measured historical associations at positions 146 and 38."
+    },
+    {
+      "rank": 9,
+      "experiment_variant_id": "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+      "mutant": "T38A:N146D",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7527732849121094,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires substitutions at positions 146 and 38, both positive exact-count associations; this candidate carries both, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Both changes are modest chemistry shifts; co-occurrence of associations does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags polarity/hydropathy changes at positions 38 and 146; these are untested property-based concerns, distinct from the measured historical associations."
+    },
+    {
+      "rank": 10,
+      "experiment_variant_id": "f47253d1aa304232f5a6c6fc0caf827f6c888273452557665d77e3f1b9c783f0",
+      "mutant": "T38S:N146D",
+      "mutation_count": "2",
+      "predicted_fitness": 3.7063941955566406,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 targets positions 146 and 38; this candidate carries the position 146 association and a same-site position 38 substitution, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "The position 38 change differs from the associated substitution, so support is indirect; co-occurrence does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags polarity/hydropathy changes at positions 38 and 146; these are untested property-based concerns, distinct from the measured historical associations."
+    },
+    {
+      "rank": 11,
+      "experiment_variant_id": "8928c65d0840ec977ebeef19e1e70d295d34a594696875610ec766a449cfe514",
+      "mutant": "S28R:T38A:N146S",
+      "mutation_count": "3",
+      "predicted_fitness": 3.7037887573242188,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it highest in this batch. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 28 substitution is a large hydropathy and volume change flagged by K04; position 146 substitution is a large hydropathy change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146S",
+        "mutation_annotation:S28R",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 28 large hydropathy and volume change and the position 146 hydropathy change; these are general chemistry flags, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "rank": 12,
+      "experiment_variant_id": "997373655ecedeba09aa027c78cff2164532a61b1fa19a124b9084000d705814",
+      "mutant": "T62A:N170Y",
+      "mutation_count": "2",
+      "predicted_fitness": 3.652935028076172,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H2"
+      ],
+      "strategy": [
+        "local_parent_optimization"
+      ],
+      "scientific_rationale": "Hypothesis H2 uses local parent optimization within Hamming 1-2 of the observed high parent; this candidate is a near-parent variant. The Ridge model ranks it second. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 170 substitution is a large volume change with gained aromaticity and pH/environment context flag; position 62 substitution is a polarity and hydropathy change. Untested property-based concerns only.",
+      "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170Y",
+        "mutation_annotation:T62A",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 170 large volume change and the position 62 polarity/hydropathy change; these are general chemistry flags, not measured candidate effects. Supported parent history is retained per K09, but no mechanism is asserted."
+    },
+    {
+      "rank": 13,
+      "experiment_variant_id": "ec87c07f69ca1f4e49a5c8b01dc12ca010d20ec66a4286c4f9c1205ca2b34f66",
+      "mutant": "T62S:N170D",
+      "mutation_count": "2",
+      "predicted_fitness": 3.6131210327148438,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H2"
+      ],
+      "strategy": [
+        "local_parent_optimization"
+      ],
+      "scientific_rationale": "Hypothesis H2 selects near-parent variants within Hamming 1-2 of the observed high parent; this candidate is close to that parent. The Ridge model ranks it third. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 62 substitution is a polarity change; position 170 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170D",
+        "mutation_annotation:T62S",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 62 polarity change; this is a general chemistry flag, distinct from the measured parent association. Background dependence and uncertainty remain, and no causal effect is claimed."
+    },
+    {
+      "rank": 14,
+      "experiment_variant_id": "24e0618a7688a0f6646027a0d8d4ef8ede64d9fcf14b33efda99d9b1ee5b5783",
+      "mutant": "N170D",
+      "mutation_count": "1",
+      "predicted_fitness": 3.5153160095214844,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H2"
+      ],
+      "strategy": [
+        "local_parent_optimization"
+      ],
+      "scientific_rationale": "Hypothesis H2 selects variants within Hamming 1-2 of the observed high parent; this single substitution is a near-parent variant. The Ridge model ranks it fourth. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 170 substitution is a modest chemistry change with no K04 flag. This is an untested property-based concern, not a measured effect.",
+      "limitations": "Parent is a single high measurement; this substitution is unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170D",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "No strong chemistry flag applies to the position 170 substitution; the main concern is background dependence and the single-parent basis. No causal effect is claimed."
+    },
+    {
+      "rank": 15,
+      "experiment_variant_id": "9827e20acb9af8106d0b0afe3ec3169a444a8c8490a59f01cf8bfd3f68665a2b",
+      "mutant": "T38A:F114L:N146D",
+      "mutation_count": "3",
+      "predicted_fitness": 3.3744277954101562,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it fifth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 114 substitution is a modest chemistry change; position 38 substitution is a polarity and hydropathy change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F114L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 38 polarity/hydropathy change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "rank": 16,
+      "experiment_variant_id": "45f6462d893971378f1cb731645bcfff95c07b86e6bcb46a04d107746a6ce20d",
+      "mutant": "T38S:M78T:N146D",
+      "mutation_count": "3",
+      "predicted_fitness": 3.3662071228027344,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it sixth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 78 substitution is a polarity, hydropathy and volume change; position 38 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:M78T",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 78 polarity, hydropathy and volume change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "rank": 17,
+      "experiment_variant_id": "abd2d244890d2160da7a553c3b64cff0ef3e81b5f1f27939c6749aa4bc0fb8ff",
+      "mutant": "T38A:N146I:F223L:T225A",
+      "mutation_count": "4",
+      "predicted_fitness": 3.275257110595703,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it seventh. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 146 substitution is a polarity, hydropathy and volume change; position 225 substitution is a polarity and hydropathy change; position 38 substitution is a polarity change. Untested property-based concerns only.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146I",
+        "mutation_annotation:T225A",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 146 large hydropathy and volume change, the position 225 polarity/hydropathy change and the position 38 polarity change; these are general chemistry flags, distinct from the measured historical associations. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "rank": 18,
+      "experiment_variant_id": "3974f45ddb6b7863e5a4b45a0afcadfd9a6310a2fbe81807f54d92c6eee9261c",
+      "mutant": "K131E",
+      "mutation_count": "1",
+      "predicted_fitness": 3.2229843139648438,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H2"
+      ],
+      "strategy": [
+        "local_parent_optimization"
+      ],
+      "scientific_rationale": "Hypothesis H2 selects variants within Hamming 1-2 of the observed high parent; this single substitution is a near-parent variant. The Ridge model ranks it eighth. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 131 substitution is a charge reversal flagged by K04. This is an untested property-based concern, not a measured effect.",
+      "limitations": "Parent is a single high measurement; this substitution is unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:K131E",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 131 charge reversal; this is a general chemistry flag, distinct from the measured parent association. Supported parent history is retained per K09, but no mechanism is asserted."
+    },
+    {
+      "rank": 19,
+      "experiment_variant_id": "b6e38dd0b6e5b8dabc56663419b382e9f61775b637db286023c0d9143182b66b",
+      "mutant": "T38S:F84L:N146D:V176A",
+      "mutation_count": "4",
+      "predicted_fitness": 3.087066650390625,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it ninth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 176 substitution is a large volume change; position 38 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F84L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 176 large volume change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "rank": 20,
+      "experiment_variant_id": "b942a300b7a950cc9badaf02b5667da7e829cf1c0e6c922515804ff835b49e30",
+      "mutant": "T38I:F114S:N146D",
+      "mutation_count": "3",
+      "predicted_fitness": 2.8543167114257812,
+      "selection_source": "hypothesis",
+      "hypothesis_ids": [
+        "H3"
+      ],
+      "strategy": [
+        "site_focused_exploration"
+      ],
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it tenth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 114 substitution is a polarity, hydropathy and volume change; position 38 substitution is a polarity, hydropathy and volume change. Untested property-based concerns only.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F114S",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38I",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 114 and position 38 polarity, hydropathy and volume changes; these are general chemistry flags, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    }
+  ],
+  "recommended_mutation_counts": {
+    "1": 2,
+    "2": 4,
+    "3": 7,
+    "4": 3,
+    "5": 3,
+    "6": 1
+  },
+  "scientific_reviews": [
+    {
+      "experiment_variant_id": "f0d0bd627653942c336d2e001aca2a1df4bb6b84f4058042af6483434b207b17",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone places this 5-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Chemistry flags at several positions (polarity, volume, hydropathy) are heuristic concerns, not measured liabilities.",
+      "limitations": "Fallback ranking reflects model prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge/polarity/hydropathy/volume changes and K07 flags Gly at position 175; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "d844b832d946c313b610121c82d7b49a7fb300496c2aba94b71d6c7aacacf66a",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 6-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Charge reversals at positions 32 and 107 and polarity/hydropathy changes elsewhere are heuristic flags, not measured risks.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and polarity/hydropathy changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "12010aa3481adcf14e3c1c93f450687ada4110f21fc015207a9032f58a9b9919",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 3-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "A charge reversal at position 101 and a volume change at position 163 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and volume change; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "6b6eeb01a078d5799c7a19bb3b9626e3547b4f052014ebb1662eb51f87147c8d",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 4-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity and hydropathy changes at positions 38 and 153 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity and hydropathy changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "cc72f614fea29f5515c9f18e3d3a710c64433921b215da1a03b4ec03da51bd81",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 5-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity, hydropathy and volume changes at positions 43, 129, 163 and 198 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity, hydropathy and volume changes and K07 flags Gly at position 129; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "a6c226a90cd1efbb27d0f0b4fcf4816b1e0756aa6cd5c1282d3980d229e7364a",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 5-substitution candidate. Ranking is fixed and fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "A charge reversal at position 214 and polarity/hydropathy changes at positions 62 and 129 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags charge reversal and polarity/hydropathy changes and K07 flags Gly at position 129; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "32c1d9ec491aa1979d219ce6f56da5494ef0393e4da22b44add8ad1220277d50",
+      "scientific_rationale": "Model-only fallback: no matched hypothesis or historical evidence, so the Ridge score alone ranks this 3-substitution candidate. Selection and ranking are fixed; fluorescence is unmeasured.",
+      "supporting_evidence": [],
+      "potential_risks": "Polarity, hydropathy and volume changes at positions 153 and 163 are heuristic flags, not measured liabilities.",
+      "limitations": "Fallback prediction only; background dependence and model limitations apply, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "rule:K03",
+        "rule:K04",
+        "rule:K07"
+      ],
+      "applied_rule_ids": [
+        "K03",
+        "K04",
+        "K07"
+      ],
+      "knowledge_based_risks": "K04 flags polarity, hydropathy and volume changes; these are untested property-based concerns, not measured effects."
+    },
+    {
+      "experiment_variant_id": "e37e52f77579cde76eed210ae539eda7d07ce3805dab797a76d53f77b1db6da2",
+      "scientific_rationale": "Hypothesis H3 requires substitutions at positions 146 and 38, both positive exact-count associations; this candidate carries both, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "The position 5 change adds polarity and hydropathy flags; co-occurrence of associations does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 5 polarity/hydropathy change; this is an untested property-based concern, distinct from the measured historical associations at positions 146 and 38."
+    },
+    {
+      "experiment_variant_id": "cfc7f5a73eb2fc10b9fba3a371d66b7d26ef3b820599d1719fad40dae766cdfc",
+      "scientific_rationale": "Hypothesis H3 requires substitutions at positions 146 and 38, both positive exact-count associations; this candidate carries both, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Both changes are modest chemistry shifts; co-occurrence of associations does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags polarity/hydropathy changes at positions 38 and 146; these are untested property-based concerns, distinct from the measured historical associations."
+    },
+    {
+      "experiment_variant_id": "f47253d1aa304232f5a6c6fc0caf827f6c888273452557665d77e3f1b9c783f0",
+      "scientific_rationale": "Hypothesis H3 targets positions 146 and 38; this candidate carries the position 146 association and a same-site position 38 substitution, and the Ridge score ranks it here. Fluorescence is unmeasured.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "The position 38 change differs from the associated substitution, so support is indirect; co-occurrence does not establish epistasis.",
+      "limitations": "Historical associations are observational and background-dependent; no direct combination measurement exists, and no candidate fitness is claimed.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags polarity/hydropathy changes at positions 38 and 146; these are untested property-based concerns, distinct from the measured historical associations."
+    },
+    {
+      "experiment_variant_id": "8928c65d0840ec977ebeef19e1e70d295d34a594696875610ec766a449cfe514",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it highest in this batch. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 28 substitution is a large hydropathy and volume change flagged by K04; position 146 substitution is a large hydropathy change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146S",
+        "mutation_annotation:S28R",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 28 large hydropathy and volume change and the position 146 hydropathy change; these are general chemistry flags, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "997373655ecedeba09aa027c78cff2164532a61b1fa19a124b9084000d705814",
+      "scientific_rationale": "Hypothesis H2 uses local parent optimization within Hamming 1-2 of the observed high parent; this candidate is a near-parent variant. The Ridge model ranks it second. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 170 substitution is a large volume change with gained aromaticity and pH/environment context flag; position 62 substitution is a polarity and hydropathy change. Untested property-based concerns only.",
+      "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170Y",
+        "mutation_annotation:T62A",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 170 large volume change and the position 62 polarity/hydropathy change; these are general chemistry flags, not measured candidate effects. Supported parent history is retained per K09, but no mechanism is asserted."
+    },
+    {
+      "experiment_variant_id": "ec87c07f69ca1f4e49a5c8b01dc12ca010d20ec66a4286c4f9c1205ca2b34f66",
+      "scientific_rationale": "Hypothesis H2 selects near-parent variants within Hamming 1-2 of the observed high parent; this candidate is close to that parent. The Ridge model ranks it third. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 62 substitution is a polarity change; position 170 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Parent is a single high measurement; nearby substitutions are unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170D",
+        "mutation_annotation:T62S",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 62 polarity change; this is a general chemistry flag, distinct from the measured parent association. Background dependence and uncertainty remain, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "24e0618a7688a0f6646027a0d8d4ef8ede64d9fcf14b33efda99d9b1ee5b5783",
+      "scientific_rationale": "Hypothesis H2 selects variants within Hamming 1-2 of the observed high parent; this single substitution is a near-parent variant. The Ridge model ranks it fourth. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 170 substitution is a modest chemistry change with no K04 flag. This is an untested property-based concern, not a measured effect.",
+      "limitations": "Parent is a single high measurement; this substitution is unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N170D",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "No strong chemistry flag applies to the position 170 substitution; the main concern is background dependence and the single-parent basis. No causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "9827e20acb9af8106d0b0afe3ec3169a444a8c8490a59f01cf8bfd3f68665a2b",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it fifth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 114 substitution is a modest chemistry change; position 38 substitution is a polarity and hydropathy change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F114L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 38 polarity/hydropathy change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "45f6462d893971378f1cb731645bcfff95c07b86e6bcb46a04d107746a6ce20d",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it sixth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 78 substitution is a polarity, hydropathy and volume change; position 38 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:M78T",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 78 polarity, hydropathy and volume change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "abd2d244890d2160da7a553c3b64cff0ef3e81b5f1f27939c6749aa4bc0fb8ff",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it seventh. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 146 substitution is a polarity, hydropathy and volume change; position 225 substitution is a polarity and hydropathy change; position 38 substitution is a polarity change. Untested property-based concerns only.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:N146I",
+        "mutation_annotation:T225A",
+        "mutation_annotation:T38A",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 146 large hydropathy and volume change, the position 225 polarity/hydropathy change and the position 38 polarity change; these are general chemistry flags, distinct from the measured historical associations. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "3974f45ddb6b7863e5a4b45a0afcadfd9a6310a2fbe81807f54d92c6eee9261c",
+      "scientific_rationale": "Hypothesis H2 selects variants within Hamming 1-2 of the observed high parent; this single substitution is a near-parent variant. The Ridge model ranks it eighth. Candidate fluorescence is unknown.",
+      "supporting_evidence": [
+        "observed:32ce8a741d76bcafaa0bc49c5e6da81f53091cc54a9f6d215b5489d151c7d20d"
+      ],
+      "potential_risks": "Position 131 substitution is a charge reversal flagged by K04. This is an untested property-based concern, not a measured effect.",
+      "limitations": "Parent is a single high measurement; this substitution is unmeasured and background-dependent. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:K131E",
+        "rule:K04",
+        "rule:K05",
+        "rule:K06"
+      ],
+      "applied_rule_ids": [
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "knowledge_based_risks": "K04 flags the position 131 charge reversal; this is a general chemistry flag, distinct from the measured parent association. Supported parent history is retained per K09, but no mechanism is asserted."
+    },
+    {
+      "experiment_variant_id": "b6e38dd0b6e5b8dabc56663419b382e9f61775b637db286023c0d9143182b66b",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it ninth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 176 substitution is a large volume change; position 38 substitution is a modest chemistry change. These are untested property-based concerns, not measured effects.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F84L",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38S",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 176 large volume change; this is a general chemistry flag, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    },
+    {
+      "experiment_variant_id": "b942a300b7a950cc9badaf02b5667da7e829cf1c0e6c922515804ff835b49e30",
+      "scientific_rationale": "Hypothesis H3 requires matches at positions 146 and 38; this candidate carries substitutions at both, and the Ridge model ranks it tenth. Candidate fluorescence is unknown and predicted only.",
+      "supporting_evidence": [
+        "sub:N146D",
+        "sub:T38A"
+      ],
+      "potential_risks": "Position 114 substitution is a polarity, hydropathy and volume change; position 38 substitution is a polarity, hydropathy and volume change. Untested property-based concerns only.",
+      "limitations": "Historical associations are observational and background-dependent; no combination measurement exists. Scores are Ridge predictions, not measured fitness.",
+      "knowledge_evidence_ids": [
+        "mutation_annotation:F114S",
+        "mutation_annotation:N146D",
+        "mutation_annotation:T38I",
+        "rule:K02",
+        "rule:K04",
+        "rule:K05"
+      ],
+      "applied_rule_ids": [
+        "K02",
+        "K04",
+        "K05"
+      ],
+      "knowledge_based_risks": "K04 flags the position 114 and position 38 polarity, hydropathy and volume changes; these are general chemistry flags, distinct from the measured historical associations at positions 146 and 38. Co-occurrence does not establish epistasis, and no causal effect is claimed."
+    }
+  ],
+  "elapsed_agent_seconds": 34.616955899997265,
+  "llm_calls": [
+    {
+      "phase": "hypotheses",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 37567,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 12958,
+        "completion_tokens": 1196,
+        "total_tokens": 14154
+      },
+      "status": "invalid_output",
+      "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+      "elapsed_seconds": 10.323205300010159
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 37727,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 12986,
+        "completion_tokens": 1303,
+        "total_tokens": 14289
+      },
+      "status": "invalid_output",
+      "error": "hypothesis cites evidence outside the provided summary",
+      "elapsed_seconds": 10.714484099997208
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 3,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 37708,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 12982,
+        "completion_tokens": 978,
+        "total_tokens": 13960
+      },
+      "status": "ok",
+      "elapsed_seconds": 7.45870110001124
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 38614,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 13272,
+        "completion_tokens": 1226,
+        "total_tokens": 14498
+      },
+      "status": "invalid_output",
+      "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+      "elapsed_seconds": 9.056013800000073
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 38774,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 13300,
+        "completion_tokens": 1160,
+        "total_tokens": 14460
+      },
+      "status": "invalid_output",
+      "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+      "elapsed_seconds": 8.60783100000117
+    },
+    {
+      "phase": "hypotheses",
+      "attempt": 3,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 3200,
+      "response_format": "json_object",
+      "input_bytes": 38774,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 13300,
+        "completion_tokens": 1028,
+        "total_tokens": 14328
+      },
+      "status": "invalid_output",
+      "error": "Knowledge citations must be supplied IDs relevant to the proposed choices",
+      "elapsed_seconds": 7.671001700000488
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 23730,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 8109,
+        "completion_tokens": 6230,
+        "total_tokens": 14339
+      },
+      "status": "invalid_output",
+      "error": "JSON schema rejected the response (maxItems)",
+      "elapsed_seconds": 33.17381429999659
+    },
+    {
+      "phase": "critic",
+      "attempt": 2,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 23861,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 8134,
+        "completion_tokens": 6217,
+        "total_tokens": 14351
+      },
+      "status": "invalid_output",
+      "error": "JSON schema rejected the response (maxItems)",
+      "elapsed_seconds": 32.56622599999537
+    },
+    {
+      "phase": "critic",
+      "attempt": 3,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 23861,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 8134,
+        "completion_tokens": 5318,
+        "total_tokens": 13452
+      },
+      "status": "invalid_output",
+      "error": "critic prose must name only substitutions present in the candidate",
+      "elapsed_seconds": 28.47431360000337
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 16663,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 5262,
+        "completion_tokens": 2274,
+        "total_tokens": 7536
+      },
+      "status": "ok",
+      "elapsed_seconds": 14.032610499998555,
+      "critic_recovery": true
+    },
+    {
+      "phase": "critic",
+      "attempt": 1,
+      "mode": "llm",
+      "provider": "api.deepseek.com",
+      "configured_model": "deepseek-flash",
+      "temperature": 0,
+      "max_tokens": 8500,
+      "response_format": "json_object",
+      "input_bytes": 16302,
+      "thinking": "disabled",
+      "returned_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 5250,
+        "completion_tokens": 2992,
+        "total_tokens": 8242
+      },
+      "status": "ok",
+      "elapsed_seconds": 17.562765599999693,
+      "critic_recovery": true
+    }
+  ],
+  "model_call_count": 11,
+  "real_api_call_count": 11,
+  "elapsed_seconds": 191.62216489999264
+}
