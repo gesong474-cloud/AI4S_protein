@@ -97,15 +97,15 @@ def analyze_history(history, cutoff=2.5, min_support=5):
     }
 
 
-def prompt_summary(analysis):
+def prompt_summary(analysis, *, compact=False):
     associations = sorted(
         analysis["substitution_associations"],
         key=lambda row: (row["matched_low_support"], -(row["matched_delta"] or 0), -row["n"], row["evidence_id"]),
-    )[:22]
+    )[:16 if compact else 22]
     negatives = sorted((row for row in analysis["substitution_associations"]
                         if row["matched_delta"] is not None and row["matched_delta"] < 0
                         and row not in associations),
-                       key=lambda row: (row["matched_delta"], -row["n"], row["evidence_id"]))[:4]
+                       key=lambda row: (row["matched_delta"], -row["n"], row["evidence_id"]))[:3 if compact else 4]
 
     def compact(rows):
         return [{key: row[key] for key in
@@ -119,11 +119,11 @@ def prompt_summary(analysis):
         "global": analysis["global"], "threshold": analysis["fitness_threshold"],
         "min_support": analysis["min_support"],
         "mutation_counts": analysis["mutation_count_distribution"],
-        "top": analysis["top_observed_variants"],
-        "singles": analysis["independent_single_mutations"][:12],
+        "top": analysis["top_observed_variants"][:12] if compact else analysis["top_observed_variants"],
+        "singles": analysis["independent_single_mutations"][:10 if compact else 12],
         "associations": compact(associations),
         "negative_associations": compact(negatives),
-        "pairs": analysis["observed_pair_cooccurrences"][:6],
+        "pairs": analysis["observed_pair_cooccurrences"][:4 if compact else 6],
     }
 
 

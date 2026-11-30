@@ -248,6 +248,28 @@ The [Stage 5 pair](results/knowledge_comparison/stage5-deepseek-pair) shared the
 | Polarity change per substitution event | 17.91% | 34.38% |
 | Real API calls including failed replies | 4 | 11 |
 
+## Stage 6 · Virtual directed evolution
+
+The formal benchmark starts from the 3,000 initial observations and the 42,714 unlabeled candidates. Each method runs three rounds with a budget of 20 variants per round. The fixed method order is Random, Model-only, Standard LLM and Knowledge-enhanced LLM. Random samples existing candidates uniformly without replacement using seed 42. Model-only ranks every remaining candidate using Ridge and the Stage 3 tie rule. Both Agents use the same candidate tools, labeled-history summary, previous-round feedback format, ranking, retries, and model-only fallback. The knowledge arm also receives deterministic chemistry, rules and graph retrieval. Site-focused searches require the declared number of mutated target positions and at least one exact preferred substitution when that list is present. Combination searches can require multiple exact substitutions.
+
+Each method has separate history, remaining candidate IDs and checkpoints. The three guided arms start from the same locked Stage 3 predictor. Each then fits its own one-hot Ridge model after a round with `alpha=10`, `solver=lsqr`, `tol=1e-7` and `max_iter=3000`. From round two, an Agent can cite the previous batch's actual outcomes and retain, revise or deprioritize a round-scoped hypothesis, or propose a new one. Only the knowledge arm rebuilds a graph from its current measurements. K01 requires a cited high-fitness independently measured single substitution. All thresholds use initial measured data. The high-fitness threshold is 2.5 and the elite threshold is the linear 95th percentile of the initial fitness distribution. Fitness equal to a threshold counts as a hit. Improvements must strictly exceed the full-precision initial best.
+
+`src/evolution.py` locks and hashes proposals for all four arms before calling `src/oracle.py` as a child process. Only the Oracle process opens the protected label file. Its atomic method-round receipt contains only selected labels and serves as the budget ledger. Replaying a completed or interrupted run reuses existing recommendations and receipts. Candidate membership and within-method duplication are checked before measurement. The Python process and file interfaces separate experiment access. They run under the same operator account. Agent payloads contain only scoped experiment data and the API exposes no tools. Oracle children receive no `LLM_*` environment variables.
+
+Critic calls happen after a recommendation list is locked and review at most 10 variants per batch. Bounded failures preserve the deterministically validated recommendations and record unavailable reviews. An initial hypothesis failure triggers full model-only fallback. A shortfall after search revisions preserves valid guided slots and fills the remainder from the Ridge ranking. Fallback and guided measurements are counted independently in `fallback_performance.csv`. Hypothesis attributions can overlap. A hypothesis with no measured recommendations has unavailable experimental statistics. Error examples use residual `predicted - measured` and a minimum absolute residual of 0.5. Random has no predictive score or error.
+
+Use Python 3.11 or newer. Run the synthetic three-round test suite before making any formal Oracle calls. The real command requires the local ignored `.env` configured for `deepseek-flash`. Commit the source and locked inputs first. A new formal command creates a new run, charges API usage and can yield different LLM decisions even with unchanged generation settings. Use `--resume` for an interrupted run and `--report-only` to regenerate figures and tables from already disclosed labels.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python src/run_evolution.py --output results/evolution/my-deepseek-seed42
+python src/run_evolution.py --resume --output results/evolution/my-deepseek-seed42
+python src/run_evolution.py --report-only results/evolution/my-deepseek-seed42
+```
+
+The run directory records the pre-Oracle protocol, input and model hashes, Oracle integrity seal, all 240 method-specific observations, cumulative and per-round metrics, prediction errors, hypothesis decisions, overlap and mutation counts, and seven 300 DPI figures. Each method folder holds its initial checkpoint and per-round lock, receipt, updated history, feedback and model where applicable. The Agent traces retain API attempts and evidence sent to the model. Only revealed observations appear in the report. The comparison covers one seed and a fixed pool of existing GFP substitutions. It estimates behavior on this benchmark library rather than performance across arbitrary sequences or in prospective laboratory experiments.
+
 The Top-20 sets overlap at three sequences (Jaccard 0.0811). The knowledge maximum was a model-only fallback, so it cannot be attributed to a knowledge-guided match. The observed-history graph contains 8,591 nodes and 19,360 edges. Full event- and variant-weighted statistics, assay evidence references and call records are in the comparison directory.
 
 The example Mock run uses 3,000 measured variants and a pool of 42,714 unlabeled variants. Its three search rules match 14, 131 and 2,989 variants, with 3,119 distinct sequences scored and no fallback. Eighteen of the 20 recommendations contain a substitution at position 153. This concentration reflects the search and ranking used in this run. Real API evaluation requires the provider configuration described above.

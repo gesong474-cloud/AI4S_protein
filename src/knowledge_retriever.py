@@ -22,9 +22,12 @@ class KnowledgeRetriever:
     def __init__(self, root, reference):
         self.annotator = MutationAnnotator(root, reference)
         self.graph = None
+        self.high_direct_substitutions = set()
 
     def bind_history(self, history, analysis):
         self.graph = build_graph(self.annotator, history, analysis)
+        self.high_direct_substitutions = {row["substitution"] for row in analysis["independent_single_mutations"]
+                                          if row["experimental_fitness"] >= analysis["fitness_threshold"]}
 
     def annotations(self, tokens):
         fields = ("position", "wt", "alt", "blosum62", "delta_hydropathy", "delta_volume", "charge_reversal",
@@ -35,7 +38,7 @@ class KnowledgeRetriever:
     def packet_rules(self, codes):
         return {f"rule:{code}": self.annotator.rules[code]["description"] for code in codes}
 
-    def for_hypotheses(self, summary):
+    def for_hypotheses(self, summary, feedback=None):
         records = [*summary["associations"], *summary.get("negative_associations", []), *summary["singles"]]
         by_mutation = {}
         for record in records:
@@ -45,6 +48,9 @@ class KnowledgeRetriever:
         for parent in parents:
             for token in tokens_from(parent):
                 by_mutation.setdefault(token, []).append(parent["evidence_id"])
+        for row in (feedback or {}).get("recent_measurements", [])[:4]:
+            for token in tokens_from(row):
+                by_mutation.setdefault(token, []).append(row["evidence_id"])
         tokens = set(by_mutation)
         residues = {token[0] for token in tokens} | {token[-1] for token in tokens}
         return {
@@ -64,6 +70,14 @@ class KnowledgeRetriever:
             "rules": self.packet_rules(code for code in self.annotator.rules if code.startswith("K")),
             "rule_scopes": {code: sorted(s) for code, s in RULE_SCOPE.items()},
             "experimental_references": by_mutation,
+            "high_direct_single_evidence": {
+                row["substitution"]: row["evidence_id"] for row in summary["singles"]
+                if row["substitution"] in self.high_direct_substitutions
+            } | {
+                row["mutant"]: row["evidence_id"] for row in (feedback or {}).get("recent_measurements", [])
+                if int(row["mutation_count"]) == 1 and row["mutant"] in tokens
+                and row["mutant"] in self.high_direct_substitutions
+            },
             "positive_matched_substitutions": sorted({row["substitution"] for row in summary["associations"]
                                                      if (row["matched_delta"] or 0) > 0
                                                      and not row["matched_low_support"]}),
@@ -80,6 +94,8 @@ class KnowledgeRetriever:
         allowed = {}
         for row in recommendations:
             used = {rule for label in row["matched_hypothesis_ids"] for rule in by_id[label]["applied_rule_ids"]}
+            if not (tokens_from(row) & self.high_direct_substitutions):
+                used.discard("K01")
             codes.update(used)
             allowed[row[ID]] = sorted({f"mutation_annotation:{token}" for token in tokens_from(row)}
                                       | {f"rule:{rule}" for rule in used | {"K03", "K04", "K07", "K09", "K10"}})
@@ -117,10 +133,10 @@ def validate_knowledge_hypotheses(hypotheses, packet, observed):
             raise InvalidOutput("Knowledge citations must be supplied IDs relevant to the proposed choices")
         if any(code in RULE_SCOPE and strategy not in RULE_SCOPE[code] for code in rules):
             raise InvalidOutput("The parent rule is for parent search and the combination rule is for combination search")
-        linked = [ref for eid in matching for ref in
-                  packet["experimental_references"].get(eid.removeprefix("mutation_annotation:"), [])]
-        if "K01" in rules and not any(ref.startswith("single:") for ref in linked):
-            raise InvalidOutput("K01 requires a relevant independent single observation")
+        high_singles = packet.get("high_direct_single_evidence", {})
+        if "K01" in rules and not any(high_singles.get(eid.removeprefix("mutation_annotation:"))
+                                       in item.get("supporting_evidence", []) for eid in matching):
+            raise InvalidOutput("K01 requires a cited relevant independently measured single above or at the high-fitness threshold")
         # K02 needs a positive exact-count comparison, not merely a low-support association ID.
         if "K02" in rules and not any(eid.removeprefix("mutation_annotation:")
                                        in packet["positive_matched_substitutions"] for eid in matching):

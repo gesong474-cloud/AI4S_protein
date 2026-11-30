@@ -115,6 +115,23 @@ SEARCH = {"combine_substitutions": search_by_substitutions,
           "site_focused_exploration": search_by_target_positions}
 
 
+def describe_search(strategy, params):
+    preferred = ", ".join(params.get("preferred_substitutions", []))
+    if strategy == "combine_substitutions":
+        description = f"Match at least {params['min_required_matches']} exact substitutions from [{preferred}]."
+    elif strategy == "site_focused_exploration":
+        description = (f"Match at least {params['min_required_matches']} mutated sites from "
+                       f"{params['target_positions']}.")
+        if preferred:
+            description += f" Also match at least one exact substitution from [{preferred}]."
+    else:
+        description = (f"Full-sequence Hamming distance <= {params['max_hamming_distance']} from any parent "
+                       f"[{', '.join(params['parent_variant_ids'])}].")
+    if "max_total_mutations" in params:
+        description += f" Total reference-relative mutation count <= {params['max_total_mutations']}."
+    return description
+
+
 def merge_and_deduplicate_candidates(hypotheses, index):
     matched, counts = defaultdict(list), []
     for hypothesis in hypotheses:
@@ -122,12 +139,19 @@ def merge_and_deduplicate_candidates(hypotheses, index):
         params = dict(hypothesis["strategy_parameters"])
         cap = params.pop("max_total_mutations", None)
         ids = SEARCH[name](index, **params)
+        before_cap = len(ids)
         if cap is not None:
             if not 1 <= cap <= 15:
                 raise ValueError("Invalid maximum total mutation count")
             ids = {key for key in ids if len(index.tokens[key]) <= cap}
+        reason = None
+        if not ids:
+            reason = ("mutation count cap excluded all otherwise matching candidates" if before_cap else
+                      "no unmeasured variant satisfies the requested strategy conditions")
         counts.append({"hypothesis_id": hypothesis["hypothesis_id"], "strategy": name,
-                       "matched_count": len(ids), "failure_reason": None if ids else "no exact matches"})
+                       "matched_count": len(ids), "matched_before_mutation_cap": before_cap,
+                       "failure_reason": reason,
+                       "executable_search": describe_search(name, hypothesis["strategy_parameters"])})
         for key in ids:
             matched[key].append((hypothesis["hypothesis_id"], name))
     return dict(matched), counts

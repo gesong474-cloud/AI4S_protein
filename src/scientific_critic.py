@@ -25,6 +25,7 @@ review_items["properties"].update(REVIEW_KNOWLEDGE_FIELDS)
 review_items["required"].extend(REVIEW_KNOWLEDGE_FIELDS)
 CRITIC_OUTPUT_TOKENS = 8500
 MUTATION_MENTION = re.compile(rf"\b[{AMINO_ACIDS}][1-9][0-9]{{0,2}}[{AMINO_ACIDS}]\b", re.IGNORECASE)
+SCORE_CLAIM = re.compile(r"\b(?:fitness|score|fluorescence)\s*(?:of |is |was |[:=]\s*)[-+]?\d", re.IGNORECASE)
 
 
 def validate_recommendations(rows, index, hypotheses, reference, matches, k):
@@ -51,7 +52,7 @@ def validate_recommendations(rows, index, hypotheses, reference, matches, k):
             "unique_recommendations": "passed", "finite_predictions": "passed", "hypothesis_provenance": "passed"}
 
 
-def validate_reviews(reviews, allowed, candidate_tokens):
+def validate_reviews(reviews, allowed, candidate_tokens, *, bounded=False):
     ids = [item[ID] for item in reviews]
     if len(ids) != len(allowed) or set(ids) != set(allowed):
         raise InvalidOutput("critic must review each original recommendation exactly once")
@@ -63,6 +64,8 @@ def validate_reviews(reviews, allowed, candidate_tokens):
             mentioned = {token.upper() for token in MUTATION_MENTION.findall(item.get(field, ""))}
             if not mentioned.issubset(candidate_tokens[key]):
                 raise InvalidOutput("critic prose must name only substitutions present in the candidate")
+            if bounded and SCORE_CLAIM.search(item.get(field, "")):
+                raise InvalidOutput("critic prose must omit numeric fitness and fluorescence claims")
 
 
 def candidate_evidence(candidate, hypothesis, evidence, index):
@@ -81,7 +84,7 @@ def candidate_evidence(candidate, hypothesis, evidence, index):
         choices = set(record.get("substitutions", []))
         if "substitution" in record:
             choices.add(record["substitution"])
-        if key.startswith("observed:"):
+        if key.startswith(("observed:", "feedback:")):
             choices.update(record["mutant"].split(":"))
         if strategy == "combine_substitutions":
             if key.startswith("pair:"):
@@ -93,11 +96,17 @@ def candidate_evidence(candidate, hypothesis, evidence, index):
             yield key
 
 
-def review_recommendations(client, instruction, recommendations, hypotheses, evidence, index, knowledge_packet=None):
+def review_recommendations(client, instruction, recommendations, hypotheses, evidence, index, knowledge_packet=None,
+                           *, bounded=False):
     known = {item["hypothesis_id"]: item for item in hypotheses}
     allowed = {row[ID]: sorted({key for label in row["matched_hypothesis_ids"]
                                 for key in candidate_evidence(row, known[label], evidence, index)})
                for row in recommendations}
+    if bounded:
+        allowed = {key: values[:3] for key, values in allowed.items()}
+        used = {label for row in recommendations for label in row["matched_hypothesis_ids"]}
+        hypotheses = [{key: row[key] for key in ("hypothesis_id", "hypothesis", "strategy", "executable_search")}
+                      for row in hypotheses if row["hypothesis_id"] in used]
     cited = {key for keys in allowed.values() for key in keys}
     payload = {
         "recommendations": [{**{key: row[key] for key in (ID, "mutant", "mutation_count", "predicted_fitness",
@@ -110,9 +119,18 @@ def review_recommendations(client, instruction, recommendations, hypotheses, evi
     if knowledge_packet is not None:
         payload["knowledge"] = knowledge_packet
         schema = KNOWLEDGE_REVIEW_SCHEMA
+    if bounded:
+        schema = deepcopy(schema)
+        reviews = schema["properties"]["reviews"]
+        reviews["minItems"] = reviews["maxItems"] = len(recommendations)
+        for name, field in reviews["items"]["properties"].items():
+            if "maxLength" in field and name != ID:
+                field["maxLength"] = 180
+            if "maxItems" in field:
+                field["maxItems"] = 3
 
     def validate(result):
-        validate_reviews(result["reviews"], allowed, {key: index.tokens[key] for key in allowed})
+        validate_reviews(result["reviews"], allowed, {key: index.tokens[key] for key in allowed}, bounded=bounded)
         if knowledge_packet is not None:
             from knowledge_retriever import validate_knowledge_reviews
 

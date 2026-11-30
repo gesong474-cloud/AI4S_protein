@@ -78,6 +78,12 @@ class BaseClient:
     def __init__(self, mode, provider, model):
         self.mode, self.provider, self.model = mode, provider, model
         self.calls = []
+        self.on_call = None
+
+    def record_call(self, call):
+        self.calls.append(call)
+        if self.on_call is not None:
+            self.on_call(call)
 
     def complete(self, phase, instruction, payload, schema, *, max_tokens, validate):
         user_text = json.dumps({"input": payload, "response_schema": schema}, ensure_ascii=True,
@@ -110,10 +116,10 @@ class BaseClient:
                 call.update(status="api_error", error=str(error))
             else:
                 call.update(status="ok", elapsed_seconds=time.perf_counter() - started)
-                self.calls.append(call)
+                self.record_call(call)
                 return parsed
             call["elapsed_seconds"] = time.perf_counter() - started
-            self.calls.append(call)
+            self.record_call(call)
             if call["status"] == "api_error" and self.mode == "llm" and attempt < MAX_TRIES:
                 time.sleep(0.5 * 2 ** (attempt - 1))
         raise LLMError(f"{phase} failed after {MAX_TRIES} attempts: {self.calls[-1]['error']}")
@@ -238,4 +244,9 @@ def mock_hypotheses(payload):
             item.update(knowledge_evidence_ids=[f"rule:{rule}"], applied_rule_ids=[rule],
                         biological_rationale="The fixture uses a supplied rule when choosing the search parameters.",
                         knowledge_based_risks="Property and matched-history evidence are contextual.")
+    if "recent_experimental_feedback" in payload:
+        for item in result:
+            item.update(previous_hypothesis_id=None, decision="new", decision_evidence_ids=[],
+                        decision_reason="The deterministic fixture proposes a search from the updated history.",
+                        remaining_uncertainty="Unmeasured variant fitness remains unknown.")
     return {"hypotheses": result}
