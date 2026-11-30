@@ -1,0 +1,13 @@
+method,scope,variants_n,substitution_events_n,pairs_n,mean_pairwise_hamming
+random,all,60,247,1770,8.1045197740113
+random,elite,6,18,15,5.933333333333334
+random,non_elite,54,229,1431,8.347309573724669
+model_only,all,60,223,1770,6.605084745762712
+model_only,elite,27,92,351,5.544159544159545
+model_only,non_elite,33,131,528,7.346590909090909
+llm_agent,all,60,189,1770,4.910169491525424
+llm_agent,elite,36,112,630,4.603174603174603
+llm_agent,non_elite,24,77,276,5.344202898550725
+knowledge_agent,all,60,149,1770,4.28135593220339
+knowledge_agent,elite,27,70,351,4.521367521367521
+knowledge_agent,non_elite,33,79,528,4.09280303030303

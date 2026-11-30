@@ -1,0 +1,11 @@
+# Sources and software disclosure for the final report
+
+- ProteinGym v1.3 DMS substitutions and metadata supply the benchmark, the reference sequence and the cutoff. [ProteinGym downloads](https://proteingym.org/download) · [ProteinGym code and dataset index](https://github.com/OATML-Markslab/ProteinGym)
+- Sarkisyan et al. (2016), *Local fitness landscape of the green fluorescent protein*. GFP fluorescence DMS is the source measurement reused as virtual feedback. [Original publication](https://doi.org/10.1038/nature17995)
+- Scikit-learn implements Stage 3 Ridge and Random Forest. Ridge was locked for evolutionary selection. [Ridge](https://scikit-learn.org/1.5/modules/generated/sklearn.linear_model.Ridge.html) · [RandomForestRegressor](https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.RandomForestRegressor.html)
+- DeepSeek Flash supplied structured hypotheses and critic reviews for the recorded Stage 6 run. The Python workflow validated JSON and scoped supplied evidence. Stage 7 used the saved traces. [DeepSeek JSON output](https://api-docs.deepseek.com/guides/json_mode/)
+- Kyte–Doolittle hydropathy and Grantham side-chain properties supply deterministic annotation scales. [Kyte–Doolittle](https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html) · [Grantham paper](https://doi.org/10.1126/science.185.4154.862) · [Table 1 data](https://maialab.org/grantham/reference/amino_acids_properties.html)
+- Henikoff and Henikoff (1992) provide the BLOSUM62 substitution matrix used via Biopython. [Original publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC50453/) · [Biopython](https://biopython.org/)
+- Formal run package versions recorded in the experiment protocol are python 3.12.7, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.1, joblib 1.4.2, matplotlib 3.9.2, biopython 1.85, networkx 3.3, jsonschema 4.23.0. The pinned project environment also uses python-dotenv.
+- OpenAI Codex assisted with writing, running and testing repository code, checking measurements, creating figures and drafting the report materials in the ChatGPT/Codex conversation. The formal Agent used DeepSeek. [OpenAI Codex](https://openai.com/codex/)
+- Assessment source is the user-supplied Word document 《面向蛋白质定向进化的科学智能体》. See section 二, item 6 and sections 三 and 五. The local attachment was used to verify scope.

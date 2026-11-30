@@ -1,3 +1,9 @@
 # Stage 6 receipts and manifests are hashed as UTF-8 with LF line endings.
 results/evolution/**/*.csv text eol=lf
 results/evolution/**/*.json text eol=lf
+# Preserve byte-level reproducibility of generated Stage 7 text outputs.
+results/final_analysis/**/*.csv text eol=lf
+results/final_analysis/**/*.json text eol=lf
+results/final_analysis/**/*.md text eol=lf
+results/final_analysis/**/*.fasta text eol=lf
+results/final_analysis/**/*.txt text eol=lf

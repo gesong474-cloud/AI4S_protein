@@ -285,6 +285,24 @@ The Standard Agent retained its measured search on positions 146, 38 and 163 acr
 
 Some accepted LLM prose overstated its own search conditions. For example, Knowledge Round 1 H3 described two exact preferred substitutions while its executable query required two target positions and any one preferred substitution. Knowledge Round 2 H3 described one additional supported substitution. Its query enforced the two named substitutions and a total mutation count of at most four. Excluding the measured parent meant unmeasured matches carried at least one additional change, with no evidence requirement for that change. The original prose, executable query and outcomes remain in the ledger. Interpret matches using the locked structured parameters. The run was not repeated to change these decisions. The synthetic and existing suites passed all 58 tests. A completed replay preserved all 12 recommendation locks, 12 Oracle receipts and the API logs without consuming new budget.
 
+## Stage 7 · Offline results and visualization
+
+The offline analysis reconciles every Stage 6 result with its pre-measurement recommendation and recorded receipt. It checks original order, the sequence and mutation fields, method-level independence, locked thresholds and source hashes. The analysis manifest includes every Stage 6 input file hash and every generated output hash. It uses the already disclosed outcomes, the labeled initial history and the unlabeled pool. The CLI requires no credentials, training, Oracle queries or API calls.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python src/analyze_results.py --input results/evolution/stage6-deepseek-seed42 --output results/final_analysis/stage7-seed42
+```
+
+The Standard LLM selected 36 elite variants and averaged 3.7818, with site 163 in 47 of 60 recommendations. Its 43.4× site 163 enrichment remained after exact mutation-count adjustment. The Knowledge LLM's local route emphasized positions 184 and 158. It selected 37 double mutants and two variants above the initial best, with 27 elite variants overall. Its severe Q184P overprediction remains included. The LLM chose search conditions before Ridge ranking. Observed feedback use included retaining productive branches and proposing a new branch, with limited adaptation to low fitness and unavailable combinations. The single repeated benchmark trajectory supports descriptive comparisons.
+
+- [Stage 7 analysis](results/final_analysis/stage7-seed42/stage7_analysis.md) and [all 240 locked recommendations](results/final_analysis/stage7-seed42/tables/top20_recommendations_all_methods.csv)
+- [Per-method and round Top-20 tables](results/final_analysis/stage7-seed42/tables/top20/round_recommendation_summary.md) and [representative GFP sequences](results/final_analysis/stage7-seed42/sequences/representative_sequences.fasta)
+- [Site evidence](results/final_analysis/stage7-seed42/tables/prioritized_site_evidence.csv), [substitutions](results/final_analysis/stage7-seed42/tables/prioritized_substitution_evidence.csv), [mutation complexity](results/final_analysis/stage7-seed42/tables/mutation_complexity_summary.csv) and [physicochemical profiles](results/final_analysis/stage7-seed42/tables/method_property_comparison.csv)
+- [Six cases](results/final_analysis/stage7-seed42/case_studies/case_studies.md), [scientific decision analysis](results/final_analysis/stage7-seed42/agent_decisions/scientific_decision_analysis.md) and [eight figure captions](results/final_analysis/stage7-seed42/figure_captions.md)
+- [Assessment checklist](results/final_analysis/stage7-seed42/assessment_requirements_checklist.md), [external sources and AI disclosure](results/final_analysis/stage7-seed42/reference_sources.md) and [SHA-256 manifest](results/final_analysis/stage7-seed42/analysis_manifest.json)
+
 The Top-20 sets overlap at three sequences (Jaccard 0.0811). The knowledge maximum was a model-only fallback, so it cannot be attributed to a knowledge-guided match. The observed-history graph contains 8,591 nodes and 19,360 edges. Full event- and variant-weighted statistics, assay evidence references and call records are in the comparison directory.
 
 The example Mock run uses 3,000 measured variants and a pool of 42,714 unlabeled variants. Its three search rules match 14, 131 and 2,989 variants, with 3,119 distinct sequences scored and no fallback. Eighteen of the 20 recommendations contain a substitution at position 153. This concentration reflects the search and ranking used in this run. Real API evaluation requires the provider configuration described above.
