@@ -51,7 +51,7 @@ The Knowledge arm examined a narrower region of the candidate library and introd
 
 ## Artifact index
 
-- [Round summaries and complete Top-20 tables](tables/top20/round_recommendation_summary.md)
+- [All methods and rounds in original Top-20 order](tables/top20_recommendations_all_methods.csv)
 - [Representative sequence alignment](sequences/representative_sequence_alignment.txt)
 - [Prioritized site and substitution evidence](tables/prioritized_site_evidence.csv) · [Exact replacement evidence](tables/prioritized_substitution_evidence.csv)
 - [Complete case studies](case_studies/case_studies.md) · [Scientific decision analysis](agent_decisions/scientific_decision_analysis.md)

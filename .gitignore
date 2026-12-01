@@ -22,3 +22,5 @@ __pycache__/
 /results/evolution/**/.evolution.lock
 /results/evolution/**/.oracle.lock
 /results/evolution/**/.*.tmp
+/results/demo/
+/results/final_analysis/local-*/
