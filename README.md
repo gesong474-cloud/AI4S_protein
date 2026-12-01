@@ -23,7 +23,6 @@ The formal run used seed 42, three rounds of 20 measurements per method, and Dee
 | [prompts/](prompts/) and [knowledge/](knowledge/) | Agent instructions, residue properties, mutation rules and sources |
 | [Formal experiment](results/evolution/stage6-deepseek-seed42/) | Locked protocol, recommendations, receipts, observations and decisions |
 | [Offline analysis](results/final_analysis/stage7-seed42/) | Tables, representative GFP sequences, case studies and three key figures |
-| [Delivery audit](docs/delivery.md) | Archive, cleanup scope and review checks |
 
 ## Data and environment
 
