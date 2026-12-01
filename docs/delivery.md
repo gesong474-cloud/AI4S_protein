@@ -1,6 +1,6 @@
 # Submission archive and audit
 
-The complete Stage 1–7 snapshot is commit `c81b422bbec81b2b576f7849b14edf8942dab11e`, preserved locally as `archive/pre-submission`. The repository originally tracked 335 files. The delivery archives 51 paths and adds four files, leaving 288 tracked paths. The 51 archived paths account for 29,602,265 bytes of file content. Git retains their historical objects.
+The complete Stage 1–7 snapshot is commit `c81b422bbec81b2b576f7849b14edf8942dab11e`, pinned by `archive/pre-submission`. The repository originally tracked 335 files. The delivery archives 51 paths and adds four files, leaving 288 tracked paths. The 51 archived paths account for 29,602,265 bytes of file content. Git retains their historical objects.
 
 | Area | Paths archived | Retained in the delivery |
 |---|---:|---|
@@ -31,4 +31,4 @@ git show c81b422bbec81b2b576f7849b14edf8942dab11e:results/final_analysis/stage7-
 - The cleaned tree regenerated the full 56-file Stage 7 output in an isolated directory from 240 observations and 198 distinct IDs. The 141 files present in the local formal run, including two local lock placeholders, matched their pre-cleanup SHA-256 hashes.
 - README relative paths were checked against the delivery tree. Python commands were checked against their actual CLI entry points. Demo and Stage 7 commands were executed. Historical model fitting and the formal API experiment were outside this verification.
 
-The [original Stage 1–7 snapshot](https://github.com/gesong474-cloud/code/tree/c81b422bbec81b2b576f7849b14edf8942dab11e) is available on GitHub. The Stage 8 submission is prepared on a local review branch.
+The [original Stage 1–7 snapshot](https://github.com/gesong474-cloud/AI4S_protein/tree/c81b422bbec81b2b576f7849b14edf8942dab11e) and the [Stage 8 submission repository](https://github.com/gesong474-cloud/AI4S_protein) are available on GitHub.
