@@ -101,9 +101,9 @@ Standard LLM had the highest observed mean and elite count in this run. It share
 - [Optimization curves](results/final_analysis/stage7-seed42/figures/figure_2_optimization_performance.png), [site frequency and enrichment](results/final_analysis/stage7-seed42/figures/figure_4_mutation_positions_enrichment.png) and [mutation complexity](results/final_analysis/stage7-seed42/figures/figure_5_mutation_complexity.png)
 - [Case studies](results/final_analysis/stage7-seed42/case_studies/case_studies.md), [decision analysis](results/final_analysis/stage7-seed42/agent_decisions/scientific_decision_analysis.md) and [delivery manifest](results/final_analysis/stage7-seed42/delivery_manifest.json)
 
-## References and disclosure
+## References
 
 - [ProteinGym](https://proteingym.org/download) and [the original GFP DMS experiment](https://pubmed.ncbi.nlm.nih.gov/27193686/) supplied data and metadata.
 - scikit-learn implemented [Ridge](https://scikit-learn.org/1.5/modules/generated/sklearn.linear_model.Ridge.html) and the [Random Forest comparator](https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.RandomForestRegressor.html). [DeepSeek JSON output](https://api-docs.deepseek.com/guides/json_mode/) supported the formal hypotheses and critiques.
-- [Kyte–Doolittle](https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html), [Grantham](https://doi.org/10.1126/science.185.4154.862) and [BLOSUM62](https://pmc.ncbi.nlm.nih.gov/articles/PMC50453/) supplied annotation scales. [requirements.txt](requirements.txt) pins the Python packages. Codex assisted with implementation, tests, graphics and drafting. [Full sources and AI disclosure](results/final_analysis/stage7-seed42/reference_sources.md)
+- [Kyte–Doolittle](https://web.expasy.org/protscale/pscale/Hydropath.Doolittle.html), [Grantham](https://doi.org/10.1126/science.185.4154.862) and [BLOSUM62](https://pmc.ncbi.nlm.nih.gov/articles/PMC50453/) supplied annotation scales. [requirements.txt](requirements.txt) pins the Python packages. Codex assisted with implementation, tests, graphics and drafting. [Full sources](results/final_analysis/stage7-seed42/reference_sources.md)
 - [GitHub repository](https://github.com/gesong474-cloud/AI4S_protein)
